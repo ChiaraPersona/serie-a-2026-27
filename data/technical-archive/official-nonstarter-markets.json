@@ -28203,5 +28203,193 @@
     },
     "catalogOrder": 152,
     "isOutsider": false
+  },
+  {
+    "matchId": "sassuolo-napoli-2026-27-md-13",
+    "fixture": "Sassuolo – Napoli",
+    "startsAt": "2026-11-29T14:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Sebastiano Esposito e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Sebastiano Esposito e suo eventuale sostituto 2+ tiri",
+    "odds": 1.33,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 43.28,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "843455563",
+    "providerSelectionId": "5491084735",
+    "marketUpdatedAt": "2026-11-27T11:15:55.631Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:sassuolo-napoli-2026-27-md-13:sebastiano-esposito:shots",
+    "semanticKeys": [
+      "prediction-v2-player:sassuolo-napoli-2026-27-md-13:sebastiano-esposito:shots"
+    ],
+    "selectionId": "forecast:v2:sassuolo-napoli-2026-27-md-13:sebastiano-esposito:shots:2",
+    "playerId": "sebastiano-esposito",
+    "playerName": "Sebastiano Esposito",
+    "teamId": "sassuolo",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "SOS Fanta",
+      "sourceUpdatedAt": "2026-11-27T16:46:24.306Z",
+      "playerId": "sebastiano-esposito",
+      "playerName": "Sebastiano Esposito"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:sassuolo-napoli-2026-27-md-13:sebastiano-esposito:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "sassuolo-napoli-2026-27-md-13",
+        "provider": "sisal",
+        "providerMarketId": "843455563",
+        "providerSelectionId": "5491084735"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Sebastiano Esposito e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "sebastiano-esposito",
+          "name": "Sebastiano Esposito",
+          "teamId": "sassuolo"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "ESPOSITO SE. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "407795",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.33,
+        "verifiedAt": "2026-11-27T15:24:29.369Z",
+        "marketUpdatedAt": "2026-11-27T11:15:55.631Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/serie-a/2026-11-27T15-24-29-369Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "INTERESSANTE",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Media",
+          "reason": "storico 1.9 /90 su 2700 minuti; current 1 /90 su 533 minuti; persistenza current low/declining: 4/9 gare con almeno 1; peso current effettivo 27.6% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 43.28,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelVersion": "starter-substitute-joint-budget-v1",
+          "status": "PRELIMINARY_USER_AUTHORIZED",
+          "statisticallyValidated": false,
+          "modelTarget": "player:sebastiano-esposito:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": 2,
+          "predictionGeneratedAt": "2026-11-28T19:21:30.519Z",
+          "modelTarget": "player:sebastiano-esposito:shots:2+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:sebastiano-esposito:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · ESPOSITO SE. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:sassuolo-napoli-2026-27-md-13:sebastiano-esposito:shots",
+        "semanticKeys": [
+          "prediction-v2-player:sassuolo-napoli-2026-27-md-13:sebastiano-esposito:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots"
+      ],
+      "role": "Attaccante",
+      "detailedRole": "Seconda punta",
+      "expectedMinutes": 69,
+      "projectedShots": 1.472,
+      "projectedShotsOnTarget": 0.53,
+      "stability": "medium",
+      "matchupEvidence": [
+        "canale central: 30.6%",
+        "12.8 tiri concessi/gara nel campione di sede",
+        "profilo AM in watch: segnale osservato senza effetto sul modello"
+      ],
+      "outsiderScore": null,
+      "outsiderConfidence": null,
+      "individualModelProbabilityPct": 43.28,
+      "individualModelTarget": "player:sebastiano-esposito:shots:2+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 11,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:sebastiano-esposito:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    },
+    "isOutsider": false
   }
 ]
