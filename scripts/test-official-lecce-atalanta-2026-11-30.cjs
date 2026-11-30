@@ -6,10 +6,12 @@ const before=read(out+'/before.json'),catalog=read('data/normalized/reading-md13
 const oddsReport='output/odds-md13-2026-11-30/report.json';
 const quoteRefresh=fs.existsSync(oddsReport)?read(oddsReport):null;
 const catalogTargets=[...ids,...(quoteRefresh?.targets||[])];
+const recalculationReport='output/md13-open-recalculation-2026-11-30/report.json';
+const predictionTargets=fs.existsSync(recalculationReport)?read(recalculationReport).targets:ids;
 const official=read('data/sources/official-lineups-2026-27.json'),archive=read('data/technical-archive/official-nonstarter-markets.json');
 const policy=require('../js/official-starter-policy');policy.configure(read('data/normalized/official-starter-registry.json'));
 assert.deepEqual(catalog.marketCatalog,schedina.marketCatalog);
-assert.deepEqual(read('data/normalized/predictions.json').predictions.filter(p=>!ids.includes(p.matchId)),before.predictions.predictions.filter(p=>!ids.includes(p.matchId)));
+assert.deepEqual(read('data/normalized/predictions.json').predictions.filter(p=>!predictionTargets.includes(p.matchId)),before.predictions.predictions.filter(p=>!predictionTargets.includes(p.matchId)));
 assert.deepEqual(catalog.marketCatalog.matches.filter(m=>!catalogTargets.includes(m.matchId)),before.reading.marketCatalog.matches.filter(m=>!catalogTargets.includes(m.matchId)));
 const removed=[];
 for(const id of ids){

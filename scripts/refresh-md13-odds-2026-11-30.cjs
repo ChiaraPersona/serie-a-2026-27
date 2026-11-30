@@ -20,7 +20,7 @@ for(const m of generated.matches){
 }
 const catalog={...previousCatalog,generatedAt:now,marketCatalog:{...previousCatalog.marketCatalog,matches:previousCatalog.marketCatalog.matches.map(m=>generated.matches.find(g=>g.matchId===m.matchId)||m)}};
 write('data/normalized/reading-md13-market-catalog.json',catalog);
-write('data/normalized/schedina-md13.json',{...previousSchedina,generatedAt:now,marketCatalog:catalog.marketCatalog});
+write('data/normalized/schedina-md13.json',{...previousSchedina,generatedAt:now,oddsRetrievedAt:odds.retrievedAt,marketCatalog:catalog.marketCatalog});
 const published=require('./publish-md07-unquoted').build({matchday:13,targetMatchIds:targets});
 for(const m of published.marketCatalog.matches){m.suggestions=m.selections.filter(s=>s.suggestionAnalysis?.suggested).map(s=>s.selectionId);m.total=m.selections.length;}
 for(const m of previousCatalog.marketCatalog.matches.filter(m=>!targets.includes(m.matchId)))assert.deepEqual(published.marketCatalog.matches.find(x=>x.matchId===m.matchId),m);
