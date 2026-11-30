@@ -1,0 +1,1849 @@
+{
+  "generatedAt": "2026-11-28T19:31:26.416Z",
+  "productionChanged": false,
+  "retrospectiveSimulation": true,
+  "independentValidation": false,
+  "method": "Apply the new current 4.16 conditional-start joint shot budget to the last verifiable pre-match archived forecast matching official XIs. Only archived pre-match history and rosters enter the model; current results are evaluation-only.",
+  "caveats": [
+    "Model was designed after these results existed; this is a counterfactual, not a real published forecast.",
+    "Brier averages three correlated individual shot thresholds per player; not betting win rate.",
+    "No DUO probabilities or certified settlements, no new selections, odds, or historical replacements.",
+    "1X2, exact score, team totals and SOT model are unchanged."
+  ],
+  "games": [
+    {
+      "matchId": "venezia-bologna-2026-27-md-13",
+      "date": "2026-11-27",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "archive": {
+        "commit": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3",
+        "availableAt": "2026-11-27T20:40:18+01:00",
+        "predictionGeneratedAt": "2026-11-27T19:34:14.659Z",
+        "kickoffAt": "2026-11-27T19:45:00.000Z"
+      },
+      "metrics": {
+        "players": 19,
+        "originalMAE": 0.654211,
+        "revisedMAE": 0.579589,
+        "originalBrier": 0.131572,
+        "revisedBrier": 0.128965,
+        "thresholds": {
+          "1": {
+            "n": 19,
+            "originalBrier": 0.153648,
+            "revisedBrier": 0.177371
+          },
+          "2": {
+            "n": 19,
+            "originalBrier": 0.167089,
+            "revisedBrier": 0.157667
+          },
+          "3": {
+            "n": 19,
+            "originalBrier": 0.07398,
+            "revisedBrier": 0.051858
+          }
+        }
+      },
+      "excluded": [
+        {
+          "playerId": "rahim-alhassane",
+          "reason": "NO_UNIQUE_STARTER_OBSERVATION"
+        }
+      ],
+      "teams": [
+        {
+          "teamId": "venezia",
+          "status": "COMPLETE",
+          "reason": null,
+          "starterShots": 12.05681759317566,
+          "substituteShots": 1.0431824068243387
+        },
+        {
+          "teamId": "bologna",
+          "status": "COMPLETE",
+          "reason": null,
+          "starterShots": 12.309026919999756,
+          "substituteShots": 1.790973080000243
+        }
+      ],
+      "examples": [
+        {
+          "playerId": "federico-bernardeschi",
+          "name": "Federico Bernardeschi",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 3.24,
+          "revisedShots": 2.6836,
+          "originalMinutes": 77.7,
+          "revisedMinutes": 77.7,
+          "actualMinutes": 55,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9608,
+              "revised": 0.9317,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.8339,
+              "revised": 0.7483,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.6284,
+              "revised": 0.5023,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.36393747,
+          "revisedBrier": 0.27230768999999994
+        },
+        {
+          "playerId": "tommaso-pobega",
+          "name": "Tommaso Pobega",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 1.93,
+          "revisedShots": 1.5986,
+          "originalMinutes": 81,
+          "revisedMinutes": 81,
+          "actualMinutes": 87,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.8549,
+              "revised": 0.7978,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.5747,
+              "revised": 0.4746,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.3044,
+              "revised": 0.2163,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.14799781999999997,
+          "revisedBrier": 0.10430523000000001
+        },
+        {
+          "playerId": "akor-adams",
+          "name": "Akor Adams",
+          "teamId": "venezia",
+          "actualShots": 2,
+          "originalShots": 2.97,
+          "revisedShots": 2.4312,
+          "originalMinutes": 86.9,
+          "revisedMinutes": 86.9,
+          "actualMinutes": 69,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9487,
+              "revised": 0.9121,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.7963,
+              "revised": 0.6983,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.5701,
+              "revised": 0.4384,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.12304646333333336,
+          "revisedBrier": 0.09698128666666667
+        }
+      ],
+      "rows": [
+        {
+          "playerId": "redouane-halhal",
+          "name": "Redouane Halhal",
+          "teamId": "venezia",
+          "actualShots": 0,
+          "originalShots": 0.51,
+          "revisedShots": 0.4175,
+          "originalMinutes": 88.9,
+          "revisedMinutes": 88.9,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.3995,
+              "revised": 0.3413,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.0933,
+              "revised": 0.0663,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0152,
+              "revised": 0.0089,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.05617872666666667,
+          "revisedBrier": 0.04032019666666666
+        },
+        {
+          "playerId": "matias-moreno",
+          "name": "Matías Moreno",
+          "teamId": "venezia",
+          "actualShots": 1,
+          "originalShots": 0.6,
+          "revisedShots": 0.4911,
+          "originalMinutes": 86.5,
+          "revisedMinutes": 86.5,
+          "actualMinutes": 75,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.4512,
+              "revised": 0.388,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.1219,
+              "revised": 0.0875,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0231,
+              "revised": 0.0137,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.10552488666666666,
+          "revisedBrier": 0.12746264666666665
+        },
+        {
+          "playerId": "juan-jesus",
+          "name": "Juan Jesus",
+          "teamId": "venezia",
+          "actualShots": 1,
+          "originalShots": 0.37,
+          "revisedShots": 0.3029,
+          "originalMinutes": 87.9,
+          "revisedMinutes": 87.9,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.3093,
+              "revised": 0.2613,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.0537,
+              "revised": 0.0376,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0064,
+              "revised": 0.0037,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.15999704666666664,
+          "revisedBrier": 0.18236838
+        },
+        {
+          "playerId": "antoine-hainaut",
+          "name": "Antoine Hainaut",
+          "teamId": "venezia",
+          "actualShots": 1,
+          "originalShots": 1.18,
+          "revisedShots": 0.9659,
+          "originalMinutes": 82.1,
+          "revisedMinutes": 82.1,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6927,
+              "revised": 0.6194,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.3301,
+              "revised": 0.2517,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.1162,
+              "revised": 0.0741,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.07230058,
+          "revisedBrier": 0.07123335333333335
+        },
+        {
+          "playerId": "enrique-perez",
+          "name": "Enrique Perez",
+          "teamId": "venezia",
+          "actualShots": 1,
+          "originalShots": 1.57,
+          "revisedShots": 1.3602,
+          "originalMinutes": 77,
+          "revisedMinutes": 81.5,
+          "actualMinutes": 75,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.792,
+              "revised": 0.7434,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.4653,
+              "revised": 0.3944,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.2089,
+              "revised": 0.157,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.10113576666666664,
+          "revisedBrier": 0.08201464
+        },
+        {
+          "playerId": "gianluca-busio",
+          "name": "Gianluca Busio",
+          "teamId": "venezia",
+          "actualShots": 1,
+          "originalShots": 1.34,
+          "revisedShots": 1.4855,
+          "originalMinutes": 57.4,
+          "revisedMinutes": 77.8,
+          "actualMinutes": 57,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7382,
+              "revised": 0.7736,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.3873,
+              "revised": 0.4373,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.1522,
+              "revised": 0.1875,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.08056845666666666,
+          "revisedBrier": 0.0925481666666667
+        },
+        {
+          "playerId": "simon-sohm",
+          "name": "Simon Sohm",
+          "teamId": "venezia",
+          "actualShots": 0,
+          "originalShots": 0.67,
+          "revisedShots": 0.5484,
+          "originalMinutes": 76.1,
+          "revisedMinutes": 76.1,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.4883,
+              "revised": 0.4221,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.1454,
+              "revised": 0.1052,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0306,
+              "revised": 0.0183,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.08683813666666668,
+          "revisedBrier": 0.06319011333333333
+        },
+        {
+          "playerId": "ridgeciano-haps",
+          "name": "Ridgeciano Haps",
+          "teamId": "venezia",
+          "actualShots": 2,
+          "originalShots": 1.14,
+          "revisedShots": 1.2481,
+          "originalMinutes": 57.3,
+          "revisedMinutes": 76.7,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6802,
+              "revised": 0.713,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.3156,
+              "revised": 0.3547,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.1078,
+              "revised": 0.1311,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.19409874666666663,
+          "revisedBrier": 0.1719894333333333
+        },
+        {
+          "playerId": "john-yeboah",
+          "name": "John Yeboah",
+          "teamId": "venezia",
+          "actualShots": 3,
+          "originalShots": 2.74,
+          "revisedShots": 2.8059,
+          "originalMinutes": 66.7,
+          "revisedMinutes": 83.4,
+          "actualMinutes": 69,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9354,
+              "revised": 0.9395,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.7585,
+              "revised": 0.7699,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.5161,
+              "revised": 0.532,
+              "y": 1
+            }
+          ],
+          "originalBrier": 0.09888487333333335,
+          "revisedBrier": 0.09187675333333332
+        },
+        {
+          "playerId": "akor-adams",
+          "name": "Akor Adams",
+          "teamId": "venezia",
+          "actualShots": 2,
+          "originalShots": 2.97,
+          "revisedShots": 2.4312,
+          "originalMinutes": 86.9,
+          "revisedMinutes": 86.9,
+          "actualMinutes": 69,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9487,
+              "revised": 0.9121,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.7963,
+              "revised": 0.6983,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.5701,
+              "revised": 0.4384,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.12304646333333336,
+          "revisedBrier": 0.09698128666666667
+        },
+        {
+          "playerId": "martin-vitik",
+          "name": "Martin Vitík",
+          "teamId": "bologna",
+          "actualShots": 0,
+          "originalShots": 0.45,
+          "revisedShots": 0.546,
+          "originalMinutes": 55.2,
+          "revisedMinutes": 80.8,
+          "actualMinutes": 45,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.3624,
+              "revised": 0.4207,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.0754,
+              "revised": 0.1045,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0109,
+              "revised": 0.0181,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.045712576666666664,
+          "revisedBrier": 0.06274545000000001
+        },
+        {
+          "playerId": "nicolo-casale",
+          "name": "Nicolo Casale",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 0.84,
+          "revisedShots": 0.6958,
+          "originalMinutes": 80.6,
+          "revisedMinutes": 80.6,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.5683,
+              "revised": 0.5013,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2057,
+              "revised": 0.1543,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0533,
+              "revised": 0.0336,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.07717275666666666,
+          "revisedBrier": 0.09121304666666669
+        },
+        {
+          "playerId": "arthur-theate",
+          "name": "Arthur Theate",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 0.89,
+          "revisedShots": 0.7372,
+          "originalMinutes": 85.5,
+          "revisedMinutes": 85.5,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.5893,
+              "revised": 0.5215,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2239,
+              "revised": 0.1688,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0612,
+              "revised": 0.0388,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.0741837133333333,
+          "revisedBrier": 0.08632037666666668
+        },
+        {
+          "playerId": "nadir-zortea",
+          "name": "Nadir Zortea",
+          "teamId": "bologna",
+          "actualShots": 2,
+          "originalShots": 0.95,
+          "revisedShots": 0.7869,
+          "originalMinutes": 77.9,
+          "revisedMinutes": 77.9,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6133,
+              "revised": 0.5447,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2459,
+              "revised": 0.1865,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.0713,
+              "revised": 0.0456,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.24109579666666667,
+          "revisedBrier": 0.2903865666666667
+        },
+        {
+          "playerId": "lewis-ferguson",
+          "name": "Lewis Ferguson",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 1.04,
+          "revisedShots": 0.8614,
+          "originalMinutes": 87.4,
+          "revisedMinutes": 87.4,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6465,
+              "revised": 0.5774,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.279,
+              "revised": 0.2134,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0878,
+              "revised": 0.0567,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.07017069666666668,
+          "revisedBrier": 0.07578173666666667
+        },
+        {
+          "playerId": "tommaso-pobega",
+          "name": "Tommaso Pobega",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 1.93,
+          "revisedShots": 1.5986,
+          "originalMinutes": 81,
+          "revisedMinutes": 81,
+          "actualMinutes": 87,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.8549,
+              "revised": 0.7978,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.5747,
+              "revised": 0.4746,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.3044,
+              "revised": 0.2163,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.14799781999999997,
+          "revisedBrier": 0.10430523000000001
+        },
+        {
+          "playerId": "federico-bernardeschi",
+          "name": "Federico Bernardeschi",
+          "teamId": "bologna",
+          "actualShots": 1,
+          "originalShots": 3.24,
+          "revisedShots": 2.6836,
+          "originalMinutes": 77.7,
+          "revisedMinutes": 77.7,
+          "actualMinutes": 55,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9608,
+              "revised": 0.9317,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.8339,
+              "revised": 0.7483,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.6284,
+              "revised": 0.5023,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.36393747,
+          "revisedBrier": 0.27230768999999994
+        },
+        {
+          "playerId": "jens-odgaard",
+          "name": "Jens Odgaard",
+          "teamId": "bologna",
+          "actualShots": 2,
+          "originalShots": 2.46,
+          "revisedShots": 2.0376,
+          "originalMinutes": 73.5,
+          "revisedMinutes": 73.5,
+          "actualMinutes": 65,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9146,
+              "revised": 0.8697,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.7044,
+              "revised": 0.6041,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.4459,
+              "revised": 0.3335,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.09783311,
+          "revisedBrier": 0.09497905000000001
+        },
+        {
+          "playerId": "mbangula",
+          "name": "Mbangula",
+          "teamId": "bologna",
+          "actualShots": 0,
+          "originalShots": 1.6,
+          "revisedShots": 1.7988,
+          "originalMinutes": 57.4,
+          "revisedMinutes": 77.9,
+          "actualMinutes": 55,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7981,
+              "revised": 0.8345,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.4751,
+              "revised": 0.5368,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.2166,
+              "revised": 0.2691,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.30319972666666667,
+          "revisedBrier": 0.35231976666666664
+        }
+      ]
+    },
+    {
+      "matchId": "frosinone-parma-2026-27-md-13",
+      "date": "2026-11-28",
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "archive": {
+        "commit": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e",
+        "availableAt": "2026-11-28T14:44:51+01:00",
+        "predictionGeneratedAt": "2026-11-28T13:24:55.594Z",
+        "kickoffAt": "2026-11-28T14:00:00.000Z"
+      },
+      "metrics": {
+        "players": 20,
+        "originalMAE": 1.249,
+        "revisedMAE": 1.102645,
+        "originalBrier": 0.21979,
+        "revisedBrier": 0.199267,
+        "thresholds": {
+          "1": {
+            "n": 20,
+            "originalBrier": 0.187971,
+            "revisedBrier": 0.176884
+          },
+          "2": {
+            "n": 20,
+            "originalBrier": 0.262461,
+            "revisedBrier": 0.245635
+          },
+          "3": {
+            "n": 20,
+            "originalBrier": 0.208939,
+            "revisedBrier": 0.175281
+          }
+        }
+      },
+      "excluded": [],
+      "teams": [
+        {
+          "teamId": "frosinone",
+          "status": "COMPLETE",
+          "reason": null,
+          "starterShots": 16.025700275991195,
+          "substituteShots": 1.6742997240088098
+        },
+        {
+          "teamId": "parma",
+          "status": "COMPLETE",
+          "reason": null,
+          "starterShots": 10.414418913129266,
+          "substituteShots": 2.3855810868707352
+        }
+      ],
+      "examples": [
+        {
+          "playerId": "tomas-bobcek",
+          "name": "Tomáš Bobček",
+          "teamId": "frosinone",
+          "actualShots": 6,
+          "originalShots": 1.44,
+          "revisedShots": 2.2247,
+          "originalMinutes": 39,
+          "revisedMinutes": 74,
+          "actualMinutes": 81,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7631,
+              "revised": 0.8919,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.4219,
+              "revised": 0.6514,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.1762,
+              "revised": 0.3839,
+              "y": 1
+            }
+          ],
+          "originalBrier": 0.35632255333333335,
+          "revisedBrier": 0.17092892666666668
+        },
+        {
+          "playerId": "enrico-del-prato",
+          "name": "Enrico Del Prato",
+          "teamId": "parma",
+          "actualShots": 0,
+          "originalShots": 1.43,
+          "revisedShots": 0.9385,
+          "originalMinutes": 88.6,
+          "revisedMinutes": 88.6,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7607,
+              "revised": 0.6088,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.4185,
+              "revised": 0.2416,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.1738,
+              "revised": 0.0693,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.2613377266666667,
+          "revisedBrier": 0.14460349666666666
+        },
+        {
+          "playerId": "fares-ghedjemis",
+          "name": "Farès Ghedjemis",
+          "teamId": "frosinone",
+          "actualShots": 1,
+          "originalShots": 3.96,
+          "revisedShots": 3.2227,
+          "originalMinutes": 83.8,
+          "revisedMinutes": 83.8,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9809,
+              "revised": 0.9602,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.9054,
+              "revised": 0.8317,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.756,
+              "revised": 0.6248,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.4638833233333333,
+          "revisedBrier": 0.36122799
+        }
+      ],
+      "rows": [
+        {
+          "playerId": "anthony-oyono",
+          "name": "Anthony Oyono",
+          "teamId": "frosinone",
+          "actualShots": 3,
+          "originalShots": 0.99,
+          "revisedShots": 0.8952,
+          "originalMinutes": 76.1,
+          "revisedMinutes": 84.6,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6284,
+              "revised": 0.5915,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2606,
+              "revised": 0.2258,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.0785,
+              "revised": 0.0621,
+              "y": 1
+            }
+          ],
+          "originalBrier": 0.5113203900000001,
+          "revisedBrier": 0.5486380999999999
+        },
+        {
+          "playerId": "gabriele-calvani",
+          "name": "Gabriele Calvani",
+          "teamId": "frosinone",
+          "actualShots": 1,
+          "originalShots": 0.88,
+          "revisedShots": 0.7161,
+          "originalMinutes": 87.3,
+          "revisedMinutes": 87.3,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.5852,
+              "revised": 0.5113,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2202,
+              "revised": 0.1614,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0596,
+              "revised": 0.0361,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.07469974666666666,
+          "revisedBrier": 0.08872695333333334
+        },
+        {
+          "playerId": "ilario-monterisi",
+          "name": "Ilario Monterisi",
+          "teamId": "frosinone",
+          "actualShots": 1,
+          "originalShots": 1.05,
+          "revisedShots": 0.9301,
+          "originalMinutes": 78.3,
+          "revisedMinutes": 85.2,
+          "actualMinutes": 45,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6501,
+              "revised": 0.6055,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2826,
+              "revised": 0.2385,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0897,
+              "revised": 0.0679,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.07011295333333334,
+          "revisedBrier": 0.07237430333333332
+        },
+        {
+          "playerId": "gabriele-bracaglia",
+          "name": "Gabriele Bracaglia",
+          "teamId": "frosinone",
+          "actualShots": 0,
+          "originalShots": 0.9,
+          "revisedShots": 0.9164,
+          "originalMinutes": 57.3,
+          "revisedMinutes": 71.7,
+          "actualMinutes": 78,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.5934,
+              "revised": 0.6,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.2275,
+              "revised": 0.2335,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0629,
+              "revised": 0.0656,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.13594540666666668,
+          "revisedBrier": 0.13960853666666664
+        },
+        {
+          "playerId": "giacomo-calo",
+          "name": "Giacomo Calo",
+          "teamId": "frosinone",
+          "actualShots": 4,
+          "originalShots": 2.61,
+          "revisedShots": 2.124,
+          "originalMinutes": 84.2,
+          "revisedMinutes": 84.2,
+          "actualMinutes": 77,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9265,
+              "revised": 0.8804,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.7345,
+              "revised": 0.6265,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.4841,
+              "revised": 0.3568,
+              "y": 1
+            }
+          ],
+          "originalBrier": 0.11401510333333333,
+          "revisedBrier": 0.18917088333333335
+        },
+        {
+          "playerId": "patrizio-masini",
+          "name": "Patrizio Masini",
+          "teamId": "frosinone",
+          "actualShots": 2,
+          "originalShots": 1.04,
+          "revisedShots": 1.0576,
+          "originalMinutes": 62,
+          "revisedMinutes": 77.5,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6465,
+              "revised": 0.6527,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.279,
+              "revised": 0.2854,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.0878,
+              "revised": 0.0912,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.21750403000000004,
+          "revisedBrier": 0.21319596333333338
+        },
+        {
+          "playerId": "fares-ghedjemis",
+          "name": "Farès Ghedjemis",
+          "teamId": "frosinone",
+          "actualShots": 1,
+          "originalShots": 3.96,
+          "revisedShots": 3.2227,
+          "originalMinutes": 83.8,
+          "revisedMinutes": 83.8,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9809,
+              "revised": 0.9602,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.9054,
+              "revised": 0.8317,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.756,
+              "revised": 0.6248,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.4638833233333333,
+          "revisedBrier": 0.36122799
+        },
+        {
+          "playerId": "romano-schmid",
+          "name": "Romano Schmid",
+          "teamId": "frosinone",
+          "actualShots": 2,
+          "originalShots": 1.65,
+          "revisedShots": 1.3428,
+          "originalMinutes": 76.9,
+          "revisedMinutes": 76.9,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.808,
+              "revised": 0.7389,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.4911,
+              "revised": 0.3883,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.2296,
+              "revised": 0.1529,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.11618645666666667,
+          "revisedBrier": 0.1552428366666667
+        },
+        {
+          "playerId": "giorgi-kvernadze",
+          "name": "Giorgi Kvernadze",
+          "teamId": "frosinone",
+          "actualShots": 1,
+          "originalShots": 3.19,
+          "revisedShots": 2.596,
+          "originalMinutes": 74.7,
+          "revisedMinutes": 74.7,
+          "actualMinutes": 73,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9588,
+              "revised": 0.9254,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.8275,
+              "revised": 0.7318,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.618,
+              "revised": 0.4806,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.3561258966666667,
+          "revisedBrier": 0.25735758666666664
+        },
+        {
+          "playerId": "tomas-bobcek",
+          "name": "Tomáš Bobček",
+          "teamId": "frosinone",
+          "actualShots": 6,
+          "originalShots": 1.44,
+          "revisedShots": 2.2247,
+          "originalMinutes": 39,
+          "revisedMinutes": 74,
+          "actualMinutes": 81,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7631,
+              "revised": 0.8919,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.4219,
+              "revised": 0.6514,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.1762,
+              "revised": 0.3839,
+              "y": 1
+            }
+          ],
+          "originalBrier": 0.35632255333333335,
+          "revisedBrier": 0.17092892666666668
+        },
+        {
+          "playerId": "enrico-del-prato",
+          "name": "Enrico Del Prato",
+          "teamId": "parma",
+          "actualShots": 0,
+          "originalShots": 1.43,
+          "revisedShots": 0.9385,
+          "originalMinutes": 88.6,
+          "revisedMinutes": 88.6,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7607,
+              "revised": 0.6088,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.4185,
+              "revised": 0.2416,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.1738,
+              "revised": 0.0693,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.2613377266666667,
+          "revisedBrier": 0.14460349666666666
+        },
+        {
+          "playerId": "mariano-troilo",
+          "name": "Mariano Troilo",
+          "teamId": "parma",
+          "actualShots": 0,
+          "originalShots": 1,
+          "revisedShots": 0.6563,
+          "originalMinutes": 88.7,
+          "revisedMinutes": 88.7,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.6321,
+              "revised": 0.4812,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.2642,
+              "revised": 0.1408,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0803,
+              "revised": 0.029,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.15860004666666666,
+          "revisedBrier": 0.08407302666666666
+        },
+        {
+          "playerId": "abdoulaye-ndiaye",
+          "name": "Abdoulaye Ndiaye",
+          "teamId": "parma",
+          "actualShots": 1,
+          "originalShots": 0.48,
+          "revisedShots": 0.4678,
+          "originalMinutes": 41.9,
+          "revisedMinutes": 62.3,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.3812,
+              "revised": 0.3736,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.0842,
+              "revised": 0.0806,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0129,
+              "revised": 0.0121,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.13005649666666666,
+          "revisedBrier": 0.13300657666666668
+        },
+        {
+          "playerId": "benjamin-cremaschi",
+          "name": "Benjamin Cremaschi",
+          "teamId": "parma",
+          "actualShots": 0,
+          "originalShots": 0.68,
+          "revisedShots": 0.7415,
+          "originalMinutes": 34.8,
+          "revisedMinutes": 57.9,
+          "actualMinutes": 70,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.4934,
+              "revised": 0.5236,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.1489,
+              "revised": 0.1704,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0318,
+              "revised": 0.0394,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.08887533666666668,
+          "revisedBrier": 0.10158182666666664
+        },
+        {
+          "playerId": "giovanni-fabbian",
+          "name": "Giovanni Fabbian",
+          "teamId": "parma",
+          "actualShots": 0,
+          "originalShots": 1.51,
+          "revisedShots": 1.175,
+          "originalMinutes": 57.7,
+          "revisedMinutes": 68.4,
+          "actualMinutes": 58,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.7791,
+              "revised": 0.6912,
+              "y": 0
+            },
+            {
+              "threshold": 2,
+              "original": 0.4455,
+              "revised": 0.3283,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.1937,
+              "revised": 0.1151,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.28099558333333335,
+          "revisedBrier": 0.19959544666666665
+        },
+        {
+          "playerId": "hans-nicolussi-caviglia",
+          "name": "Hans Nicolussi Caviglia",
+          "teamId": "parma",
+          "actualShots": 2,
+          "originalShots": 0.88,
+          "revisedShots": 1.1046,
+          "originalMinutes": 39.1,
+          "revisedMinutes": 74.7,
+          "actualMinutes": 59,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.5852,
+              "revised": 0.6687,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2202,
+              "revised": 0.3027,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.0596,
+              "revised": 0.1005,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.26123308,
+          "revisedBrier": 0.2020290766666667
+        },
+        {
+          "playerId": "mandela-keita",
+          "name": "Mandela Keita",
+          "teamId": "parma",
+          "actualShots": 3,
+          "originalShots": 1.03,
+          "revisedShots": 0.676,
+          "originalMinutes": 87.4,
+          "revisedMinutes": 87.4,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.643,
+              "revised": 0.4914,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.2753,
+              "revised": 0.1475,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.0859,
+              "revised": 0.0313,
+              "y": 1
+            }
+          ],
+          "originalBrier": 0.49607263333333335,
+          "revisedBrier": 0.6412699666666667
+        },
+        {
+          "playerId": "franco-carboni",
+          "name": "Franco Carboni",
+          "teamId": "parma",
+          "actualShots": 1,
+          "originalShots": 0.76,
+          "revisedShots": 0.7122,
+          "originalMinutes": 50.5,
+          "revisedMinutes": 72.1,
+          "actualMinutes": 58,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.5323,
+              "revised": 0.5094,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.1769,
+              "revised": 0.1601,
+              "y": 0
+            },
+            {
+              "threshold": 3,
+              "original": 0.0418,
+              "revised": 0.0356,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.08392804666666666,
+          "revisedBrier": 0.08919591
+        },
+        {
+          "playerId": "nesta-elphege",
+          "name": "Nesta Elphege",
+          "teamId": "parma",
+          "actualShots": 2,
+          "originalShots": 2.04,
+          "revisedShots": 1.9679,
+          "originalMinutes": 52.1,
+          "revisedMinutes": 76.6,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.87,
+              "revised": 0.8602,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.6047,
+              "revised": 0.5852,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.3341,
+              "revised": 0.3146,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.09492830000000001,
+          "revisedBrier": 0.09685874666666666
+        },
+        {
+          "playerId": "el-bilal-toure",
+          "name": "El Bilal Touré",
+          "teamId": "parma",
+          "actualShots": 2,
+          "originalShots": 2.98,
+          "revisedShots": 1.9745,
+          "originalMinutes": 75.7,
+          "revisedMinutes": 76.4,
+          "actualMinutes": 90,
+          "thresholds": [
+            {
+              "threshold": 1,
+              "original": 0.9492,
+              "revised": 0.8612,
+              "y": 1
+            },
+            {
+              "threshold": 2,
+              "original": 0.7978,
+              "revised": 0.587,
+              "y": 1
+            },
+            {
+              "threshold": 3,
+              "original": 0.5723,
+              "revised": 0.3164,
+              "y": 0
+            }
+          ],
+          "originalBrier": 0.12366425666666668,
+          "revisedBrier": 0.09664780000000002
+        }
+      ]
+    },
+    {
+      "matchId": "torino-lazio-2026-27-md-13",
+      "date": "2026-11-28",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "archive": {
+        "commit": "0eed9c39766b9c4acc9f57194be69fd34ea55b31",
+        "availableAt": "2026-11-28T17:35:07+01:00",
+        "predictionGeneratedAt": "2026-11-28T16:26:12.001Z",
+        "kickoffAt": "2026-11-28T17:00:00.000Z"
+      },
+      "metrics": {
+        "players": 0,
+        "originalMAE": null,
+        "revisedMAE": null,
+        "originalBrier": null,
+        "revisedBrier": null,
+        "thresholds": {
+          "1": {
+            "n": 0,
+            "originalBrier": null,
+            "revisedBrier": null
+          },
+          "2": {
+            "n": 0,
+            "originalBrier": null,
+            "revisedBrier": null
+          },
+          "3": {
+            "n": 0,
+            "originalBrier": null,
+            "revisedBrier": null
+          }
+        }
+      },
+      "excluded": [
+        {
+          "playerId": "alessio-cacciamani",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "pietro-comuzzo",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "saul-coco",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "patterson",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "mandragora",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "cesare-casadei",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "che-adams",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "nikola-vlasic",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "gvidas-gineitis",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "giovanni-simeone",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "romano-floriani",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "danilho-doekhi",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "oliver-provstgaard",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "alfonso-pedraza",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "fisayo-dele-bashiru",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "reda-belahyane",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "davide-frattesi",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "gustav-isaksen",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "tijjani-noslin",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "playerId": "mattia-zaccagni",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        }
+      ],
+      "teams": [
+        {
+          "teamId": "torino",
+          "status": "ABSTAIN",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        },
+        {
+          "teamId": "lazio",
+          "status": "ABSTAIN",
+          "reason": "UNASSIGNED_ROLE_MINUTES"
+        }
+      ],
+      "examples": [],
+      "rows": []
+    }
+  ],
+  "archives": [
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/normalized/predictions.json",
+      "sha256": "42f3abd581c80c5322fe639bd62e7af2687c2b9c1af8bba3dca6a48e066a9158"
+    },
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/sources/official-lineups-2026-27.json",
+      "sha256": "7e3dcf21a3bed360793437cc9254a34825b6cecfd0837a2abfe74c7617e83e74"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/normalized/predictions.json",
+      "sha256": "5ee3acf0e9df4e207f5f6c5d6d4be96839f7aac72f2346694041f0850b7e7eb5"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/sources/official-lineups-2026-27.json",
+      "sha256": "8804b8c633df601bcac0073691db080051c286f028c5145fed1694721557e29e"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/normalized/predictions.json",
+      "sha256": "f29c69d64ed4c6eab82f33c5705476192bf9e3fafe74f0b8d32370fc1ca1ffc5"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/sources/official-lineups-2026-27.json",
+      "sha256": "4a2c821fb74368720b54868ce15c796490d33e87851de19fdb2b17470ed7ebe9"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/normalized/matches.json",
+      "sha256": "f921298b878858c5cd11aa102f72090c615978b2ae475fce2f6bb69be2b8da9c"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/sources/probable-lineups-md13-2026-27.json",
+      "sha256": "058e401554b66f485071b7065b3a3fbeed2a5ea61cc6403966238c890186fcd8"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/teams/venezia.json",
+      "sha256": "e32e73b430fa987dc81e58aa9a3063796f71cc1b15d9bebca5dfd322a0cb48c4"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/teams/bologna.json",
+      "sha256": "6f57d5d79057653227a6e2d965602466fab43c56ffc0d0f20a8ed80a1e909554"
+    },
+    {
+      "id": "bb54b746ae1412cc7a5de1ebf4f37ff2f2d501e3:data/normalized/team-matchup-profiles-2026-27.json",
+      "sha256": "389d44d8d48c1b33d9ad2492e110c75096210fbac3c463a01c8ac9f14d901eb2"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/normalized/matches.json",
+      "sha256": "12d26b4991725c39d224d7d3cc6b888fa344f02d40fc2bc679127b01f12143ef"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/sources/probable-lineups-md13-2026-27.json",
+      "sha256": "058e401554b66f485071b7065b3a3fbeed2a5ea61cc6403966238c890186fcd8"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/teams/frosinone.json",
+      "sha256": "7e6424e46d86d20663ec75b8c664c6620be48d7027f58f68b7d4d4c356881bd3"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/teams/parma.json",
+      "sha256": "b2da56000084c08f627d5fee8a32be684d2f8ad9996c0b008ac5e2db2e1e52c7"
+    },
+    {
+      "id": "baa2bffb1b601c76423a33d2bff01a8c1bdf988e:data/normalized/team-matchup-profiles-2026-27.json",
+      "sha256": "389d44d8d48c1b33d9ad2492e110c75096210fbac3c463a01c8ac9f14d901eb2"
+    },
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/normalized/matches.json",
+      "sha256": "12d26b4991725c39d224d7d3cc6b888fa344f02d40fc2bc679127b01f12143ef"
+    },
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/sources/probable-lineups-md13-2026-27.json",
+      "sha256": "058e401554b66f485071b7065b3a3fbeed2a5ea61cc6403966238c890186fcd8"
+    },
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/teams/torino.json",
+      "sha256": "4cbe5182a062f2bc822eba62e0891b7943aecc6baa9f77981ec3b4a9066cb0d5"
+    },
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/teams/lazio.json",
+      "sha256": "d8986c6e2b817a3ebc7c5f8b9c9830ff2fcdf3f3c88675b6b6ebf95f51f2e957"
+    },
+    {
+      "id": "0eed9c39766b9c4acc9f57194be69fd34ea55b31:data/normalized/team-matchup-profiles-2026-27.json",
+      "sha256": "389d44d8d48c1b33d9ad2492e110c75096210fbac3c463a01c8ac9f14d901eb2"
+    }
+  ],
+  "protectedHashes": {
+    "data/normalized/matches.json": "749a870cfaf8efe183c281cd84acf6d58ed8725697ff9619824d0a036aff2f8f",
+    "data/normalized/predictions.json": "0780361efce711159df40b758df2122aade997334bb915c476fbb1fef70f59eb",
+    "data/normalized/reading-md13-market-catalog.json": "6c51052e8b1dcaeb021cc3ccddc66bf5b3ed786e45414b0758796395ea315949",
+    "data/normalized/schedina-md13.json": "38735e6c7c5665f33c6369791898cb6b33c6e4a7d2b0d2ce17cdf247e23c1cdb"
+  }
+}

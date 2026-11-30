@@ -15,6 +15,8 @@ const slugAliases = { "hellas-verona": "verona" };
 const teams = read("data/normalized/teams.json");
 const teamDetails = read("data/sources/team-pages/team-details-2026-27.json");
 const fantasyRoster = read("data/sources/fantacalcio-quotations-2026-27.json");
+const { mergeVerifiedRoster } = require("./verified-roster-supplements.cjs");
+const verifiedRosterSupplements = read("data/sources/team-pages/verified-roster-supplements-2026-27.json");
 const shirtNumbers = read("data/sources/team-pages/shirt-numbers-2026-27.json");
 const shirtNumberByPlayer = new Map(shirtNumbers.players.map(player => [`${player.teamId}:${player.playerId}`, player.shirtNumber]));
 const probableLineups = require("../probable-lineups").loadLatestProbableLineups(root);
@@ -60,7 +62,7 @@ const officializeSquad = (teamId, payload) => {
   const official = fantasyRoster.players.filter(player => player.teamId === teamId && player.status === "active");
   const missing = official.filter(player => !player.playerId || !byId.has(player.playerId));
   if (missing.length) throw new Error(`${teamId}: profili Fantacalcio mancanti: ${missing.map(player => player.name).join(", ")}`);
-  return { ...payload, rosterSource: fantasyRosterSource(teamId), players: official.map(player => byId.get(player.playerId)) };
+  return { ...payload, rosterSource: fantasyRosterSource(teamId), players: mergeVerifiedRoster(teamId, official.map(player => byId.get(player.playerId)), verifiedRosterSupplements) };
 };
 const generatedSquads = new Map(teams.map(team => {
   const teamId = team.id;
