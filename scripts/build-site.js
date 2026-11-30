@@ -45,7 +45,7 @@ const teamVersion = "20261018-no-player-media-v1";
 const leaderboardVersion = "20261013-md06-results-v1";
 const bettingVersion = "20261127-serie-a-md13";
 const readingVersion = "20261122-current-readings";
-const cupVersion = "20261025-coppa-round16-disclosure-v1";
+const cupVersion = "20261130-coppa-ottavi-calendar-v2";
 const championsVersion = "20261124-champions-md5";
 const headToHeadPath = path.join(root, "data/generated/head-to-head/first-leg-2026-27.json");
 if (!teamPagesOnly && !presentationOnly && fs.existsSync(headToHeadPath)) {

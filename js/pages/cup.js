@@ -11,7 +11,7 @@ const cupRoundConfig=[
   {id:"preliminary",step:"01",label:"Turno preliminare",window:"8–9 agosto 2026"},
   {id:"round-32",step:"02",label:"Trentaduesimi",window:"14–17 agosto 2026"},
   {id:"round-16",step:"03",label:"Sedicesimi",window:"1–15 settembre 2026"},
-  {id:"round-of-16",step:"04",label:"Ottavi di finale",window:"2 dicembre 2026 · 18:00"},
+  {id:"round-of-16",step:"04",label:"Ottavi di finale",window:"1 dicembre 2026 – 26 gennaio 2027 · 21:00"},
   {id:"quarter",step:"05",label:"Quarti di finale",window:"3 febbraio 2027 · 18:00"},
   {id:"semifinal",step:"06",label:"Semifinali",window:"3 e 21 marzo 2027 · 18:00"},
   {id:"final",step:"07",label:"Finale",window:"19 maggio 2027"}
