@@ -27,9 +27,9 @@ function blend(prior, current, equivalentMatches) {
 // Historical inputs are never mutated or equated
 // across competitions. Current overall observations retain partial pooling;
 // historical venue effects and match context remain separate.
-function currentTeamVolume({ matches, historicalProfiles, teamId, targetMatch, metrics = ['totalShots', 'shotsOnTarget', 'wonCorners', 'fouls', 'yellowCards'] }) {
+function currentTeamVolume({ matches, historicalProfiles, teamId, targetMatch, competition = 'serie-a', metrics = ['totalShots', 'shotsOnTarget', 'wonCorners', 'fouls', 'yellowCards'] }) {
   const historical = historicalProfiles.find(p => p.teamId === teamId);
-  const completed = selectCompletedMatches(matches, { competition: 'serie-a', season: targetMatch.season, teamId, asOfMatchday: targetMatch.matchday, asOfDate: targetMatch.date, excludeMatchId: targetMatch.id });
+  const completed = selectCompletedMatches(matches, { competition, season: targetMatch.season, teamId, asOfMatchday: targetMatch.matchday, asOfDate: targetMatch.date, excludeMatchId: targetMatch.id });
   const rows = completed.map(m => {
     const side = m.homeTeam === teamId ? 'home' : 'away', other = side === 'home' ? 'away' : 'home';
     const keys = { totalShots: 'shots', shotsOnTarget: 'shotsOnTarget', wonCorners: 'corners', fouls: 'fouls', yellowCards: 'yellowCards' };

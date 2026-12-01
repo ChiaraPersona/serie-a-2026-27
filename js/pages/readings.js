@@ -214,7 +214,7 @@ function renderTacticalBaselines(match,dataset,teams){
     if(archivedMatch){document.querySelector("#app").innerHTML=`<nav class="reading-back"><a href="lettura.html">← Archivio risultati</a></nav><section class="section"><h1>${esc(teamsName(archivedMatch.homeTeam))} - ${esc(teamsName(archivedMatch.awayTeam))}</h1><p class="reading-final-score">${Number.isFinite(archivedMatch.score?.home)&&Number.isFinite(archivedMatch.score?.away)?`${archivedMatch.score.home} - ${archivedMatch.score.away}`:"N/D"}</p></section>`;return;}
     function teamsName(id){return index.teams.find(t=>t.id===id)?.name||id;}
     const payload=requestedMatchId&&index.fixtureIds.includes(requestedMatchId)?await loadReading(requestedMatchId,index.sharedReadings):index;
-    if(payload.cupReading){setReadingArtifacts(null);const {mountCoppaReading}=await import('./reading-detail/coppa-layout.mjs?v=20261201-coppa-shared-v3');await mountCoppaReading(payload.cupReading,{esc});return;}
+    if(payload.cupReading){setReadingArtifacts(null);const {mountCoppaReading}=await import('./reading-detail/coppa-layout.mjs?v=20261201-coppa-data-v5');await mountCoppaReading(payload.cupReading,{esc});return;}
     const {teams,matches,readings=[],objectiveProfiles=null,teamDirectory=null,teamStyleProfiles=null,predictionDataset=null,headToHeadData=null,refereeProfiles=null,forecastDataset=null}=payload;
     setReadingArtifacts(payload.artifacts||null);
     const league=matches.filter(m=>m.competition==="serie-a"||m.competition==="coppa-italia");
