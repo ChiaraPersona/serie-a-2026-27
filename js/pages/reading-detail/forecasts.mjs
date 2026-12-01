@@ -18,7 +18,7 @@ export function publishedReadingForecasts(catalog,matchId,match=null){
  const unique=new Map();for(const leg of sharedForecastsForMatch(catalog,matchId,match))if(!unique.has(leg.selectionId))unique.set(leg.selectionId,leg);return [...unique.values()];
 }
 export function canPickReading(model,leg){
- return model.fixture.status!=='finished'&&['serie-a','champions'].includes(model.competition)&&isPublishedForecast(leg)&&(isCanonicalModelForecast(leg)||hasVerifiedPlayableQuote(leg));
+ return model.fixture.status!=='finished'&&['serie-a','champions','coppa-italia'].includes(model.competition)&&isPublishedForecast(leg)&&(isCanonicalModelForecast(leg)||hasVerifiedPlayableQuote(leg));
 }
 export function compactForecastMarkup(model){
  const individual=leg=>leg.marketScope==='player'||!!forecastPresentation(leg).playerId||['player','player-plus-substitute','duo','player-duo'].includes(leg.betSelection?.market?.subject?.type);
@@ -27,16 +27,17 @@ export function compactForecastMarkup(model){
 }
 
 export function installForecasts(model,container,shell,providedStore){
- const originals=[...container.childNodes],context={competition:model.competition,season:'2026-27',matchday:model.fixture.matchday};
+ const cup=model.competition==='coppa-italia';
+ const originals=[...container.childNodes],context={competition:model.competition,season:'2026-27',matchday:cup?1:model.fixture.matchday,...(cup?{round:'round-of-16',forecastPolicy:'SERIE_A_CURRENT',label:'Coppa Italia · Ottavi di finale'}:{})};
  const store=providedStore||createPersonalBetslipStore();
- if(!providedStore){store.setContext(context);store.reconcile(store.getSnapshot().selections);}
+ if(!providedStore){store.setContext(context);const saved=store.getSnapshot().selections;store.reconcile(cup?[...saved.filter(s=>(s.matchId||s.betSelection?.identity?.matchId)!==model.fixture.id),...model.forecasts]:saved);}
  const root=document.createElement('div');root.className='rd-forecasts';
- const href=`schedina.html?giornata=${encodeURIComponent(model.fixture.matchday)}${model.competition==='champions'?'&competizione=champions':''}`;
+ const href=cup?'schedina.html?competizione=coppa-italia&turno=ottavi':`schedina.html?giornata=${encodeURIComponent(model.fixture.matchday)}${model.competition==='champions'?'&competizione=champions':''}`;
  root.innerHTML=compactForecastMarkup(model);
  container.replaceChildren(root);
  const trigger=document.createElement('button');trigger.type='button';trigger.className='rd-slip-trigger';trigger.setAttribute('aria-haspopup','dialog');
  const dialog=document.createElement('dialog');dialog.className='rd-slip';dialog.setAttribute('aria-labelledby','rd-slip-title');
- dialog.innerHTML=`<header><div><small>${esc(model.competition==='champions'?'Champions League':'Serie A')} · Giornata ${esc(model.fixture.matchday)}</small><h2 id="rd-slip-title">La mia schedina</h2></div><button type="button" data-close aria-label="Chiudi schedina">×</button></header><div data-slip-content></div><p class="rd-slip-notice" role="status"></p><a href="${esc(href)}">Apri nella pagina Schedina ↗</a>`;
+ dialog.innerHTML=`<header><div><small>${cup?'Coppa Italia · Ottavi di finale':`${esc(model.competition==='champions'?'Champions League':'Serie A')} · Giornata ${esc(model.fixture.matchday)}`}</small><h2 id="rd-slip-title">La mia schedina</h2></div><button type="button" data-close aria-label="Chiudi schedina">×</button></header><div data-slip-content></div><p class="rd-slip-notice" role="status"></p><a href="${esc(href)}">Apri nella pagina Schedina ↗</a>`;
  if(shell.matches('.rd-shell'))shell.append(trigger,dialog);
  let opener,previousOverflow='';
  const close=()=>dialog.close();

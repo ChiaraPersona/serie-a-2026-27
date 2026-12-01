@@ -29159,5 +29159,801 @@
       "baselineApproved": false
     },
     "isOutsider": false
+  },
+  {
+    "matchId": "oct-1",
+    "fixture": "Inter - Genoa",
+    "startsAt": "2026-12-01T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Carlos Augusto e suo eventuale sostituto 1+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Carlos Augusto e suo eventuale sostituto 1+ tiri",
+    "odds": 1.2,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 73.55,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "844877634",
+    "providerSelectionId": "5498108752",
+    "marketUpdatedAt": "2026-12-01T15:24:41.913Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:oct-1:carlos-augusto:shots",
+    "semanticKeys": [
+      "prediction-v2-player:oct-1:carlos-augusto:shots"
+    ],
+    "selectionId": "forecast:v2:oct-1:carlos-augusto:shots:1",
+    "playerId": "carlos-augusto",
+    "playerName": "Carlos Augusto",
+    "teamId": "inter",
+    "lineupEligibility": {
+      "eligible": false,
+      "status": "official-nonstarter",
+      "source": "user-provided-probable-lineups",
+      "sourceUpdatedAt": "2026-12-01",
+      "playerId": "carlos-augusto",
+      "playerName": "Carlos Augusto"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:oct-1:carlos-augusto:shots:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "oct-1",
+        "provider": "sisal",
+        "providerMarketId": "844877634",
+        "providerSelectionId": "5498108752"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Carlos Augusto e suo eventuale sostituto 1+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "carlos-augusto",
+          "name": "Carlos Augusto",
+          "teamId": "inter"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "CARLOS AUGUSTO U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "367229",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.2,
+        "verifiedAt": "2026-12-01T16:48:54.673Z",
+        "marketUpdatedAt": "2026-12-01T15:24:41.913Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/coppa-italia?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/coppa-italia.json",
+          "rawFile": "data/raw/odds/sisal/coppa-italia/2026-12-01T16-48-54-673Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "OUTSIDER",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Media",
+          "reason": "storico 1 /90 su 1753 minuti; current 2 /90 su 774 minuti; peso current effettivo 27.5% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 73.55,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:carlos-augusto:shots:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over05",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": "2026-12-01T18:19:55.572Z",
+          "modelTarget": "player:carlos-augusto:shots:1+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:carlos-augusto:shots:1+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · CARLOS AUGUSTO U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:oct-1:carlos-augusto:shots",
+        "semanticKeys": [
+          "prediction-v2-player:oct-1:carlos-augusto:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "qualified-shots-outsider"
+      ],
+      "role": "Difensore",
+      "detailedRole": "Difensore centrale sinistro",
+      "expectedMinutes": 78.1,
+      "projectedShots": 1.33,
+      "projectedShotsOnTarget": 0.36,
+      "stability": "medium",
+      "matchupEvidence": [
+        "canale left: 41.3%",
+        "vulnerabilita avversaria sulle fasce",
+        "15.5 tiri concessi/gara nel campione di sede",
+        "profilo posizionale specifico non disponibile"
+      ],
+      "outsiderScore": 60.7,
+      "outsiderConfidence": "medium",
+      "individualModelProbabilityPct": 73.55,
+      "individualModelTarget": "player:carlos-augusto:shots:1+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 6,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:carlos-augusto:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    },
+    "context": {
+      "competition": "coppa-italia",
+      "season": "2026-27",
+      "matchday": 1,
+      "round": "round-of-16",
+      "forecastPolicy": "SERIE_A_CURRENT",
+      "label": "Coppa Italia · Ottavi di finale"
+    },
+    "publication": {
+      "status": "PRELIMINARY",
+      "selectionGate": "SHARED_SERIE_A_PLAYER_FORECAST_INTEGRATION"
+    },
+    "isOutsider": true,
+    "archiveReason": "OFFICIAL_NONSTARTER"
+  },
+  {
+    "matchId": "oct-1",
+    "fixture": "Inter - Genoa",
+    "startsAt": "2026-12-01T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Curtis Jones e suo eventuale sostituto 1+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Curtis Jones e suo eventuale sostituto 1+ tiri",
+    "odds": 1.16,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 71.35,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "844877631",
+    "providerSelectionId": "5498108746",
+    "marketUpdatedAt": "2026-12-01T15:24:41.917Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:oct-1:curtis-jones:shots",
+    "semanticKeys": [
+      "prediction-v2-player:oct-1:curtis-jones:shots"
+    ],
+    "selectionId": "forecast:v2:oct-1:curtis-jones:shots:1",
+    "playerId": "curtis-jones",
+    "playerName": "Curtis Jones",
+    "teamId": "inter",
+    "lineupEligibility": {
+      "eligible": false,
+      "status": "official-nonstarter",
+      "source": "user-provided-probable-lineups",
+      "sourceUpdatedAt": "2026-12-01",
+      "playerId": "curtis-jones",
+      "playerName": "Curtis Jones"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:oct-1:curtis-jones:shots:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "oct-1",
+        "provider": "sisal",
+        "providerMarketId": "844877631",
+        "providerSelectionId": "5498108746"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Curtis Jones e suo eventuale sostituto 1+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "curtis-jones",
+          "name": "Curtis Jones",
+          "teamId": "inter"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "CURTIS JONES U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "368217",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.16,
+        "verifiedAt": "2026-12-01T16:48:54.673Z",
+        "marketUpdatedAt": "2026-12-01T15:24:41.917Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/coppa-italia?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/coppa-italia.json",
+          "rawFile": "data/raw/odds/sisal/coppa-italia/2026-12-01T16-48-54-673Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "OUTSIDER",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Media",
+          "reason": "storico 1.1 /90 su 1929 minuti; current 0.7 /90 su 268 minuti; peso current effettivo 19.1% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 71.35,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:curtis-jones:shots:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over05",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": "2026-12-01T18:19:55.572Z",
+          "modelTarget": "player:curtis-jones:shots:1+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:curtis-jones:shots:1+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · CURTIS JONES U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:oct-1:curtis-jones:shots",
+        "semanticKeys": [
+          "prediction-v2-player:oct-1:curtis-jones:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "qualified-shots-outsider"
+      ],
+      "role": "Centrocampista",
+      "detailedRole": "Centrocampista centrale",
+      "expectedMinutes": 84.6,
+      "projectedShots": 1.25,
+      "projectedShotsOnTarget": 0.36,
+      "stability": "medium",
+      "matchupEvidence": [
+        "canale central: 40.9%",
+        "vulnerabilita avversaria centrale",
+        "15.5 tiri concessi/gara nel campione di sede",
+        "profilo posizionale specifico non disponibile"
+      ],
+      "outsiderScore": 56.8,
+      "outsiderConfidence": "medium",
+      "individualModelProbabilityPct": 71.35,
+      "individualModelTarget": "player:curtis-jones:shots:1+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 7,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:curtis-jones:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    },
+    "context": {
+      "competition": "coppa-italia",
+      "season": "2026-27",
+      "matchday": 1,
+      "round": "round-of-16",
+      "forecastPolicy": "SERIE_A_CURRENT",
+      "label": "Coppa Italia · Ottavi di finale"
+    },
+    "publication": {
+      "status": "PRELIMINARY",
+      "selectionGate": "SHARED_SERIE_A_PLAYER_FORECAST_INTEGRATION"
+    },
+    "isOutsider": true,
+    "archiveReason": "OFFICIAL_NONSTARTER"
+  },
+  {
+    "matchId": "oct-1",
+    "fixture": "Inter - Genoa",
+    "startsAt": "2026-12-01T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Elias Havel e suo eventuale sostituto 3+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 2.5,
+    "selection": "OVER",
+    "label": "Elias Havel e suo eventuale sostituto 3+ tiri",
+    "odds": 2.25,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 46.64,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "844861205",
+    "providerSelectionId": "5498110740",
+    "marketUpdatedAt": "2026-12-01T15:24:41.914Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:oct-1:elias-havel:shots",
+    "semanticKeys": [
+      "prediction-v2-player:oct-1:elias-havel:shots"
+    ],
+    "selectionId": "forecast:v2:oct-1:elias-havel:shots:3",
+    "playerId": "elias-havel",
+    "playerName": "Elias Havel",
+    "teamId": "genoa",
+    "lineupEligibility": {
+      "eligible": false,
+      "status": "official-nonstarter",
+      "source": "user-provided-probable-lineups",
+      "sourceUpdatedAt": "2026-12-01",
+      "playerId": "elias-havel",
+      "playerName": "Elias Havel"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:oct-1:elias-havel:shots:3",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "oct-1",
+        "provider": "sisal",
+        "providerMarketId": "844861205",
+        "providerSelectionId": "5498110740"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Elias Havel e suo eventuale sostituto 3+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 2.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "elias-havel",
+          "name": "Elias Havel",
+          "teamId": "genoa"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "HAVEL E. U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "543224",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 2.25,
+        "verifiedAt": "2026-12-01T16:48:54.673Z",
+        "marketUpdatedAt": "2026-12-01T15:24:41.914Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/coppa-italia?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/coppa-italia.json",
+          "rawFile": "data/raw/odds/sisal/coppa-italia/2026-12-01T16-48-54-673Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "INTERESSANTE",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "reason": "storico 2.8 /90 su 2311 minuti; current 0 /90 su 8 minuti; peso current effettivo 0.5% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 46.64,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:elias-havel:shots:3+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over25",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": "2026-12-01T18:19:55.572Z",
+          "modelTarget": "player:elias-havel:shots:3+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:elias-havel:shots:3+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · HAVEL E. U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:oct-1:elias-havel:shots",
+        "semanticKeys": [
+          "prediction-v2-player:oct-1:elias-havel:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "Attaccante",
+      "detailedRole": "Attaccante",
+      "expectedMinutes": 80.5,
+      "projectedShots": 2.54,
+      "projectedShotsOnTarget": 1.22,
+      "stability": "low",
+      "matchupEvidence": [
+        "canale central: 18.2%",
+        "9.6 tiri concessi/gara nel campione di sede",
+        "profilo posizionale specifico non disponibile"
+      ],
+      "outsiderScore": null,
+      "outsiderConfidence": null,
+      "individualModelProbabilityPct": 46.64,
+      "individualModelTarget": "player:elias-havel:shots:3+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 9,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:elias-havel:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    },
+    "context": {
+      "competition": "coppa-italia",
+      "season": "2026-27",
+      "matchday": 1,
+      "round": "round-of-16",
+      "forecastPolicy": "SERIE_A_CURRENT",
+      "label": "Coppa Italia · Ottavi di finale"
+    },
+    "publication": {
+      "status": "PRELIMINARY",
+      "selectionGate": "SHARED_SERIE_A_PLAYER_FORECAST_INTEGRATION"
+    },
+    "isOutsider": false,
+    "archiveReason": "OFFICIAL_NONSTARTER"
+  },
+  {
+    "matchId": "oct-1",
+    "fixture": "Inter - Genoa",
+    "startsAt": "2026-12-01T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Elias Havel e suo eventuale sostituto 2+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Elias Havel e suo eventuale sostituto 2+ tiri in porta (pali e traverse inclusi)",
+    "odds": 4.5,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 34.46,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "844878080",
+    "providerSelectionId": "5498109679",
+    "marketUpdatedAt": "2026-12-01T15:24:41.918Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:oct-1:elias-havel:sot",
+    "semanticKeys": [
+      "prediction-v2-player:oct-1:elias-havel:sot"
+    ],
+    "selectionId": "forecast:v2:oct-1:elias-havel:sot:2",
+    "playerId": "elias-havel",
+    "playerName": "Elias Havel",
+    "teamId": "genoa",
+    "lineupEligibility": {
+      "eligible": false,
+      "status": "official-nonstarter",
+      "source": "user-provided-probable-lineups",
+      "sourceUpdatedAt": "2026-12-01",
+      "playerId": "elias-havel",
+      "playerName": "Elias Havel"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:oct-1:elias-havel:sot:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "oct-1",
+        "provider": "sisal",
+        "providerMarketId": "844878080",
+        "providerSelectionId": "5498109679"
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Elias Havel e suo eventuale sostituto 2+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "elias-havel",
+          "name": "Elias Havel",
+          "teamId": "genoa"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "HAVEL E. U/O 1.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "543224",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 4.5,
+        "verifiedAt": "2026-12-01T16:48:54.673Z",
+        "marketUpdatedAt": "2026-12-01T15:24:41.918Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/coppa-italia?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/coppa-italia.json",
+          "rawFile": "data/raw/odds/sisal/coppa-italia/2026-12-01T16-48-54-673Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "INTERESSANTE",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "reason": "storico 1.4 /90 su 2311 minuti; current 0 /90 su 8 minuti; peso current effettivo 0.5% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 34.46,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:elias-havel:sot:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over15",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": "2026-12-01T18:19:55.572Z",
+          "modelTarget": "player:elias-havel:sot:2+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:elias-havel:sot:2+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · HAVEL E. U/O 1.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:oct-1:elias-havel:sot",
+        "semanticKeys": [
+          "prediction-v2-player:oct-1:elias-havel:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "Attaccante",
+      "detailedRole": "Attaccante",
+      "expectedMinutes": 80.5,
+      "projectedShots": 2.54,
+      "projectedShotsOnTarget": 1.22,
+      "stability": "low",
+      "matchupEvidence": [
+        "canale central: 18.2%",
+        "9.6 tiri concessi/gara nel campione di sede",
+        "profilo posizionale specifico non disponibile"
+      ],
+      "outsiderScore": null,
+      "outsiderConfidence": null,
+      "individualModelProbabilityPct": 34.46,
+      "individualModelTarget": "player:elias-havel:sot:2+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 16,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:elias-havel:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    },
+    "context": {
+      "competition": "coppa-italia",
+      "season": "2026-27",
+      "matchday": 1,
+      "round": "round-of-16",
+      "forecastPolicy": "SERIE_A_CURRENT",
+      "label": "Coppa Italia · Ottavi di finale"
+    },
+    "publication": {
+      "status": "PRELIMINARY",
+      "selectionGate": "SHARED_SERIE_A_PLAYER_FORECAST_INTEGRATION"
+    },
+    "isOutsider": false,
+    "archiveReason": "OFFICIAL_NONSTARTER"
   }
 ]

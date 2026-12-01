@@ -69,7 +69,6 @@ function build({matchday=null,refreshArchived=false}={}){
  }
  require('./build-reading-shared-data.cjs').build();
  require('./build-coppa-readings.cjs').build();
- require('./build-coppa-schedina.cjs').build();
  require('./spatial-prospective/auto-capture.cjs').autoCapture(root);
  require('./research/player-spatial/auto-capture.cjs').autoCapture(root);
  require('./research/player-spatial-v2/auto-capture.cjs').autoCapture(root);

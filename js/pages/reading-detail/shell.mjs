@@ -1,6 +1,6 @@
 import {icon} from '../../components/icon.mjs';
 import {imageSource} from '../../core/image-source.mjs?v=20261022-assets-v1';
-import {installForecasts} from './forecasts.mjs?v=20261025-clean-copy';
+import {installForecasts} from './forecasts.mjs?v=20261201-coppa-individuals';
 import {installScenario} from './scenario.mjs?v=20261121-clean-reading-copy';
 import {loadEvidence,readArtifact} from './evidence.mjs?v=20261115-archive-v1';
 import {installPeople} from './people.mjs?v=20261201-coppa-season';
@@ -127,7 +127,7 @@ export async function mountReadingShell(model,root=document.querySelector('#app'
       shell.append(group);
       const link=document.createElement('a');link.href='#'+group.id;link.textContent=title;link.dataset.sectionLink=key;linkStrip.append(link);
     }
-    if(model.competition==='serie-a'&&visibleDefinitions.some(([key])=>key==='pronostici')){const forecasts=installForecasts(model,groups.get('pronostici').lastElementChild,shell,options.store);undo.push(forecasts.undo);}
+    if(['serie-a','coppa-italia'].includes(model.competition)&&visibleDefinitions.some(([key])=>key==='pronostici')){const forecasts=installForecasts(model,groups.get('pronostici').lastElementChild,shell,options.store);undo.push(forecasts.undo);}
     undo.push(installScenario(model,groups.get('scenario').lastElementChild));
     undo.push(installPeople(model,evidence,Object.fromEntries([...groups].map(([key,group])=>[key,group.lastElementChild])),shell));
     if(model.competition==='champions'&&!groups.get('disciplina').querySelector('.prediction-booked-panel')){

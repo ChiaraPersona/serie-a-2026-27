@@ -14,7 +14,13 @@ function buildRegistry(){
   for(const file of fs.readdirSync(path.join(root,'data/sources')).filter(f=>/official-lineups.*\.json$/.test(f))){
     for(const fixture of read('data/sources/'+file).fixtures||[]){
       if(fixture.status&&fixture.status!=='official')continue;
-      if(fixture.teams?.length===2)add(fixture.matchId||fixture.fixtureId,fixture.teams.flatMap(t=>t.players||[]));
+      if(fixture.teams?.length===2){
+        const id=fixture.matchId||fixture.fixtureId,players=fixture.teams.flatMap(t=>t.players||[]);
+        if(file.startsWith('coppa-')){
+          if(players.length!==22||players.some(p=>!p.playerId)||new Set(players.map(p=>p.playerId)).size!==22)throw Error('Undici ufficiali Coppa senza ID canonici completi: '+id);
+          add(id,players);registry[id].exactIdsOnly=true;
+        }else add(id,players);
+      }
     }
   }
   const integration=read('data/normalized/champions-md02-integration-2026-27.json');

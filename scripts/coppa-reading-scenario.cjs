@@ -6,9 +6,10 @@ const {currentGoalInputs}=require('./predictions/current-goal-inputs.cjs');
 const {currentTeamVolume,withDisciplineHistory}=require('./predictions/current-sot-volume.cjs');
 const {readJsonFile}=require('./sisal/dataset-store.cjs');
 const root=path.resolve(__dirname,'..'),read=f=>readJsonFile(path.join(root,f));
-function createContext(){
+function createContext({targetMatchIds=null}={}){
  const inputPaths=['data/normalized/matches.json','data/normalized/referee-matches/2025-26/serie-a.json','data/normalized/team-style-profiles.json','data/normalized/standings-2025-26.json','data/normalized/team-volume-profiles-2025-26.json','data/normalized/understat-serie-a-xg.json','data/normalized/odds/sisal/coppa-italia.json','data/sources/coppa-provider-fixtures-2026-27.json','data/sources/cremonese-pre-como-2026-12-01.json','scripts/coppa-reading-scenario.cjs','scripts/predictions/engine.js','scripts/predictions/current-goal-inputs.cjs','scripts/predictions/current-sot-volume.cjs'];
  inputPaths.push('data/raw/coppa-players/2026-12-01/individual-manifest.json','scripts/coppa-individual-data.cjs','data/normalized/cremonese-season-evidence-2026-27.json');
+ if(fs.existsSync(path.join(root,'data/sources/coppa-official-lineups-2026-27.json')))inputPaths.push('data/sources/coppa-official-lineups-2026-27.json');
  const fingerprint=crypto.createHash('sha256');for(const file of inputPaths)fingerprint.update(file).update(fs.readFileSync(path.join(root,file)));const inputSha256=fingerprint.digest('hex');
  const matches=read('data/normalized/matches.json'),historicalMatches=read('data/normalized/referee-matches/2025-26/serie-a.json').matches;
  const styles=read('data/normalized/team-style-profiles.json').profiles,standings=read('data/normalized/standings-2025-26.json'),volumes=withDisciplineHistory(read('data/normalized/team-volume-profiles-2025-26.json').profiles,historicalMatches);
@@ -23,6 +24,7 @@ function createContext(){
  };
  return function build(fixture,previous=null){
   const {match,teams,cremoneseProfile,probableFormation}=fixture;
+  if(targetMatchIds&&!targetMatchIds.includes(match.id)&&previous?.prediction)return structuredClone(previous);
   const map=mapping.fixtures.find(m=>m.matchId===match.id);assert(map,'Mappatura provider Coppa mancante');
   const event=odds.events.find(e=>e.providerEventId===map.providerEventId);assert(event,'Evento provider Coppa mancante');
   assert.equal(event.startsAt,map.startsAt);assert.equal(event.home.providerTeamId,map.homeProviderTeamId);assert.equal(event.away.providerTeamId,map.awayProviderTeamId);
@@ -63,7 +65,7 @@ function createContext(){
   const projections=result.teamProjections;
   const marketEvaluation={rows:full.marketComparison,recommendations:full.recommendations,dataCompletenessPct:full.dataQuality.completenessPct};
   // Preserve the engine's full technical output; expose only supported team projections.
-  return {generatedAt:new Date(now).toISOString(),inputSha256,inputPaths,marketSnapshot,status:'preliminary',evidence,technical:{expected:result.expected,confidence:result.confidenceResult,marketEvaluation},prediction:{matchId:match.id,engineVersion:ENGINE_VERSION,status:'preliminary',probabilities:{home:result.final[0]*100,draw:result.final[1]*100,away:result.final[2]*100},scoreForecast:result.forecast,confidence:{value:null,level:'Non calibrata per la Coppa Italia'},surprise:result.surprise,teamProjections:projections,shooters,likelyBooked,bookingHypothesis:{status:'PROBABLE_LINEUP_HYPOTHESIS',refereeApplied:false},dataQuality:{label:'Scenario preliminare · Coppa Italia non validata',missing:['Selezioni individuali operative non approvate',...(cremoneseProfile?['Adattamento Serie B del motore esistente','xG correnti Serie B non disponibili']:[])]}}};
+  return {generatedAt:new Date(now).toISOString(),inputSha256,inputPaths,marketSnapshot,status:'preliminary',evidence,technical:{expected:result.expected,confidence:result.confidenceResult,marketEvaluation},prediction:{matchId:match.id,engineVersion:ENGINE_VERSION,status:'preliminary',probabilities:{home:result.final[0]*100,draw:result.final[1]*100,away:result.final[2]*100},scoreForecast:result.forecast,confidence:{value:null,level:'Non calibrata per la Coppa Italia'},surprise:result.surprise,teamProjections:projections,shooters,likelyBooked,bookingHypothesis:{status:fixture.formation?.status==='official'?'OFFICIAL_LINEUP_HYPOTHESIS':'PROBABLE_LINEUP_HYPOTHESIS',refereeApplied:false},dataQuality:{label:'Scenario preliminare · Coppa Italia non validata',missing:['Selezioni individuali operative non approvate',...(cremoneseProfile?['Adattamento Serie B del motore esistente','xG correnti Serie B non disponibili']:[])]}}};
  };
 }
 module.exports={createContext};

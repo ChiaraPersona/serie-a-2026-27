@@ -1,0 +1,25 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+(async()=>{
+ const before=read('data/technical-archive/coppa-ottavi/inter-genoa-before-official.json'),baseline=read('data/technical-archive/coppa-ottavi/unaffected-scenarios-before-official.json');
+ const current=read('data/normalized/coppa-readings-2026-27.json'),schedina=read('data/normalized/schedina-coppa-ottavi.json'),official=read('data/sources/coppa-official-lineups-2026-27.json').fixtures[0],registry=read('data/normalized/official-starter-registry.json');
+ const starters=official.teams.flatMap(t=>t.players.map(p=>p.playerId));assert.equal(starters.length,22);assert.equal(official.teams.flatMap(t=>t.bench).length,25);assert(registry['oct-1'].exactIdsOnly);assert.deepEqual(new Set(registry['oct-1'].ids),new Set(starters));
+ for(const id of ['oct-4','oct-6'])assert.deepEqual(current.fixtures.find(f=>f.match.id===id).scenario,baseline[id],'Previsione estranea alterata: '+id);
+ const fixture=current.fixtures.find(f=>f.match.id==='oct-1');assert.equal(fixture.formation.status,'official');
+ assert.deepEqual(new Set(fixture.scenario.prediction.shooters.allPlayers.map(p=>p.playerId)),new Set(starters.filter(id=>!['ivan-provedel','franz-stolz'].includes(id))));
+ assert(fixture.scenario.prediction.likelyBooked.every(p=>starters.includes(p.playerId)));
+ const all=schedina.marketCatalog.matches.flatMap(m=>m.selections),published=all.filter(l=>l.suggestionAnalysis?.suggested);
+ assert(published.filter(l=>l.matchId==='oct-1'&&l.marketScope==='player').every(l=>starters.includes(l.playerId)));
+ for(const f of current.fixtures)assert.deepEqual(f.marketCatalog.matches,schedina.marketCatalog.matches.filter(m=>m.matchId===f.match.id));
+ const archive=read('data/technical-archive/official-nonstarter-markets.json');
+ for(const old of before.catalog.selections.filter(l=>l.marketScope==='player'&&!starters.includes(l.playerId)))assert(archive.some(l=>l.selectionId===old.selectionId));
+ const {createPersonalBetslipStore,assessSelections}=await import('../js/pages/personal-betslip-store.mjs');
+ const policy=globalThis.officialStarterPolicy,old=before.catalog.selections.find(l=>l.playerId==='carlos-augusto');assert(old);
+ const values=new Map(),storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};
+ const store=createPersonalBetslipStore({storage});store.setContext({competition:'coppa-italia',season:'2026-27',matchday:1,forecastPolicy:'SERIE_A_CURRENT'});policy.configure({});assert.equal(store.add(old).status,'ADDED');policy.configure(registry);store.reconcile(published);
+ const snapshot=store.getSnapshot();assert.equal(snapshot.selections.length,0);assert.equal(store.add(old).status,'OFFICIAL_NON_STARTER');
+ assert(!policy.eligible({...old,playerName:'Lautaro Martínez'}));assert(!policy.eligible({...old,playerId:null,betSelection:{...old.betSelection,market:{...old.betSelection.market,subject:{name:'Lautaro Martínez'}}}}));
+ assert(assessSelections([old]).issues.some(i=>i.type==='OFFICIAL_NON_STARTER'));
+ cp.execFileSync('git',['diff','--exit-code','--','data/normalized/predictions.json','data/normalized/schedina-md14.json','data/normalized/schedina-champions-md05.json','data/normalized/odds/sisal']);
+ console.log('PASS ufficiali Coppa: 22 titolari, 25 riserve, ID esatti, ricalcolo limitato, archivio esclusi e vecchie selezioni/MyCombo bloccate.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
