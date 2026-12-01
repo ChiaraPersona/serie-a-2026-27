@@ -1,6 +1,6 @@
 import {icon} from '../../components/icon.mjs';
 import {imageSource} from '../../core/image-source.mjs?v=20261022-assets-v1';
-import {installForecasts} from './forecasts.mjs?v=20261201-coppa-individuals';
+import {installForecasts} from './forecasts.mjs?v=20261201-coppa-forecast-labels-v2';
 import {installScenario} from './scenario.mjs?v=20261121-clean-reading-copy';
 import {loadEvidence,readArtifact} from './evidence.mjs?v=20261115-archive-v1';
 import {installPeople} from './people.mjs?v=20261201-coppa-season';

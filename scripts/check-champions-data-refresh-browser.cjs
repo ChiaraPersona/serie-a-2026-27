@@ -1,7 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('C:/Users/utente/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'output/champions-data-refresh-2026-11-30');
+const root=path.resolve(__dirname,'..');
+const dateIndex=process.argv.indexOf('--as-of'),asOf=dateIndex<0?'2026-11-30':process.argv[dateIndex+1];
+if(!/^\d{4}-\d{2}-\d{2}$/.test(asOf||''))throw Error('Invalid cutoff');
+const out=path.join(root,'output/champions-data-refresh-'+asOf);
+fs.mkdirSync(out,{recursive:true});
 const squads=JSON.parse(fs.readFileSync(path.join(root,'data/normalized/champions-registered-squads-2026-27.json')));
 const history=JSON.parse(fs.readFileSync(path.join(root,'data/normalized/champions-player-history-context-2025-26.json')));
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};

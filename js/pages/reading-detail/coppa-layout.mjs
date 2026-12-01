@@ -1,10 +1,10 @@
 import {bookingsMarkup} from './bookings.mjs?v=20261201-coppa-clean-v7';
 import {createReadingView} from './view-model.mjs?v=20261022-assets-v1';
-import {mountReadingShell} from './shell.mjs?v=20261201-coppa-official-v10';
+import {mountReadingShell} from './shell.mjs?v=20261201-coppa-forecast-labels-v11';
 import {selectHistoryRows} from './head-to-head.mjs?v=20261121-clean-reading-copy';
 import {recentFormMarkup} from './tactics-history.mjs?v=20261121-clean-reading-copy';
 import {teamMatchHistoryMarkup} from '../../components/team-match-history.mjs?v=20261119-history-results-v6';
-import {publishedReadingForecasts} from './forecasts.mjs?v=20261201-coppa-individuals';
+import {publishedReadingForecasts} from './forecasts.mjs?v=20261201-coppa-forecast-labels-v2';
 
 
 // Cup evidence adapts to the league shell; forecasts arrive from the existing engine.
