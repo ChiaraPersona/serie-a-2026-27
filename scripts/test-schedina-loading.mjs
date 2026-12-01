@@ -27,7 +27,7 @@ try{
     assert.deepEqual(read(`predictions-md${code}.json`).predictions,read('predictions.json').predictions.filter(p=>p.matchId.endsWith(`-md-${code}`)).map(({matchId,combinations})=>({matchId,combinations})));
   }
   const index=JSON.parse(fs.readFileSync('data/generated/schedina-index-2026-27.json'));
-  assert.equal((index.html.match(/class="betting-archive-card /g)||[]).length,18);
+  assert.equal((index.html.match(/class="betting-archive-card /g)||[]).length,20);
   // Failed requests must be retryable, never permanently cached.
   let attempts=0;
   globalThis.fetch=async()=>{attempts++;if(attempts===1)throw Error('temporary');return {ok:true,json:async()=>({ok:true})};};
@@ -39,5 +39,5 @@ try{
   globalThis.location={search:'?competizione=champions&giornata=99'};
   await assert.rejects(createPage({load:async()=>{loads++;throw Error('unexpected load')}}).render(),/Giornata Champions non disponibile/);
   assert.equal(loads,0,'Invalid Champions round fetched data before validation');
-  console.log('PASS scoped cache: concurrent deduplication, fresh official registry per view, retry, filtered archived contracts, MD5–13 projections and 18 index cards');
+  console.log('PASS scoped cache: concurrent deduplication, fresh official registry per view, retry, filtered archived contracts, MD5–13 projections and 20 index cards');
 }finally{globalThis.fetch=oldFetch;}

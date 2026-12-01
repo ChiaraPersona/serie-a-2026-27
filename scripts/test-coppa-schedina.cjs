@@ -1,0 +1,37 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),data=require('../data/normalized/schedina-coppa-ottavi.json');
+const readings=require('../data/normalized/coppa-readings-2026-27.json');
+const {readJsonFile}=require('./sisal/dataset-store.cjs'),odds=readJsonFile('data/normalized/odds/sisal/coppa-italia.json');
+assert.deepEqual(data.fixtureIds,['oct-1','oct-4','oct-6']);
+const legs=data.marketCatalog.matches.flatMap(m=>m.selections);assert.equal(legs.length,5);
+for(const leg of legs){
+ const fixture=readings.fixtures.find(f=>f.match.id===leg.matchId),row=fixture.scenario.technical.marketEvaluation.rows.find(r=>r.providerSelectionId===leg.providerSelectionId);
+ assert(row.qualifies);assert.equal(row.modelProbabilityPct,leg.betSelection.evaluation.modelProbabilityPct);
+ assert.equal(leg.betSelection.quote.decimal,row.odds);assert.equal(leg.publication.status,'PRELIMINARY');
+ const mapping=require('../data/sources/coppa-provider-fixtures-2026-27.json').fixtures.find(f=>f.matchId===leg.matchId);
+ const event=odds.events.find(e=>e.providerEventId===mapping.providerEventId),market=event.markets.find(m=>m.providerMarketId===leg.providerMarketId);assert(market.selections.some(s=>s.providerSelectionId===leg.providerSelectionId&&s.odds===leg.odds));
+ assert(!/UNDER/.test(leg.selection));assert.equal(leg.context.competition,'coppa-italia');
+}
+const {chromium}=require('C:/Users/utente/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
+const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!file.startsWith(root+path.sep))return res.writeHead(403).end();fs.readFile(file,(e,b)=>{res.writeHead(e?404:200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(e?'Missing':b);});});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({channel:'msedge',headless:true}),origin=`http://127.0.0.1:${server.address().port}`,errors=[],out=path.join(root,'output/coppa-readings');
+ try{
+  const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));
+  for(const width of [390,1440]){
+   await page.setViewportSize({width,height:1000});await page.goto(origin+'/schedina.html?competizione=coppa-italia&turno=ottavi');await page.waitForSelector('[data-coppa-workspace]');
+   assert.equal(await page.locator('[data-match-panel]').count(),3);assert.equal(await page.locator('.betting-market-row[data-personal-pick]').count(),5);assert.equal(await page.locator('.betting-match-reading-link').count(),3);
+   assert((await page.locator('[data-match-id="oct-4"]').textContent()).includes('Nessuna selezione supera'));
+   assert(await page.locator('[data-coppa-quote-note]').isVisible());
+   await page.locator('[data-match-open-all]').click();const pick=page.locator('.betting-market-row[data-personal-pick]').first();await pick.click();assert.equal(await pick.getAttribute('aria-pressed'),'true');
+   await page.reload();await page.waitForSelector('[data-coppa-workspace]');assert.equal(await page.locator('.betting-market-row[aria-pressed="true"]').count(),1);
+   await page.locator('[data-match-open-all]').click();assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),`Overflow ${width}`);
+   await page.screenshot({path:path.join(out,`schedina-${width}.png`),fullPage:true});
+   await page.locator('.betting-market-row[aria-pressed="true"]').click();
+  }
+  await page.goto(origin+'/schedina.html');await page.waitForSelector('[data-coppa-round]');assert.equal(await page.locator('[data-coppa-round]').count(),1);
+  await page.goto(origin+'/schedina.html?giornata=14');await page.waitForSelector('.betting-match-panel');assert.equal(await page.locator('[data-coppa-workspace]').count(),0);assert.equal(await page.locator('[data-match-panel]').count(),10);assert.equal(await page.locator('.betting-market-row[aria-pressed="true"]').count(),0);
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'schedina-checks.json'),JSON.stringify({fixtures:data.fixtureIds,legs:legs.length,widths:[390,1440],errors},null,2));console.log('PASS Coppa schedina: contratti e criteri esistenti, 3 partite, salvataggio e isolamento Serie A, desktop/mobile.');
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

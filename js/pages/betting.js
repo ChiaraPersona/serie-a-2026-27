@@ -132,7 +132,7 @@ export function createPage(deps){
       const rows=modelByMatch.get(entry.leg.matchId)||[];rows.push(entry);modelByMatch.set(entry.leg.matchId,rows);
     });
     const predictionsByMatch=new Map(predictions.filter(prediction=>prediction.matchId.endsWith(`-md-${code}`)).map(prediction=>[prediction.matchId,prediction]));
-    const matches=[...matchById.values()].filter(match=>data.championsWorkspace||match.id.endsWith(`-md-${code}`)).sort((left,right)=>`${left.date}T${left.kickoff||"00:00"}`.localeCompare(`${right.date}T${right.kickoff||"00:00"}`));
+    const matches=[...matchById.values()].filter(match=>data.fixtureIds?data.fixtureIds.includes(match.id):data.championsWorkspace||match.id.endsWith(`-md-${code}`)).sort((left,right)=>`${left.date}T${left.kickoff||"00:00"}`.localeCompare(`${right.date}T${right.kickoff||"00:00"}`));
     const panels=matches.map(match=>{
       const home=teamById.get(match.homeTeam)?.name||match.homeTeam,away=teamById.get(match.awayTeam)?.name||match.awayTeam,prediction=predictionsByMatch.get(match.id),combo=prediction?.combinations?.find(item=>item.tier==="Safe"),comboLegs=combo?.legs||[],seen=new Set(),markets=[];
       const catalog=catalogByMatch.get(match.id),shared=sharedForecastsForMatch(data.marketCatalog,match.id,match),entries=data.lineupManaged?shared.map(leg=>({leg,sourceSection:leg.catalogOrigin||"catalogo-mercati"})):data.championsWorkspace?(catalog?.selections||[]).filter(leg=>leg.suggestionAnalysis?.suggested&&(!data.matchday||data.matchday!==3||leg.approvedPreliminary||leg.qualifiedSelection||leg.catalogOrigin==="champions-md03-individual-model")).map(leg=>({leg,sourceSection:leg.catalogOrigin||"archivio-champions"})):catalog?.selections?.length?shared.map(leg=>({leg,sourceSection:leg.catalogOrigin||"catalogo-mercati"})):[...(modelByMatch.get(match.id)||[]),...comboLegs.filter(hasVerifiedPlayableQuote).map(leg=>({leg,sourceSection:"mycombo-partita"}))];
@@ -145,8 +145,8 @@ export function createPage(deps){
       markets.splice(0,markets.length,...uniqueMarkets);
       selectedCount=markets.filter(entry=>entries.includes(entry)).length;
       if(compactForecasts)markets.sort((a,b)=>presentationRank(a.leg)-presentationRank(b.leg));
-      const fixture=`${home} - ${away}`,marketList=markets.length?`<div class="betting-market-columns" aria-hidden="true"><span>Mercato</span><span>Probabilità</span><span>Quota Sisal</span><span>EV</span><span></span></div><ol class="betting-market-list">${data.championsWorkspace?championsGroupedRows(markets,fixture,match):markets.map((entry,index)=>isUnquotedIndividualForecast(entry.leg)?unquotedForecastRow(entry,index):selectableMarketRow(entry,index,fixture,match)).join("")}</ol>`:`<p class="betting-market-empty">Nessun pronostico selezionato per questa partita.</p>`;
-      return `<details class="betting-match-panel" data-match-panel data-match-id="${esc(match.id)}"><summary><span><small>${esc(dateOnly(match.date))} · ${esc(match.kickoff||"Orario N/D")}</small><strong>${esc(home)} - ${esc(away)}</strong></span><span class="betting-match-count">${selectedCount} pronostici selezionati</span><span class="betting-match-toggle" aria-hidden="true">${icon('Plus')}</span></summary><div class="betting-match-body">${marketList}${data.championsWorkspace?`<a class="betting-match-reading-link" href="${esc(match.readingUrl)}">Apri la lettura della partita →</a>`:""}</div></details>`;
+      const fixture=`${home} - ${away}`,marketList=markets.length?`<div class="betting-market-columns" aria-hidden="true"><span>Mercato</span><span>Probabilità</span><span>Quota Sisal</span><span>EV</span><span></span></div><ol class="betting-market-list">${data.championsWorkspace?championsGroupedRows(markets,fixture,match):markets.map((entry,index)=>isUnquotedIndividualForecast(entry.leg)?unquotedForecastRow(entry,index):selectableMarketRow(entry,index,fixture,match)).join("")}</ol>`:`<p class="betting-market-empty">${esc(catalog?.emptyReason||"Nessun pronostico selezionato per questa partita.")}</p>`;
+      return `<details class="betting-match-panel" data-match-panel data-match-id="${esc(match.id)}"><summary><span><small>${esc(dateOnly(match.date))} · ${esc(match.kickoff||"Orario N/D")}</small><strong>${esc(home)} - ${esc(away)}</strong></span><span class="betting-match-count">${selectedCount} pronostici selezionati</span><span class="betting-match-toggle" aria-hidden="true">${icon('Plus')}</span></summary><div class="betting-match-body">${marketList}${data.championsWorkspace||data.competition==="coppa-italia"?`<a class="betting-match-reading-link" href="${esc(match.readingUrl)}">Apri la lettura della partita →</a>`:""}</div></details>`;
     }).join("");
     return `<section class="betting-matchday-shell" aria-label="Pronostici delle partite"><header class="betting-matchday-heading"><div class="betting-matchday-actions"><button type="button" data-match-open-all>Apri tutte</button><button type="button" data-match-close-all>Chiudi tutte</button></div></header><div class="betting-match-list">${panels}</div></section>`;
   }
@@ -442,6 +442,8 @@ export function createPage(deps){
       const number=index+1;
       cards.push({date:firstDate(championsCalendar.fixtures.filter(f=>f.matchday===number)),html:championsArchiveCard(data,number)});
     }
+    const cup=await load('schedina-coppa-ottavi.json');
+    cards.push({date:firstDate(cup.fixtures),html:`<a class="betting-archive-card team-directory-card team-flip-card" data-coppa-round="ottavi" href="schedina.html?competizione=coppa-italia&amp;turno=ottavi" aria-label="Apri la schedina di Coppa Italia degli ottavi" style="--team-primary:#166534;--team-secondary:#13252b"><span class="team-flip-inner"><span class="team-flip-face team-flip-front betting-archive-card-front"><span class="betting-archive-number">CI</span></span><span class="team-flip-face team-flip-back betting-archive-card-back"><strong>Coppa Italia · Ottavi</strong><span>${cup.fixtures.length} partite · ${cup.marketCatalog.totals.suggestions} pronostici preliminari</span></span></span></a>`});
     cards.sort((a,b)=>b.date.localeCompare(a.date));
     return hero("","Schedina","").replace('</h1>','</h1><p class="statistics-subtitle">Consulta le selezioni per giornata e crea la tua schedina personale.</p>')+`<section class="betting-archive" aria-label="Giornate Schedina"><div class="betting-archive-list team-directory-grid team-flip-grid">${cards.map(card=>card.html).join("")}</div></section>`;
   }
@@ -452,6 +454,15 @@ export function createPage(deps){
     deps.beginView?.();
     const params=new URLSearchParams(location.search);
     const matchday=params.get("giornata"),competition=params.get("competizione");
+    if(competition==='coppa-italia'){
+      if(params.has('turno')&&params.get('turno')!=='ottavi')throw new Error('Turno Coppa Italia non disponibile');
+      const [data,outcomes]=await Promise.all([load('schedina-coppa-ottavi.json'),load('card-settlement-records.json')]);
+      recordedOutcomes=outcomes.records;currentContext={competition:data.competition,season:data.season,matchday:data.matchday,round:data.round,forecastPolicy:data.forecastPolicy,label:'Coppa Italia · Ottavi di finale'};
+      const matches=new Map(data.fixtures.map(m=>[m.id,m])),teams=new Map(data.teams.map(t=>[t.id,t]));
+      const snapshot=new Date(data.oddsRetrievedAt).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      document.querySelector('#app').innerHTML=hero('Coppa Italia · Ottavi di finale','Schedina','Pronostici preliminari nei 90 minuti, con le probabili formazioni disponibili.')+`<nav class="betting-round-back"><a href="schedina.html">← Tutte le schedine</a><a href="coppa-italia.html">Coppa Italia →</a></nav><section class="betting-round-page betting-round-page--workspace" data-coppa-workspace><header class="betting-round-heading"><p class="eyebrow">Coppa Italia · 2026/27</p><h2>Ottavi di finale</h2><p>Quote dello snapshot ${esc(snapshot)} · non in tempo reale. Probabilità ed EV preliminari, non calibrati per la Coppa.</p></header><div class="betting-workspace"><div class="betting-workspace-content"><p class="betting-coverage" data-coppa-quote-note>Quote del ${esc(snapshot)} · non in tempo reale. Probabilità ed EV preliminari, non calibrati per la Coppa.</p>${matchdayWorkspaceContent(data,[],matches,teams,data.matchday)}</div><aside class="betting-personal-column" data-personal-host aria-label="Costruttore della schedina personale"></aside></div></section>`;
+      initializePersonalBetslip(currentContext);bindMatchdayInteractions('coppa-ottavi');return;
+    }
     if(competition==="champions"){
       const number=Number(matchday||1);
       if(![1,2,3,4,5].includes(number))throw new Error("Giornata Champions non disponibile");

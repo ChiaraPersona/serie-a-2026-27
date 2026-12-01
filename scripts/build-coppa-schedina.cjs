@@ -1,0 +1,25 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {readJsonFile}=require('./sisal/dataset-store.cjs');
+const {createBetSelection}=require('./betting-selection-contract');
+const {isUnderPlayableSelection,isDoubleChance12Selection}=require('./betting-market-policy');
+function build(){
+ const source=readJsonFile('data/normalized/coppa-readings-2026-27.json'),odds=readJsonFile('data/normalized/odds/sisal/coppa-italia.json');
+ const mapping=readJsonFile('data/sources/coppa-provider-fixtures-2026-27.json');
+ const context={competition:'coppa-italia',season:'2026-27',matchday:1,round:'round-of-16',forecastPolicy:'SERIE_A_CURRENT',label:'Coppa Italia · Ottavi di finale'};
+ const matches=source.fixtures.map(f=>{
+  const map=mapping.fixtures.find(m=>m.matchId===f.match.id),event=odds.events.find(e=>e.providerEventId===map.providerEventId);
+  assert(event);assert.equal(event.startsAt,map.startsAt);assert.equal(event.home.providerTeamId,map.homeProviderTeamId);assert.equal(event.away.providerTeamId,map.awayProviderTeamId);
+  const evaluated=f.scenario.technical.marketEvaluation;assert(evaluated,'Rigenerare le Letture prima della schedina');
+  const rows=evaluated.rows.filter(r=>r.qualifies&&!isUnderPlayableSelection(r)&&!isDoubleChance12Selection(r)&&r.odds>=1.08).sort((a,b)=>b.conservativeExpectedValuePct-a.conservativeExpectedValuePct||b.modelProbabilityPct-a.modelProbabilityPct);
+  const selections=rows.map((row,index)=>{
+   const contracts=new Map(event.markets.flatMap(m=>m.selections.filter(s=>s.providerSelectionId===row.providerSelectionId&&s.status==='open'&&m.status==='open').map(s=>[m.providerMarketId+'|'+s.providerSelectionId,{market:m,selection:s}])));
+   assert.equal(contracts.size,1,'Contratto ambiguo '+row.providerSelectionId);const {market,selection}=contracts.values().next().value;assert.equal(selection.odds,row.odds);
+   const label=`${row.market} · ${row.selection}`,betSelection=createBetSelection({matchId:f.match.id,provider:odds.provider,marketObject:market,selectionObject:selection,marketScope:'match',marketFamily:row.market,modelProbabilityPct:row.modelProbabilityPct,prudentProbabilityPct:row.conservativeProbabilityPct,fairOdds:row.fairOdds,expectedValuePct:row.expectedValuePct,conservativeExpectedValuePct:row.conservativeExpectedValuePct,classification:'INTERESSANTE',classificationReason:'Soglie del motore esistente superate; scenario Coppa preliminare.',reliability:{level:row.confidence,reason:'Completezza e sensibilità del motore esistente; calibrazione Coppa non disponibile.'},verifiedAt:event.retrievedAt||odds.retrievedAt,quoteSource:{sourceUrl:odds.sourceUrl,snapshotPath:'data/normalized/odds/sisal/coppa-italia.json',rawFile:event.rawFile||odds.rawFile},compatibility:{status:'COMPATIBLE',modelTarget:'REGULATION',bookmakerTarget:'REGULATION'},evaluationStatus:'PRELIMINARY',evaluationKind:'EXISTING_ENGINE_MARKET_EVALUATION',overlapKey:`match:${f.match.id}:${market.providerMarketId}`,semanticKeys:[`match:${f.match.id}:${market.providerMarketId}`],provenance:{source:'data/normalized/coppa-readings-2026-27.json',generatedAt:f.scenario.generatedAt,engineVersion:f.scenario.prediction.engineVersion}});
+   return {selectionId:betSelection.selectionId,matchId:f.match.id,fixture:f.teams.map(t=>t.name).join(' - '),label,market:market.marketName,marketFamily:row.market,marketScope:'match',selection:row.selection,odds:row.odds,modelProbabilityPct:row.modelProbabilityPct,expectedValuePct:row.expectedValuePct,fairOdds:row.fairOdds,providerSelectionId:row.providerSelectionId,providerMarketId:market.providerMarketId,context,betSelection,suggestionAnalysis:{suggested:true,rank:index+1,family:row.family,familyLabel:row.market},publication:{status:'PRELIMINARY',selectionGate:'EXISTING_ENGINE_MARKET_EVALUATION'},catalogOrigin:'coppa-existing-engine',evidenceLabel:'Scenario preliminare nei 90 minuti; quote dello snapshot, non in tempo reale.'};
+  });
+  return {matchId:f.match.id,homeTeam:f.match.homeTeam,awayTeam:f.match.awayTeam,selections,evaluated:evaluated.rows.length,emptyReason:selections.length?null:'Nessuna selezione supera i criteri del motore con i dati disponibili.'};
+ });
+ const result={schemaVersion:1,...context,title:'Schedina Coppa Italia · Ottavi di finale',generatedAt:new Date().toISOString(),oddsRetrievedAt:odds.retrievedAt,provider:odds.provider,sourceUrl:odds.sourceUrl,description:'Pronostici preliminari nei 90 minuti. Quote dello snapshot del 1 dicembre; formazioni probabili.',fixtureIds:source.fixtures.map(f=>f.match.id),fixtures:source.fixtures.map(f=>({...f.match,readingUrl:`lettura.html?match=${f.match.id}`})),teams:[...new Map(source.fixtures.flatMap(f=>f.teams).map(t=>[t.id,t])).values()],slips:[],lineupManaged:true,marketCatalog:{matches,totals:{suggestions:matches.reduce((n,m)=>n+m.selections.length,0)}}};
+ fs.writeFileSync('data/normalized/schedina-coppa-ottavi.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(matches.map(m=>({matchId:m.matchId,selections:m.selections.length}))));return result;
+}
+module.exports={build};if(require.main===module)build();
