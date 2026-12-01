@@ -72,20 +72,41 @@ function start({port = 8787} = {}) {
         }
         return json(res, job ? 200 : 404, job || {error: 'Elaborazione non trovata.'});
       }
-      if (req.method !== 'POST' || !['/api/draft', '/api/recalculate'].includes(url.pathname)) return json(res, 404, {error: 'Pagina non trovata.'});
+      if (req.method !== 'POST' || !['/api/draft', '/api/recalculate', '/api/draft/rename'].includes(url.pathname)) return json(res, 404, {error: 'Pagina non trovata.'});
       if (req.headers.origin !== origin || req.headers['x-lineup-token'] !== token || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, {error: 'Richiesta non autorizzata.'});
       if (activeJob) return json(res, 409, {error: 'Attendi il termine del ricalcolo in corso.'});
-      const draft = validate(await body(req));
+      if (url.pathname === '/api/draft/rename') {
+        const input = await body(req);
+        if (!/^[a-f0-9-]{36}$/.test(input.id || '') || typeof input.name !== 'string' || !input.name.trim() || input.name.trim().length > 80) throw Error('Nome bozza non valido (1–80 caratteri).');
+        const file = path.join(storage, 'drafts', `${input.id}.json`);
+        if (!fs.existsSync(file)) return json(res, 404, {error: 'Bozza non trovata.'});
+        const record = JSON.parse(fs.readFileSync(file, 'utf8'));
+        if (record.fixtureId !== input.fixtureId) throw Error('La bozza appartiene a un’altra partita.');
+        record.name = input.name.trim();
+        fs.writeFileSync(file, JSON.stringify(record, null, 2));
+        return json(res, 200, record);
+      }
+      const input = await body(req);
+      const draft = validate(input);
       if (url.pathname === '/api/recalculate' && !draft.canRecalculate) return json(res, 422, {error: 'Risolvi le identità mancanti prima del calcolo.'});
       const id = crypto.randomUUID();
       const record = {...draft, id, createdAt: new Date().toISOString(), actor: 'local-admin'};
-      fs.mkdirSync(path.join(storage, 'drafts'), {recursive: true});
-      fs.writeFileSync(path.join(storage, 'drafts', `${id}.json`), JSON.stringify(record, null, 2), {flag: 'wx'});
-      if (url.pathname === '/api/draft') return json(res, 201, record);
+      if (url.pathname === '/api/draft') {
+        fs.mkdirSync(path.join(storage, 'drafts'), {recursive: true});
+        fs.writeFileSync(path.join(storage, 'drafts', `${id}.json`), JSON.stringify(record, null, 2), {flag: 'wx'});
+        const calculation = jobs.get(input.analysisRunId);
+        if (calculation?.status === 'completed' && JSON.stringify(calculation.input) === JSON.stringify(draft)) {
+          const reportDir = path.join(storage, 'runs', id);fs.mkdirSync(reportDir, {recursive:true});
+          fs.writeFileSync(path.join(reportDir, 'lineup-admin-report.json'), JSON.stringify({...calculation.report,draftId:id}));
+        }
+        return json(res, 201, record);
+      }
+      fs.mkdirSync(path.join(storage, 'calculation-inputs'), {recursive: true});
+      fs.writeFileSync(path.join(storage, 'calculation-inputs', `${id}.json`), JSON.stringify(record), {flag:'wx'});
       const job = {id, status: 'running', message: 'Ricalcolo isolato in corso', createdAt: record.createdAt};
-      jobs.set(id, job); activeJob = id;
+      jobs.set(id, job); job.input = draft; activeJob = id;
       const log = fs.openSync(path.join(storage, `${id}.log`), 'wx');
-      const child = spawn(process.execPath, [path.join(__dirname, 'stage.cjs'), id], {cwd: root, stdio: ['ignore', log, log], windowsHide: true});
+      const child = spawn(process.execPath, [path.join(__dirname, 'stage.cjs'), id, '--calculation'], {cwd: root, stdio: ['ignore', log, log], windowsHide: true});
       fs.closeSync(log);
       const finish = error => {
         job.status = error ? 'failed' : 'completed'; job.message = error ? 'Ricalcolo non completato: consulta il registro locale.' : 'Ricalcolo completato nella copia isolata. Sito pubblico invariato.';

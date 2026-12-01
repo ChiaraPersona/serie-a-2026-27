@@ -1,5 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
+let calculatedDraft = null;
 let fixtures = [], current = null, token = '', dirty = false, busy = false, generation = 0, drafts = [], selectedFixture = '', selectedCompetition = 'serie-a';
 function element(tag, text, cls) {const node = document.createElement(tag); if (text != null) node.textContent = text; if (cls) node.className = cls; return node;}
 async function api(url, payload) {
@@ -30,14 +31,14 @@ function showProjection(report) {
   ];
   for (const row of rows) {const tr = element('tr'); row.forEach(text => tr.append(element('td', text))); table.append(tr);}
   box.append(table); for (const text of after.limits) box.append(element('p', text, 'hint'));
-  renderFullAnalysis(report, box);
+  renderFullAnalysis(report, box, current);
 }
 function renderTeam(team) {
   return createTeamEditor(team, () => {dirty = true; $('feedback').hidden = true;});
 }
 function payload() {
   if (!current) throw Error('Scegli una partita disponibile.');
-  return {fixtureId: current.fixture.id, revision: current.revision, status: $('status').value, note: $('note').value,
+  return {fixtureId: current.fixture.id, revision: current.revision, status: 'official', note: $('note').value,
     teams: [...document.querySelectorAll('[data-team]')].map(readTeamEditor)};
 }
 function check() {
@@ -56,14 +57,13 @@ function describe(data) {
     return `${old.name}: ${t.starters.length} titolari, ${t.bench.length} in panchina. Entrano: ${names(t.starters.filter(id => !old.starters.includes(id)))}. Escono: ${names(old.starters.filter(id => !t.starters.includes(id)))}.`;
   });
 }
-function setBusy(value) {busy = value; for (const control of document.querySelectorAll('button,select,textarea,input')) control.disabled = value; if (!value) {$('calculate').disabled = !current?.fixture.canRecalculate; $('restore').disabled = !drafts.length;}}
+function setBusy(value) {busy = value; for (const control of document.querySelectorAll('button,select,textarea,input')) control.disabled = value; if (!value) {$('calculate').disabled = !current?.fixture.canRecalculate; $('restore').disabled = !drafts.length; $('rename').disabled = !drafts.length; $('draft-name').disabled = !drafts.length;}}
 async function loadFixture() {
   const request = ++generation; current = null; $('teams').replaceChildren(); $('feedback').hidden = true; $('calculate').disabled = true;
   if (!$('fixture').value) {$('scope').textContent = 'Nessuna partita futura disponibile.'; return;}
   try {
     const result = await api(`/api/fixture?id=${encodeURIComponent($('fixture').value)}`); if (request !== generation) return;
     current = result;
-    $('status').value = current.teams.every(t => t.status === 'official') ? 'official' : 'probable';
     $('note').value = ''; dirty = false; selectedFixture = current.fixture.id; $('calculate').disabled = !current.fixture.canRecalculate;
     $('scope').textContent = current.teams.some(t => t.unresolved.length) ? 'Risolvi le identità mancanti prima del calcolo.' : current.fixture.previewOnlyMessage || '';
     await loadDrafts(request);
@@ -76,9 +76,9 @@ async function loadFixture() {
         const teams=current.teams.map(team=>({...team,...saved.draft.teams.find(t=>t.teamId===team.id)}));
         $('teams').replaceChildren(...teams.map(renderTeam));
         document.querySelectorAll('[data-team]').forEach(card=>{const t=saved.draft.teams.find(t=>t.teamId===card.dataset.team);if(t.benchConfirmed){const check=card.querySelector('[data-bench-confirmed]');check.checked=true;check.dispatchEvent(new Event('change'));}});
-        $('status').value=saved.draft.status;$('note').value=saved.draft.note||'';dirty=false;
+        $('note').value=saved.draft.note||'';dirty=false;
       }
-      feedback('Analisi provvisoria salvata',[`Calcolata il ${new Date(saved.report.generatedAt||saved.draft.createdAt).toLocaleString('it-IT')}.`,...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
+      feedback('Analisi provvisoria salvata',[...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
       showProjection(saved.report);
     }
   } catch (error) {feedback('Partita non caricata', [error.message], true);}
@@ -93,10 +93,23 @@ async function loadDrafts(request = generation) {
   if (!current) return;
   const result = await api(`/api/drafts?fixtureId=${encodeURIComponent(current.fixture.id)}`);
   if (request !== generation) return;
+  const selected = $('draft').value;
   drafts = result.drafts;
-  $('draft').replaceChildren(...(drafts.length ? drafts.map(d => {const opt = element('option', `${new Date(d.createdAt).toLocaleString('it-IT')} · ${d.status === 'official' ? 'Ufficiale' : 'Probabile'}`); opt.value = d.id; return opt;}) : [element('option', 'Nessuna bozza')]));
-  $('restore').disabled = !drafts.length;
+  $('draft').replaceChildren(...(drafts.length ? drafts.map(d => {const opt = element('option', `${d.name ? d.name + ' · ' : ''}${new Date(d.createdAt).toLocaleString('it-IT')} · ${d.status === 'official' ? 'Ufficiale' : 'Probabile'}`); opt.value = d.id; return opt;}) : [element('option', 'Nessuna bozza')]));
+  if (drafts.some(d => d.id === selected)) $('draft').value = selected;
+  syncDraftName();
+  $('restore').disabled = !drafts.length; $('rename').disabled = !drafts.length; $('draft-name').disabled = !drafts.length;
 }
+function syncDraftName() {$('draft-name').value = drafts.find(d => d.id === $('draft').value)?.name || '';}
+$('draft').addEventListener('change', syncDraftName);
+$('rename').addEventListener('click', async () => {
+  const draft = drafts.find(d => d.id === $('draft').value);
+  if (!draft || busy) return;
+  const name = $('draft-name').value.trim();
+  if (!name || name.length > 80) return feedback('Nome non valido', ['Inserisci un nome da 1 a 80 caratteri.'], true);
+  try {setBusy(true); await api('/api/draft/rename', {id: draft.id, fixtureId: draft.fixtureId, name}); await loadDrafts(); feedback('Bozza rinominata', [name]);}
+  catch (error) {feedback('Bozza non rinominata', [error.message], true);} finally {setBusy(false);}
+});
 function discard() {return !dirty || window.confirm('Cambiare partita e scartare le modifiche non salvate?');}
 $('competition').addEventListener('change', () => {if (!discard()) {$('competition').value = selectedCompetition; return;} selectedCompetition = $('competition').value; localStorage.setItem('lineup-admin-competition',selectedCompetition); chooseCompetition();});
 $('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} localStorage.setItem('lineup-admin-fixture',$('fixture').value); loadFixture();});
@@ -105,17 +118,17 @@ $('restore').addEventListener('click', () => {
   if (!draft || !current) return;
   if (draft.revision !== current.revision) return feedback('Bozza precedente ai dati attuali', ['La formazione canonica è cambiata. Ricompila usando i dati aggiornati.'], true);
   const teams = current.teams.map(team => {const saved = draft.teams.find(t => t.teamId === team.id); return {...team, ...saved};});
-  $('teams').replaceChildren(...teams.map(renderTeam)); $('status').value = draft.status; $('note').value = draft.note;
+  $('teams').replaceChildren(...teams.map(renderTeam)); $('note').value = draft.note;
   // Bench confirmation is deliberately requested again when resuming a draft.
   dirty = true; feedback('Bozza ripresa', ['Controlla gli undici prima di avviare l’analisi provvisoria.']);
 });
-for (const id of ['status', 'note']) $(id).addEventListener('change', () => {dirty = true;});
+for (const id of ['note']) $(id).addEventListener('change', () => {dirty = true;});
 $('review').addEventListener('click', () => {try {const data = check(); feedback('Formazioni pronte al controllo', [...describe(data), data.status === 'official' ? 'Ufficiale: il filtro definitivo dei titolari sarà applicato nel ricalcolo.' : 'Probabile: non attiva il filtro definitivo dei titolari.']);} catch (error) {feedback('Controlla la formazione', [error.message], true);}});
-$('save').addEventListener('click', async () => {try {const data = check(); setBusy(true); const result = await api('/api/draft', data); dirty = false; await loadDrafts(); feedback('Bozza salvata sul computer', [...describe(data), `Riferimento: ${result.id}. Nessuna modifica ai dati del sito.`]);} catch (error) {feedback('Bozza non salvata', [error.message], true);} finally {setBusy(false);}});
+$('save').addEventListener('click', async () => {try {const data = check(); setBusy(true); const result = await api('/api/draft', {...data, analysisRunId: calculatedDraft?.payload === JSON.stringify(data) ? calculatedDraft.id : undefined}); dirty = false; await loadDrafts(); feedback('Bozza salvata sul computer', [...describe(data), `Riferimento: ${result.id}. Nessuna modifica ai dati del sito.`]);} catch (error) {feedback('Bozza non salvata', [error.message], true);} finally {setBusy(false);}});
 $('calculate').addEventListener('click', async () => {
   try {
     const data = check();
-    setBusy(true); const job = await api('/api/recalculate', data); dirty = false;
+    setBusy(true); const job = await api('/api/recalculate', data); dirty = true; calculatedDraft = null;
     feedback('Analisi provvisoria in corso', ['Preparazione del calcolo…']);
     let result = job;
     while (result.status === 'running') {
@@ -123,7 +136,7 @@ $('calculate').addEventListener('click', async () => {
       if(result.status==='running') $('feedback').querySelector('p').textContent=`${result.progress || 'Preparazione del calcolo'} · ${Math.max(0,Math.floor((Date.now()-Date.parse(job.createdAt))/1000))} s`;
     }
     feedback(result.status === 'completed' ? 'Analisi provvisoria' : 'Analisi non completata', [result.message, ...(result.report?.error || result.error ? [result.report?.error || result.error] : [])], result.status !== 'completed');
-    if (result.status === 'completed') showProjection(result.report);
+    if (result.status === 'completed') {calculatedDraft = {id: job.id, payload: JSON.stringify(data)}; showProjection(result.report);}
   } catch (error) {feedback('Aggiornamento non avviato', [error.message], true);} finally {setBusy(false);}
 });
 window.addEventListener('beforeunload', event => {if (dirty || busy) {event.preventDefault(); event.returnValue = '';}});

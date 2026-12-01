@@ -1,4 +1,9 @@
 /* Final shared geometry, after competition and responsive modules. */
+/* Desktop density matches an 80% browser view, including type and controls.
+   Keep the touch layout at its native scale on tablets and phones. */
+@media(min-width:1025px){
+  html{zoom:.8}
+}
 body :is(.site-header,main,#team-squad-app,.site-footer-inner){
   max-width:var(--max);
   min-width:0;

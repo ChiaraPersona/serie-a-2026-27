@@ -4,7 +4,7 @@ const {execFileSync} = require('node:child_process');
 const {root, fixtureData, validate} = require('./model.cjs');
 const id = process.argv[2];
 if (!/^[a-f0-9-]{36}$/.test(id || '')) throw Error('Invalid draft ID');
-const draft = JSON.parse(fs.readFileSync(path.join(root, 'output/lineup-admin/drafts', `${id}.json`), 'utf8'));
+const draft = JSON.parse(fs.readFileSync(path.join(root, process.argv[3] === '--calculation' ? 'output/lineup-admin/calculation-inputs' : 'output/lineup-admin/drafts', `${id}.json`), 'utf8'));
 validate(draft);
 const current = fixtureData(draft.fixtureId);
 const target = path.join(root, 'output/lineup-admin/runs', id);

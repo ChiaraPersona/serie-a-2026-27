@@ -10,7 +10,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def personal_api(self):
         route = urlsplit(self.path)
         endpoint = route.path.removeprefix('/personal-api/')
-        if endpoint not in {'catalog', 'fixture', 'drafts', 'latest-analysis', 'job', 'draft', 'recalculate'}:
+        if endpoint not in {'catalog', 'fixture', 'drafts', 'latest-analysis', 'job', 'draft', 'draft/rename', 'recalculate'}:
             self.send_error(404)
             return
         hosts = {f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}'}

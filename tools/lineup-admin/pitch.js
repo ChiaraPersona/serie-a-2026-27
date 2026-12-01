@@ -27,10 +27,25 @@ function createTeamEditor(team, onChange) {
   const pitch = node('div', null, 'pitch'); pitch.setAttribute('aria-label', `Campo ${team.name}`);
   const markings = node('div', null, 'pitch-markings'); markings.setAttribute('aria-hidden', 'true'); pitch.append(markings);
   const rows = node('div', null, 'pitch-rows'); pitch.append(rows); card.append(pitch);
-  const benchHeading = node('div', null, 'bench-heading'); benchHeading.append(node('h3', 'Panchina'));
+  const benchHeading = node('div', null, 'bench-heading');
+  const benchToggle = node('button', null, 'bench-toggle'); benchToggle.type = 'button'; benchToggle.dataset.benchToggle = ''; benchToggle.setAttribute('aria-expanded', 'false');
+  const benchTitle = node('span'); const benchChevron = node('span', '⌄', 'bench-chevron'); benchChevron.setAttribute('aria-hidden', 'true'); benchToggle.append(benchTitle, benchChevron); benchHeading.append(benchToggle);
   const addBench = node('button', '+ Aggiungi', 'secondary'); addBench.type = 'button'; addBench.dataset.addBench = '';
-  benchHeading.append(addBench); card.append(benchHeading);
-  const bench = node('div', null, 'bench-list'); card.append(bench);
+  const addAllBench = node('button', 'Aggiungi tutti', 'secondary'); addAllBench.type = 'button'; addAllBench.dataset.addAllBench = '';
+  addAllBench.addEventListener('click', () => {const remaining = team.players.filter(p => !state.slots.includes(p.id) && !state.bench.includes(p.id)); if (!remaining.length) return; state.bench.push(...remaining.map(p => p.id)); changed();});
+  const removeAllBench = node('button', 'Rimuovi tutti', 'secondary'); removeAllBench.type = 'button'; removeAllBench.dataset.removeAllBench = '';
+  removeAllBench.addEventListener('click', () => {if (!state.bench.length) return; state.bench = []; changed();});
+  const benchIcon = (button, label, paths) => {
+    button.classList.add('bench-action-icon'); button.setAttribute('aria-label', label); button.title = label;
+    button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+  };
+  benchIcon(addBench, 'Aggiungi un giocatore', '<path d="M12 5v14M5 12h14"/>');
+  benchIcon(addAllBench, 'Aggiungi tutti i non titolari', '<path d="M4 6h9M4 12h9M4 18h9M18 9v6M15 12h6"/>');
+  benchIcon(removeAllBench, 'Rimuovi tutti dalla panchina', '<path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/>');
+  const benchActions = node('div', null, 'bench-actions'); benchActions.append(addBench, addAllBench, removeAllBench);
+  benchHeading.append(benchActions); card.append(benchHeading);
+  const bench = node('div', null, 'bench-list'); bench.id = `bench-${team.id}`; bench.hidden = true; benchToggle.setAttribute('aria-controls', bench.id);
+  benchToggle.addEventListener('click', () => {bench.hidden = !bench.hidden; benchToggle.setAttribute('aria-expanded', String(!bench.hidden));}); card.append(bench);
   const check = node('label', null, 'bench-check'); const confirmed = node('input'); confirmed.type = 'checkbox'; confirmed.dataset.benchConfirmed = '';
   check.append(confirmed, node('span', 'Ho verificato anche la panchina (facoltativo)')); card.append(check);
   confirmed.addEventListener('change', () => {state.benchConfirmed = confirmed.checked; onChange();});
@@ -110,6 +125,7 @@ function createTeamEditor(team, onChange) {
       }
       rows.append(row);
     });
+    benchTitle.textContent = `Panchina · ${state.bench.length} ${state.bench.length === 1 ? 'giocatore' : 'giocatori'}`;
     bench.replaceChildren();
     for (const id of state.bench) {
       const p = player(id); if (!p) continue;
@@ -119,7 +135,6 @@ function createTeamEditor(team, onChange) {
       button.addEventListener('click', () => {state.bench = state.bench.filter(value => value !== id); changed();});
       chip.append(button); bench.append(chip);
     }
-    if (!bench.children.length) bench.append(node('p', 'Aggiungi i giocatori convocati in panchina.', 'hint'));
   }
   render(); return card;
 }

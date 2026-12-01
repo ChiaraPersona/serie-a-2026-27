@@ -37,6 +37,12 @@
       return d;
     }
     if(endpoint.pathname==='/api/drafts')return {drafts:(await stored('getAll')).filter(d=>d.fixtureId===endpoint.searchParams.get('fixtureId')).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,10)};
+    if(endpoint.pathname==='/api/draft/rename'&&payload){
+      if(typeof payload.name!=='string'||!payload.name.trim()||payload.name.trim().length>80)throw Error('Nome bozza non valido (1–80 caratteri).');
+      const record=(await stored('getAll')).find(d=>d.id===payload.id&&d.fixtureId===payload.fixtureId);
+      if(!record)throw Error('Bozza non trovata.');
+      record.name=payload.name.trim();await stored('put',record);return record;
+    }
     if(endpoint.pathname==='/api/latest-analysis')return {report:null};
     if(endpoint.pathname==='/api/draft'&&payload){const record=validate(data,payload);await stored('put',record);return record;}
     throw Error('Il calcolo online non è ancora disponibile. Le formazioni possono essere salvate su questo browser.');

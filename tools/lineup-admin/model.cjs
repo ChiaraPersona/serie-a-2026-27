@@ -84,7 +84,15 @@ function fixtureData(id, now) {
       unresolved, prefill, formation: initial?.formation || '4-3-3', status: official ? 'official' : 'probable'};
   });
   if (teams.some(t => t.unresolved.length)) fixture.canRecalculate = false;
-  return {fixture, teams, revision: digest({fixture, teams, source, probable})};
+  const european = fixture.competition === 'champions' ? read('data/normalized/champions-league-2026-27.json') : null;
+  const historyMatches = european ? european.fixtures : read('data/normalized/matches.json').filter(m => m.competition === 'serie-a');
+  const names = european ? null : read('data/teams/index.json').teams;
+  const recentHistory = teams.map(team => {
+    const identity = european ? team.name : team.id;
+    return {teamId: team.id, name: team.name, matches: historyMatches.filter(m => m.status === 'finished' && m.date < fixture.date && m.date <= (now || new Date()).toISOString().slice(0,10) && [m.homeTeam,m.awayTeam].includes(identity))
+      .sort((a,b) => b.date.localeCompare(a.date)).slice(0,5).map(m => ({id:m.id,date:m.date,home:european?m.homeTeam:names.find(t=>t.id===m.homeTeam)?.name||m.homeTeam,away:european?m.awayTeam:names.find(t=>t.id===m.awayTeam)?.name||m.awayTeam,score:m.score || null}))};
+  });
+  return {fixture, teams, recentHistory, revision: digest({fixture, teams, source, probable})};
 }
 
 function validate(input, now) {
