@@ -1,0 +1,50 @@
+// Scoped descriptive readings. No prediction engine or bookmaker contract mutation.
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
+function write(f,d){const p=path.join(root,f),s=JSON.stringify(d)+'\n';fs.mkdirSync(path.dirname(p),{recursive:true});if(!fs.existsSync(p)||fs.readFileSync(p,'utf8')!==s)fs.writeFileSync(p,s);}
+function build(){
+ const source=read('data/sources/readings/_coppa-ottavi-2026-27.json'),cup=read('data/normalized/coppa-italia-2026-27.json');
+ const probable=read('data/sources/coppa-probable-formations-2026-27.json');
+ const assignments=read('data/sources/coppa-referee-assignments-2026-27.json');
+ const cremonese=read('data/sources/cremonese-pre-como-2026-12-01.json');
+ const directory=read('data/teams/index.json');
+ const h2h=read('data/generated/head-to-head/first-leg-2026-27.json');
+ const teams=[...read('data/normalized/teams.json'),...read('data/sources/coppa-opponents-2026-27.json').teams];
+ const league=read('data/normalized/matches.json'),byName=new Map(teams.map(t=>[t.name,t]));
+ const fixtures=source.fixtures.map(row=>{
+  const raw=cup.matches.find(m=>m.id===row.matchId);if(!raw||raw.stage!==source.format.stage)throw Error('Turno Coppa non valido: '+row.matchId);
+  const home=byName.get(raw.home),away=byName.get(raw.away);if(!home||!away)throw Error('Identità squadra Coppa mancante');
+  const match={...raw,homeTeam:home.id,awayTeam:away.id,matchday:'Ottavi',format:source.format};
+  const assignment=assignments.fixtures.find(f=>f.matchId===match.id&&f.date===match.date);
+  if(assignment)match.refereeAssignment=assignment;
+  const form=[home,away].map(team=>{
+   const games=league.filter(m=>m.status==='finished'&&m.score&&m.date<match.date&&[m.homeTeam,m.awayTeam].includes(team.id)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+   return {teamId:team.id,competition:games.length?'serie-a':null,games:games.map(m=>({id:m.id,date:m.date,home:teams.find(t=>t.id===m.homeTeam).name,away:teams.find(t=>t.id===m.awayTeam).name,score:m.score})),wins:games.length?games.filter(m=>m.homeTeam===team.id?m.score.home>m.score.away:m.score.away>m.score.home).length:null};
+  });
+  let cremoneseProfile;
+  if(match.id===cremonese.fixtureId){
+   const games=cremonese.matches.filter(m=>m.date<match.date).sort((a,b)=>b.date.localeCompare(a.date));
+   const summarize=rows=>({played:rows.length,wins:rows.filter(m=>m.home==='Cremonese'?m.score.home>m.score.away:m.score.away>m.score.home).length,draws:rows.filter(m=>m.score.home===m.score.away).length,losses:rows.filter(m=>m.home==='Cremonese'?m.score.home<m.score.away:m.score.away<m.score.home).length,goalsFor:rows.reduce((n,m)=>n+(m.home==='Cremonese'?m.score.home:m.score.away),0),goalsAgainst:rows.reduce((n,m)=>n+(m.home==='Cremonese'?m.score.away:m.score.home),0)});
+   const recent=games.slice(0,5),away=games.filter(m=>m.away==='Cremonese');
+   form[1]={teamId:'cremonese',competition:'serie-b',games:recent,wins:summarize(recent).wins};
+   cremoneseProfile={...cremonese,recent:summarize(recent),away:summarize(away)};
+  }
+  const formation=probable.fixtures.find(f=>f.matchId===match.id);
+  if(formation&&(formation.status!=='probable'||formation.teams.length!==2||[home.id,away.id].some(id=>formation.teams.filter(t=>t.teamId===id&&t.status==='probable'&&t.players.length===11&&new Set(t.players).size===11).length!==1)))throw Error('Probabili Coppa non valide: '+match.id);
+  const pair=[home.id,away.id].sort().join('|');
+  const archivedHistory=h2h.fixtures.find(f=>[f.homeTeamId,f.awayTeamId].sort().join('|')===pair)||null;
+  const currentMeetings=league.filter(m=>m.status==='finished'&&m.score&&m.date<match.date&&[m.homeTeam,m.awayTeam].sort().join('|')===pair).map(m=>({...m,competition:'Serie A',homeTeam:{id:m.homeTeam,name:teams.find(t=>t.id===m.homeTeam).name},awayTeam:{id:m.awayTeam,name:teams.find(t=>t.id===m.awayTeam).name}}));
+  const history=archivedHistory||currentMeetings.length?{...archivedHistory,previousMeetings:[...currentMeetings,...(archivedHistory?.previousMeetings||[])]}:null;
+  const teamDirectory={teams:[home,away].map(t=>{const meta=directory.teams.find(x=>x.id===t.id)||t;return {id:t.id,name:t.name,logo:t.logo,colors:t.colors,coach:t.id==='cremonese'?cremonese.coach:meta.coach,stadium:meta.stadium,preferredFormation:meta.preferredFormation};})};
+  return {match,teams:[home,away].map(({id,name,shortName,logo,colors})=>({id,name,shortName:shortName||name,logo,colors})),teamDirectory,history,paragraphs:row.paragraphs,form,format:source.format,sources:source.sources,updatedAt:source.updatedAt,...(cremoneseProfile?{cremoneseProfile}:{}),...(formation?{probableFormation:formation}:{})};
+ });
+ write('data/normalized/coppa-readings-2026-27.json',{competition:source.competition,fixtures});
+ const index=read('data/generated/readings/index.json');
+ index.matches=index.matches.filter(m=>m.competition!=='coppa-italia');
+ index.fixtureIds=index.fixtureIds.filter(id=>!cup.matches.some(m=>m.id===id));
+ for(const fixture of fixtures){const m=fixture.match;index.matches.push(m);index.fixtureIds.push(m.id);for(const team of fixture.teams)if(!index.teams.some(t=>t.id===team.id))index.teams.push(team);write(`data/generated/readings/matches/${m.id}.json`,{cupReading:fixture});}
+ write('data/generated/readings/index.json',index);
+ console.log(`Coppa Italia: ${fixtures.length} Letture degli ottavi, gara unica.`);
+}
+module.exports={build};if(require.main===module)build();
