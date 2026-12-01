@@ -1,0 +1,46 @@
+@import url("./tokens.css");
+
+/* Personale uses the same light canvas and component tokens as the main site.
+   Keep the shared editor's field geometry, kit colours and interactions. */
+:root,:host{font-family:var(--ds-font-body);font-size:var(--ds-text-body);color:var(--ds-color-text);color-scheme:light;background:transparent}
+html,body{background:transparent;color:var(--ds-color-text)}
+main{max-width:none;padding:0 0 var(--ds-space-5)}
+h1{font-family:var(--ds-font-display);font-size:var(--ds-title-page);line-height:var(--ds-leading-title);font-weight:650;letter-spacing:-.025em;color:var(--ds-color-text)}
+.intro{margin-bottom:var(--ds-space-5)}
+.eyebrow{color:#7a5615;font-size:var(--ds-text-meta);font-weight:700;letter-spacing:.12em}
+.intro>p:last-child,.hint,.muted,.player small{color:var(--ds-color-text-muted)}
+.card{background:var(--ds-color-surface);border-color:var(--ds-color-border);border-radius:var(--ds-radius-panel);box-shadow:var(--ds-shadow-card)}
+.team-heading h2{font-family:var(--ds-font-display);font-size:var(--ds-title-section);font-weight:650;letter-spacing:-.02em;color:var(--ds-color-text)}
+label{color:var(--ds-color-text);font-size:var(--ds-control-font-size);font-weight:550}
+select,textarea,.player input,.player-picker input{background:var(--ds-color-surface);color:var(--ds-color-text);border-color:var(--ds-color-border);border-radius:var(--ds-radius-control);font-family:var(--ds-font-body);font-size:var(--ds-control-font-size)}
+textarea::placeholder,.player-picker input::placeholder{color:var(--ds-color-text-muted);opacity:.85}
+button{background:var(--ds-color-accent);color:var(--ds-color-on-accent);border-color:var(--ds-color-accent);border-radius:var(--ds-radius-control);font-size:var(--ds-control-font-size)}
+button.secondary{background:var(--ds-color-surface);color:var(--ds-color-accent);border-color:var(--ds-color-border)}
+.actions button:first-child{background:var(--ds-color-surface-soft);color:var(--ds-color-accent);border-color:var(--ds-color-border)}
+#calculate{background:var(--ds-color-accent);color:var(--ds-color-on-accent);border-color:var(--ds-color-accent)}
+.actions button:hover:not(:disabled),.draft-row button:hover:not(:disabled),.bench-heading button:hover:not(:disabled){filter:brightness(.96);border-color:var(--ds-color-accent)}
+:focus-visible{outline:2px solid var(--ds-color-focus);outline-offset:3px}
+.bench-check input{accent-color:var(--ds-color-accent)}
+.pitch{border-color:#6e9178;box-shadow:inset 0 1px 0 #ffffff20}
+.pitch-slot{background:transparent;color:#fff;border:0}
+.bench-heading h3{color:var(--ds-color-text)}
+.bench-player{background:var(--ds-color-surface-soft);color:var(--ds-color-text);border-color:var(--ds-color-border)}
+.bench-remove{background:transparent;color:var(--ds-color-accent);border:0}
+.player-picker{background:var(--ds-color-surface);color:var(--ds-color-text);border-color:var(--ds-color-border);border-radius:var(--ds-radius-panel);box-shadow:var(--ds-shadow-floating)}
+.player-picker::backdrop{background:rgba(20,43,59,.38);backdrop-filter:blur(4px)}
+.picker-player{background:var(--ds-color-surface-soft);color:var(--ds-color-text);border-color:var(--ds-color-border)}
+.picker-player small{color:var(--ds-color-text-muted)}
+.picker-player:hover:not(:disabled){background:#e2edf4;border-color:var(--ds-color-accent)}
+.picker-role-filter button[aria-pressed=true]{background:var(--ds-color-accent);color:var(--ds-color-on-accent);border-color:var(--ds-color-accent)}
+.feedback{border-color:var(--ds-color-border)}
+.feedback.error{border-color:#b95050}
+.feedback h2,.analysis-section h3{font-family:var(--ds-font-display);font-size:var(--ds-title-section);font-weight:650;letter-spacing:-.02em;color:var(--ds-color-text)}
+.feedback a{color:var(--ds-color-accent)}
+.projection th,.projection td,.analysis-table th,.analysis-table td{border-color:var(--ds-color-border);font-variant-numeric:tabular-nums;color:var(--ds-color-text)}
+.projection th,.analysis-table thead th{background:var(--ds-color-surface-soft);color:var(--ds-color-text-muted)}
+.analysis-table tbody th{background:var(--ds-color-surface)}
+.analysis-table tbody tr:hover{background:#f5f8fa}
+.analysis-table caption{color:var(--ds-color-text-muted)}
+.analysis-section{border-color:var(--ds-color-border)}
+.analysis-section h4{color:var(--ds-color-text)}
+@media(max-width:700px){main{padding:0 0 16px}.card{padding:18px;border-radius:var(--ds-radius-card)}.team-heading h2{font-size:26px}}

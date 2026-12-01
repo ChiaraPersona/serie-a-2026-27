@@ -10,6 +10,29 @@ doppio clic e mantenere aperta la finestra. In alternativa, dalla radice:
 Aprire <http://127.0.0.1:8787>. Il processo deve rimanere attivo.
 Non richiede installazioni o dipendenze aggiuntive.
 
+## Integrazione nella pagina Personale
+
+`personale.html` integra il pannello nel documento tramite uno Shadow Root aperto,
+senza iframe o area di scorrimento separata. Il template è `personal-panel.html`;
+`js/personal/panel.js` è il bundle generato con i selettori confinati al pannello.
+`scripts/build-personal-panel.cjs`
+genera il pannello riusando HTML, CSS e JavaScript di questa directory, oltre alla
+proiezione leggera `data/generated/personal-fixtures.json` (fixture, rose e undici;
+nessun archivio statistico o credenziale). Eseguire
+`node scripts/refresh-site-navigation.cjs` per aggiornare pagina, pannello e navbar
+senza rigenerare previsioni. Il build completo del sito aggiorna lo stesso pannello.
+
+Nell'anteprima `scripts/local-preview-server.py` collega le sole route
+`/personal-api/` al motore locale sulla porta 8787; le scritture richiedono
+origine locale, token e validazione del backend. La pagina usa quindi le analisi
+e le bozze già salvate. Non esporre questo server di anteprima alla rete.
+
+Su hosting statico il pannello permette compilazione e bozze personali IndexedDB.
+Il calcolo online resta disabilitato e dichiarato in preparazione, fino al porting
+completo dei motori nel browser. Nessun fallback inventa previsioni o simula Node.
+Gli asset generati sono sotto `js/personal/` e `css/personal-panel.css`; modificare
+la sorgente in questa directory e rigenerare, evitando divergenze tra le due UI.
+
 ## Funzioni disponibili
 
 - Serie A e Champions: gare future con stato scheduled, rose e ID canonici,
@@ -42,6 +65,12 @@ Non richiede installazioni o dipendenze aggiuntive.
   non modifica dati canonici e non esegue commit, push o deploy.
 - A fine ricalcolo mostra prima/dopo per gol attesi, probabilità 1/X/2 e
   risultato centrale, conservando i limiti statistici del modello e gli N/D.
+- L'analisi include risultati esatti, scenari disponibili, tiri/SOT, corner,
+  falli/cartellini e canali delle squadre; tutti i 22 titolari con minuti,
+  tiri/SOT e soglie individuali; indici cartellini separati dalle probabilità;
+  mercati valutati dai moduli esistenti con quote verificate o N/D.
+  La panchina entra solo se confermata. Durante il calcolo viene mostrata la
+  fase corrente e il tempo trascorso. Nessun risultato è promosso sul sito.
 
 ## Limiti espliciti
 

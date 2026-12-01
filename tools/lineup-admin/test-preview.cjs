@@ -24,6 +24,20 @@ for (const competition of ['serie-a', 'champions']) {
   assert.equal(report.benchAvailable, false); assert.equal(report.engineVersion, require('../../scripts/predictions/engine').ENGINE_VERSION);
   assert.deepEqual(report.inputLineups[0].starters, input.teams[0].starters);
   assert(report.after && Number.isFinite(report.after.expectedGoals.home));
+  assert.equal(report.analysis.teams.length, 2);
+  for (const [i,t] of report.analysis.teams.entries()) {
+    assert.deepEqual(t.starters.map(p=>p.id), input.teams[i].starters);
+    assert.equal(t.starters.length,11);assert.equal(t.bench.length,0);
+    assert(Number.isFinite(t.projection.shotsTotal?.central));
+    assert(t.starters.some(p=>Number.isFinite(p.shots)), 'Individual forecasts must be calculated');
+    for (const p of t.starters) {
+      assert(p.sot===null||p.shots===null||p.sot<=p.shots);
+      assert.equal(p.cardProbability,null,'Comparative card indices must not become probabilities');
+    }
+  }
+  const starters=new Set(input.teams.flatMap(t=>t.starters));
+  assert(report.analysis.bookings.every(p=>starters.has(p.id)));
+  assert(report.analysis.markets.every(m=>(m.playerIds||[]).every(id=>starters.has(id))));
   console.log(JSON.stringify({competition, fixtureId: fixture.id, run: draft.id, engine: report.engineVersion, expectedGoals: {home: report.after.expectedGoals.home,away:report.after.expectedGoals.away}, probabilities: report.after.probabilities}));
 }
 assert.deepEqual(Object.fromEntries(protectedFiles.map(f => [f, hash(f)])), before, 'Published inputs or outputs changed');

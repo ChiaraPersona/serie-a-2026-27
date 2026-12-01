@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 let fixtures = [], current = null, token = '', dirty = false, busy = false, generation = 0, drafts = [], selectedFixture = '', selectedCompetition = 'serie-a';
 function element(tag, text, cls) {const node = document.createElement(tag); if (text != null) node.textContent = text; if (cls) node.className = cls; return node;}
 async function api(url, payload) {
+  if(typeof window.personalDataApi==='function')return window.personalDataApi(url,payload);
   const res = await fetch(url, payload ? {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Lineup-Token': token}, body: JSON.stringify(payload)} : {});
   const data = await res.json(); if (!res.ok) throw Error(data.error || 'Operazione non riuscita.'); return data;
 }
@@ -29,6 +30,7 @@ function showProjection(report) {
   ];
   for (const row of rows) {const tr = element('tr'); row.forEach(text => tr.append(element('td', text))); table.append(tr);}
   box.append(table); for (const text of after.limits) box.append(element('p', text, 'hint'));
+  renderFullAnalysis(report, box);
 }
 function renderTeam(team) {
   return createTeamEditor(team, () => {dirty = true; $('feedback').hidden = true;});
@@ -60,16 +62,31 @@ async function loadFixture() {
   if (!$('fixture').value) {$('scope').textContent = 'Nessuna partita futura disponibile.'; return;}
   try {
     const result = await api(`/api/fixture?id=${encodeURIComponent($('fixture').value)}`); if (request !== generation) return;
-    current = result; $('teams').replaceChildren(...current.teams.map(renderTeam));
+    current = result;
     $('status').value = current.teams.every(t => t.status === 'official') ? 'official' : 'probable';
     $('note').value = ''; dirty = false; selectedFixture = current.fixture.id; $('calculate').disabled = !current.fixture.canRecalculate;
-    $('scope').textContent = current.teams.some(t => t.unresolved.length) ? 'Risolvi le identità mancanti prima del calcolo.' : '';
+    $('scope').textContent = current.teams.some(t => t.unresolved.length) ? 'Risolvi le identità mancanti prima del calcolo.' : current.fixture.previewOnlyMessage || '';
     await loadDrafts(request);
+    if(request!==generation||!current)return;
+    const saved = await api(`/api/latest-analysis?fixtureId=${encodeURIComponent(current.fixture.id)}`);
+    if(request!==generation||dirty)return;
+    if(!saved.report||saved.stale)$('teams').replaceChildren(...current.teams.map(renderTeam));
+    if(saved.report) {
+      if(!saved.stale) {
+        const teams=current.teams.map(team=>({...team,...saved.draft.teams.find(t=>t.teamId===team.id)}));
+        $('teams').replaceChildren(...teams.map(renderTeam));
+        document.querySelectorAll('[data-team]').forEach(card=>{const t=saved.draft.teams.find(t=>t.teamId===card.dataset.team);if(t.benchConfirmed){const check=card.querySelector('[data-bench-confirmed]');check.checked=true;check.dispatchEvent(new Event('change'));}});
+        $('status').value=saved.draft.status;$('note').value=saved.draft.note||'';dirty=false;
+      }
+      feedback('Analisi provvisoria salvata',[`Calcolata il ${new Date(saved.report.generatedAt||saved.draft.createdAt).toLocaleString('it-IT')}.`,...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
+      showProjection(saved.report);
+    }
   } catch (error) {feedback('Partita non caricata', [error.message], true);}
 }
 function chooseCompetition() {
   const choices = fixtures.filter(f => f.competition === $('competition').value);
   $('fixture').replaceChildren(...choices.map(f => {const opt = element('option', `${f.date.split('-').reverse().join('/')} · ${f.kickoff} · ${f.label} · G${f.matchday}`); opt.value = f.id; return opt;}));
+  const savedFixture=localStorage.getItem('lineup-admin-fixture');if(choices.some(f=>f.id===savedFixture))$('fixture').value=savedFixture;
   loadFixture();
 }
 async function loadDrafts(request = generation) {
@@ -81,8 +98,8 @@ async function loadDrafts(request = generation) {
   $('restore').disabled = !drafts.length;
 }
 function discard() {return !dirty || window.confirm('Cambiare partita e scartare le modifiche non salvate?');}
-$('competition').addEventListener('change', () => {if (!discard()) {$('competition').value = selectedCompetition; return;} selectedCompetition = $('competition').value; chooseCompetition();});
-$('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} loadFixture();});
+$('competition').addEventListener('change', () => {if (!discard()) {$('competition').value = selectedCompetition; return;} selectedCompetition = $('competition').value; localStorage.setItem('lineup-admin-competition',selectedCompetition); chooseCompetition();});
+$('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} localStorage.setItem('lineup-admin-fixture',$('fixture').value); loadFixture();});
 $('restore').addEventListener('click', () => {
   const draft = drafts.find(d => d.id === $('draft').value);
   if (!draft || !current) return;
@@ -99,12 +116,15 @@ $('calculate').addEventListener('click', async () => {
   try {
     const data = check();
     setBusy(true); const job = await api('/api/recalculate', data); dirty = false;
-    feedback('Analisi provvisoria in corso', ['Puoi attendere qui. Le pagine pubbliche non vengono modificate.']);
+    feedback('Analisi provvisoria in corso', ['Preparazione del calcolo…']);
     let result = job;
-    while (result.status === 'running') {await new Promise(resolve => setTimeout(resolve, 1800)); result = await api(`/api/job?id=${encodeURIComponent(job.id)}`);}
+    while (result.status === 'running') {
+      await new Promise(resolve => setTimeout(resolve, 1800)); result = await api(`/api/job?id=${encodeURIComponent(job.id)}`);
+      if(result.status==='running') $('feedback').querySelector('p').textContent=`${result.progress || 'Preparazione del calcolo'} · ${Math.max(0,Math.floor((Date.now()-Date.parse(job.createdAt))/1000))} s`;
+    }
     feedback(result.status === 'completed' ? 'Analisi provvisoria' : 'Analisi non completata', [result.message, ...(result.report?.error || result.error ? [result.report?.error || result.error] : [])], result.status !== 'completed');
     if (result.status === 'completed') showProjection(result.report);
   } catch (error) {feedback('Aggiornamento non avviato', [error.message], true);} finally {setBusy(false);}
 });
 window.addEventListener('beforeunload', event => {if (dirty || busy) {event.preventDefault(); event.returnValue = '';}});
-Promise.all([api('/api/catalog'), editorKitsReady]).then(([data]) => {fixtures = data.fixtures; token = data.token; chooseCompetition();}).catch(error => feedback('Pannello non disponibile', [error.message], true));
+Promise.all([api('/api/catalog'), editorKitsReady]).then(([data]) => {fixtures = data.fixtures; token = data.token; const competition=localStorage.getItem('lineup-admin-competition');if(['serie-a','champions'].includes(competition)){$('competition').value=competition;selectedCompetition=competition;} chooseCompetition();}).catch(error => feedback('Pannello non disponibile', [error.message], true));

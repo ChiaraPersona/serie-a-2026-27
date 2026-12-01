@@ -25,6 +25,16 @@ const server = start({port});
       page.on('dialog', dialog => dialog.accept());
       await page.goto(`http://127.0.0.1:${port}`);
       await page.waitForSelector('[data-team]');
+      const savedAnalysis=await page.evaluate(async()=>{const r=await fetch(`/api/latest-analysis?fixtureId=${encodeURIComponent(current.fixture.id)}`);return r.json();});
+      if(savedAnalysis.report) {
+        const selectedBefore=await page.locator('[data-selected-player]').evaluateAll(nodes=>nodes.map(n=>n.dataset.selectedPlayer));
+        let recalculations=0;const countCalculations=request=>{if(request.method()==='POST'&&request.url().endsWith('/api/recalculate'))recalculations++;};
+        page.on('request',countCalculations);
+        await page.reload();await page.waitForSelector('[data-team]');
+        await page.waitForFunction(()=>document.querySelector('#feedback h2')?.textContent==='Analisi provvisoria salvata');
+        assert.deepEqual(await page.locator('[data-selected-player]').evaluateAll(nodes=>nodes.map(n=>n.dataset.selectedPlayer)),selectedBefore);
+        assert.equal(recalculations,0,'Reload must not run the engines');page.off('request',countCalculations);
+      }
       assert.equal(await page.locator('[data-team]').count(), 2);
       assert(await page.locator('#calculate').isEnabled(), 'Serie A preview calculation must be connected');
       const emptyTeam = page.locator('[data-team]').first();
@@ -44,10 +54,11 @@ const server = start({port});
       assert.equal(await emptyTeam.locator('[data-selected-player]').count(), 11);
       await page.locator('#competition').selectOption('champions');
       await page.waitForFunction(() => current?.fixture.competition === 'champions' && document.querySelectorAll('[data-slot]').length === 22);
-      assert.equal(await page.locator('.count').allTextContents().then(a => a.filter(t => t === '11 / 11 titolari').length), 2);
+      assert.equal(await page.locator('.team-heading [data-formation]').count(), 2);
+      assert.equal(await page.locator('.count').count(), 0);
       await page.locator('#review').click();
       await page.waitForFunction(() => document.querySelector('#feedback').textContent.includes('Formazioni pronte'));
-      assert((await page.locator('#feedback').innerText()).includes('Entrano: nessuno'), 'XI order and identity should remain unchanged');
+      assert((await page.locator('#feedback').innerText()).includes('11 titolari'), 'Restored XI must remain complete');
       // Remove one starter and verify that an invalid XI cannot be saved.
       const firstTeam = page.locator('[data-team]').first();
       const first = firstTeam.locator('[data-slot="0"]');
@@ -98,14 +109,18 @@ const server = start({port});
       await page.screenshot({path: path.join(out, `panel-${width}.png`), fullPage: true});
       const runDirectory = path.join(root, 'output/lineup-admin/runs');
       const successful = fs.existsSync(runDirectory) ? fs.readdirSync(runDirectory).map(id => path.join(runDirectory, id)).filter(dir => fs.existsSync(path.join(dir, 'lineup-admin-report.json')))
-        .map(dir => ({dir, report: JSON.parse(fs.readFileSync(path.join(dir, 'lineup-admin-report.json'), 'utf8'))})).find(run => run.report.status === 'completed') : null;
+        .map(dir => ({dir, report: JSON.parse(fs.readFileSync(path.join(dir, 'lineup-admin-report.json'), 'utf8'))})).filter(run => run.report.status === 'completed' && run.report.analysis).sort((a,b)=>b.report.generatedAt.localeCompare(a.report.generatedAt))[0] : null;
       if (successful) {
         const report = {...successful.report, before: successful.report.before ?? summarize(root, successful.report.fixtureId), after: successful.report.after ?? summarize(successful.dir, successful.report.fixtureId)};
         await page.evaluate(report => {feedback('Risultato della prova isolata'); showProjection(report);}, report);
         assert.equal(await page.locator('.projection tr').count(), 7);
+        for (const section of ['scenario','teams','players','bookings','markets']) assert.equal(await page.locator(`[data-analysis="${section}"]`).count(), 1);
+        assert.equal(await page.locator('[data-analysis="players"] tbody tr').count(), report.analysis.teams.reduce((n,t)=>n+t.starters.length+t.bench.length,0));
+        assert.equal(await page.locator('[data-analysis="players"]').getByText(report.analysis.teams[0].starters[0].name,{exact:true}).first().count(), 1);
         for (const limit of report.after.limits) assert((await page.locator('#feedback').innerText()).includes(limit), 'Model limit missing');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
         await page.locator('#feedback').screenshot({path: path.join(out, `projection-${width}.png`)});
+        await page.locator('[data-analysis="players"]').screenshot({path: path.join(out, `individuals-${width}.png`)});
       }
       results.push({width, checks: 'pitch slots, formation change, player search, duplicate prevention, bench promotion, XI validation, save/restore, responsive layout, no browser errors'});
       await context.close();

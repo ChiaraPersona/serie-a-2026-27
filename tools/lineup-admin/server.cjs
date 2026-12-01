@@ -7,6 +7,7 @@ const {spawn} = require('node:child_process');
 const {root, catalog, fixtureData, validate} = require('./model.cjs');
 const files = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/pitch.js', ['pitch.js', 'text/javascript']], ['/style.css', ['style.css', 'text/css']], ['/public-presentation.js', ['../../js/public-presentation.js', 'text/javascript']]]);
 const storage = path.join(root, 'output/lineup-admin');
+files.set('/analysis-view.js', ['analysis-view.js', 'text/javascript']);
 for (const name of ['lineup-kit', 'champions-kits']) files.set(`/js/components/${name}.mjs`, [`../../js/components/${name}.mjs`, 'text/javascript']);
 const token = crypto.randomBytes(32).toString('hex');
 const jobs = new Map();
@@ -31,6 +32,30 @@ function start({port = 8787} = {}) {
       }
       if (req.method === 'GET' && url.pathname === '/api/catalog') return json(res, 200, {fixtures: catalog(), token, localOnly: true});
       if (req.method === 'GET' && url.pathname === '/api/fixture') return json(res, 200, fixtureData(url.searchParams.get('id')));
+      if (req.method === 'GET' && url.pathname === '/api/latest-analysis') {
+        const current = fixtureData(url.searchParams.get('fixtureId'));
+        const directory = path.join(storage, 'drafts');
+        const saved = fs.existsSync(directory) ? fs.readdirSync(directory).filter(f => /^[a-f0-9-]{36}\.json$/.test(f))
+          .map(f => JSON.parse(fs.readFileSync(path.join(directory, f), 'utf8'))).filter(d => d.fixtureId === current.fixture.id && d.actor !== 'preview-test')
+          .sort((a,b) => b.createdAt.localeCompare(a.createdAt)) : [];
+        for (const draft of saved) {
+          if (!/^[a-f0-9-]{36}$/.test(draft.id)) continue;
+          const file = path.join(storage, 'runs', draft.id, 'lineup-admin-report.json');
+          if (!fs.existsSync(file)) continue;
+          const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (report.status !== 'completed' || report.fixtureId !== current.fixture.id || !report.after) continue;
+          if (!report.analysis) {
+            const run=path.dirname(file), predictionFile=path.join(run,'preview-predictions.json'), inputFile=path.join(run,'input.json');
+            if(fs.existsSync(predictionFile)&&fs.existsSync(inputFile)) {
+              const prediction=JSON.parse(fs.readFileSync(predictionFile,'utf8')).predictions?.find(p=>p.matchId===current.fixture.id);
+              const input=JSON.parse(fs.readFileSync(inputFile,'utf8'));
+              if(prediction&&input.current)report.analysis=require('./full-analysis.cjs').fullAnalysis({prediction,draft,current:input.current});
+            }
+          }
+          return json(res, 200, {draft, report, stale: draft.revision !== current.revision});
+        }
+        return json(res, 200, {report: null});
+      }
       if (req.method === 'GET' && url.pathname === '/api/drafts') {
         const fixtureId = url.searchParams.get('fixtureId'); fixtureData(fixtureId);
         const directory = path.join(storage, 'drafts');
@@ -40,7 +65,12 @@ function start({port = 8787} = {}) {
         return json(res, 200, {drafts});
       }
       if (req.method === 'GET' && url.pathname === '/api/job') {
-        const job = jobs.get(url.searchParams.get('id')); return json(res, job ? 200 : 404, job || {error: 'Elaborazione non trovata.'});
+        const job = jobs.get(url.searchParams.get('id'));
+        if (job?.status === 'running') {
+          const progress = path.join(storage, 'runs', job.id, 'progress.json');
+          try {job.progress = JSON.parse(fs.readFileSync(progress, 'utf8')).phase;} catch (error) {if (!['ENOENT'].includes(error.code) && !(error instanceof SyntaxError)) throw error;}
+        }
+        return json(res, job ? 200 : 404, job || {error: 'Elaborazione non trovata.'});
       }
       if (req.method !== 'POST' || !['/api/draft', '/api/recalculate'].includes(url.pathname)) return json(res, 404, {error: 'Pagina non trovata.'});
       if (req.headers.origin !== origin || req.headers['x-lineup-token'] !== token || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, {error: 'Richiesta non autorizzata.'});

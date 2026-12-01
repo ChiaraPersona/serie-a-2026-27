@@ -18,12 +18,12 @@ function createTeamEditor(team, onChange) {
   const state = {slots: Array.from({length: 11}, (_, i) => team.starters[i] || null), bench: [...team.bench],
     formation: team.formation || '4-3-3', benchConfirmed: false};
   teamEditorStates.set(card, state);
-  const head = node('div', null, 'team-heading'); const count = node('span', '', 'count');
-  head.append(node('h2', team.name), count); card.append(head);
+  const head = node('div', null, 'team-heading');
+  head.append(node('h2', team.name)); card.append(head);
   if (team.unresolved.length) card.append(node('p', `Identità ancora da risolvere: ${team.unresolved.join(', ')}. Ricalcolo sospeso per questa partita.`, 'hint'));
-  const label = node('label', 'Modulo'); const formation = node('select'); formation.dataset.formation = '';
+  const formation = node('select'); formation.dataset.formation = ''; formation.setAttribute('aria-label', `Modulo ${team.name}`);
   for (const value of [...new Set([...formationChoices, state.formation])]) {const option = node('option', value); option.value = value; formation.append(option);}
-  formation.value = state.formation; label.append(formation); label.className = 'formation-control'; card.append(label);
+  formation.value = state.formation; formation.className = 'formation-control'; head.append(formation);
   const pitch = node('div', null, 'pitch'); pitch.setAttribute('aria-label', `Campo ${team.name}`);
   const markings = node('div', null, 'pitch-markings'); markings.setAttribute('aria-hidden', 'true'); pitch.append(markings);
   const rows = node('div', null, 'pitch-rows'); pitch.append(rows); card.append(pitch);
@@ -110,7 +110,6 @@ function createTeamEditor(team, onChange) {
       }
       rows.append(row);
     });
-    count.textContent = `${state.slots.filter(Boolean).length} / 11 titolari`;
     bench.replaceChildren();
     for (const id of state.bench) {
       const p = player(id); if (!p) continue;
