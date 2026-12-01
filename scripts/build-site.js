@@ -46,7 +46,7 @@ const leaderboardVersion = "20261013-md06-results-v1";
 const bettingVersion = "20261127-serie-a-md13";
 const readingVersion = "20261122-current-readings";
 const cupVersion = "20261130-coppa-ottavi-calendar-v2";
-const championsVersion = "20261124-champions-md5";
+const championsVersion = "20261130-champions-current-data";
 const headToHeadPath = path.join(root, "data/generated/head-to-head/first-leg-2026-27.json");
 if (!teamPagesOnly && !presentationOnly && fs.existsSync(headToHeadPath)) {
   const headToHead = JSON.parse(fs.readFileSync(headToHeadPath, "utf8"));
@@ -68,6 +68,7 @@ const renderedPages = readingPagesOnly ? pages.filter(([,id])=>bettingPageOnly?i
 if (renderedPages.some(([,id])=>id==='champions') && fs.existsSync(path.join(root,'data/sources/champions-senior-national-history-acquisition-2025-26.json'))) {
   require('./build-champions-player-history-context.cjs').main();
 }
+if(renderedPages.some(([,id])=>id==='champions'))require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-champions-pilot-predictions.js'),'--profiles-only'],{cwd:root,stdio:'inherit'});
 if(renderedPages.some(([,id])=>id==='champions'))require('./build-champions-team-data.cjs').build();
 // Refresh the browser projection from the existing archive, including during a
 // presentation-only build. Never invoke the MD2 forecasting/integration builder.

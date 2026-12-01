@@ -580,7 +580,8 @@ export function createPage(deps){
     if(requestedTeam){
       if(requestedMatchId)load=teamDataLoader(load,loadGenerated,requestedTeamId);
       const md2TeamPilot=await load("champions-pilot-predictions-md02-2026-27.json");
-      const teamPilot={...pilot,fixtures:[...pilot.fixtures,...md2TeamPilot.fixtures]};
+      const currentTeamProfiles=await load('champions-current-team-profiles.json');
+      const teamPilot={...pilot,profiles:currentTeamProfiles.profiles,fixtures:[...pilot.fixtures,...md2TeamPilot.fixtures]};
       // Current rosters retain verified statistics through exact UEFA player IDs.
       // The MD3 registry remains unchanged for historical fixture readings.
       const [md3Registry,historyContext]=await Promise.all([load("champions-md03-player-database-2026-27.json"),load("champions-player-history-context-2025-26.json")]);

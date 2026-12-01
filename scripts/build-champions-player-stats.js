@@ -426,7 +426,14 @@ function buildCurrent(args) {
   const asOf = args.asOf || sourceConfig.asOf || new Date().toISOString().slice(0, 10);
   const configs = sourceConfig.teams;
   const configByName = new Map(configs.map(team => [team.name, team]));
-  const registeredTeams = squadTeams();
+  // The normalized registration includes the complete UEFA lists, including B.
+  // Keep the historical builder's original roster unchanged.
+  const registeredTeams = read('data/normalized/champions-registered-squads-2026-27.json').teams.map(team => ({
+    team: team.team,
+    id: slug(team.team),
+    players: team.players.map(player => ({ id: player.id, name: player.name, position: player.position,
+      providerIds: player.providerIds, uefaPlayerId: player.uefaPlayerId }))
+  }));
   const teams = selectCurrentTeams(registeredTeams, configs, args);
   const selectedTeamIds = new Set(teams.map(team => team.id));
   const previousOutput = fs.existsSync(currentOutputPath) ? JSON.parse(fs.readFileSync(currentOutputPath, "utf8")) : null;
@@ -542,6 +549,17 @@ function buildCurrent(args) {
     };
   });
   const selectedOutputTeams = outputTeams;
+  // Matchday observations are a separate archived sample; rebuilding domestic
+  // totals must not erase them or relabel them with the current cutoff.
+  for (const team of selectedOutputTeams) {
+    const previousTeam = previousOutput?.teams.find(item => item.id === team.id);
+    if (previousTeam?.championsObservedAsOf) team.championsObservedAsOf = previousTeam.championsObservedAsOf;
+    for (const player of team.players) {
+      const candidates = (previousTeam?.players || []).filter(item => player.providerPlayerId
+        ? String(item.providerPlayerId) === String(player.providerPlayerId) : item.id === player.id);
+      if (candidates.length === 1 && candidates[0].championsObserved) player.championsObserved = candidates[0].championsObserved;
+    }
+  }
   const combinedById = new Map([...preservedTeams, ...selectedOutputTeams].map(team => [team.id, team]));
   const combinedTeams = registeredTeams.map(team => combinedById.get(team.id)).filter(Boolean);
   const allPlayers = combinedTeams.flatMap(team => team.players);

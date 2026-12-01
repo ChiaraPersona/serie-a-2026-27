@@ -6,14 +6,21 @@ const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const numeric=n=>typeof n==='number'&&Number.isFinite(n)?n:null;
 function projectHistory(source,calendar){
  const teams=Object.fromEntries(source.teams.map(t=>[t.id,[]]));
- const byProvider=new Map(source.teams.map(t=>[String(t.espnTeamId),t]));
+ const byProvider=new Map(source.teams.flatMap(t=>[
+  ['ESPN:'+String(t.espnTeamId),t],
+  ...Object.entries(t.statisticsProviderIds||{}).map(([provider,id])=>[provider+':'+String(id),t])
+ ]));
  const byName=new Map(source.teams.map(t=>[t.name,t]));
  const stats=s=>Object.fromEntries(Object.entries({shots:'totalShots',shotsOnTarget:'shotsOnTarget',corners:'wonCorners',fouls:'foulsCommitted',yellowCards:'yellowCards',redCards:'redCards',expectedGoals:'expectedGoals'}).map(([key,input])=>[key,numeric(s?.[input])]));
  function add(team,row){if(team)teams[team.id].push(row);}
  for(const m of source.matches){
   if(!m.date||numeric(m.home.score)===null||numeric(m.away.score)===null)continue;
   for(const side of ['home','away']){
-   const own=m[side],other=m[side==='home'?'away':'home'],team=byProvider.get(String(own.providerTeamId));
+   const own=m[side],other=m[side==='home'?'away':'home'],team=byProvider.get((m.source?.provider||'ESPN')+':'+String(own.providerTeamId));
+   if(team&&m.source?.provider==='FotMob'){
+    const existing=teams[team.id].find(r=>r.date.slice(0,10)===m.date.slice(0,10)&&r.competition===m.league&&r.venue===(side==='home'?'Casa':'Trasferta')&&r.goalsFor===own.score&&r.goalsAgainst===other.score);
+    if(existing){for(const [target,values]of [['stats',stats(own.statistics)],['statsAgainst',stats(other.statistics)]])for(const [key,value]of Object.entries(values))existing[target][key]??=value;continue;}
+   }
    add(team,{id:`${m.league}:${m.eventId}`,date:m.date,competition:m.league==='uefa.champions'?'champions-league':m.league,competitionLabel:m.league==='uefa.champions'?'Champions League':team?.leagueName||m.league,season:m.season,venue:side==='home'?'Casa':'Trasferta',opponent:other.name,goalsFor:own.score,goalsAgainst:other.score,stats:stats(own.statistics),statsAgainst:stats(other.statistics)});
   }
  }

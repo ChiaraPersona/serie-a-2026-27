@@ -113,6 +113,13 @@ function profile(team) {
 }
 
 const profiles = source.teams.map(profile);
+if (process.argv.includes('--profiles-only')) {
+  fs.writeFileSync(path.join(root,'data/normalized/champions-current-team-profiles.json'),JSON.stringify({
+    schemaVersion:1,asOf:source.asOf,descriptiveOnly:true,profiles
+  },null,2)+'\n');
+  console.log(`Profili descrittivi Champions: ${profiles.length} squadre, cutoff ${source.asOf}`);
+  process.exit(0);
+}
 const profileById = new Map(profiles.map(item => [item.teamId, item]));
 
 function blendMetric(team, opponent, venue, metric, floor = 0) {

@@ -1,7 +1,9 @@
 'use strict';
 // Acquisition and input normalization only. No forecasts, quotes or settlements.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),asOf='2026-11-02',from='2026-10-17';
+const option=name=>{const i=process.argv.indexOf(name);return i<0?null:process.argv[i+1]};
+const root=path.resolve(__dirname,'..'),asOf=option('--as-of')||'2026-11-02',from=option('--from')||'2026-10-17';
+assert(/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&/^\d{4}-\d{2}-\d{2}$/.test(from)&&from<=asOf,'Invalid date interval');
 const rawRoot=`data/raw/champions-team-coverage/${asOf}`;
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const write=(p,d)=>{fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});fs.writeFileSync(path.join(root,p),JSON.stringify(d,null,2)+'\n');};
@@ -44,7 +46,8 @@ function normalize(raw,job){
  return {eventId:'fotmob:'+job.id,season:'2026-27',league:leagues[g.parentLeagueId||g.leagueId]||'fotmob-competition:'+String(g.parentLeagueId||g.leagueId),date:job.date,home:sides[0],away:sides[1],coverage:Object.values(coverageByMetric).every(Boolean)?'complete':'partial',coverageByMetric,missing:sides.flatMap(s=>Object.keys(fields).filter(k=>s.statistics[k]===null).map(k=>s.homeAway+'.'+k)),periodScope:'regulation',source:{provider:'FotMob',url:'https://www.fotmob.com/match/'+job.id,summaryUrl:raw.url,retrievedAt:raw.retrievedAt,rawFile:raw.rawFile}};
 }
 async function main(){
- const lineups=read('data/sources/champions-probable-formations-md04-2026-27.json'),scope=[...new Set(lineups.teams.map(t=>t.teamId))];assert.equal(scope.length,18);
+ const lineups=read('data/sources/champions-probable-formations-md04-2026-27.json'),scope=option('--teams')?option('--teams').split(','):[...new Set(lineups.teams.map(t=>t.teamId))];
+ assert(scope.every(id=>providerIds[id]),'Unknown provider identity');
  const failures=[],schedules=[],jobs=new Map();
  await parallel(scope,async teamId=>{
   try{
@@ -67,7 +70,7 @@ async function main(){
  });
  matches.sort((a,b)=>a.date.localeCompare(b.date)||a.eventId.localeCompare(b.eventId));
  const dataset={schemaVersion:1,asOf,from,scope,generatedAt:new Date().toISOString(),schedules,matches,failures};
- write('data/sources/champions-team-coverage-refresh-2026-11-02.json',dataset);
+ write(`data/sources/champions-team-coverage-refresh-${asOf}.json`,dataset);
  const file='data/sources/champions-pilot-match-stats-2025-27.json',canonical=read(file),added=[];
  const domestic={'shakhtar-donetsk':'ukr.1','slovan-bratislava':'svk.1',lask:'aut.1'};
  for(const teamId of weak){
@@ -89,7 +92,7 @@ async function main(){
   entry.matches=rows.length;entry.completeMatches=rows.filter(m=>m.coverage==='complete').length;entry.baselineKind=cfg.baselineKind;
   entry.volumeMatches=rows.filter(m=>['home','away'].every(s=>['totalShots','shotsOnTarget','wonCorners'].every(k=>Number.isFinite(m[s].statistics[k])))).length;
  }
- canonical.coverageRefresh={asOf,source:'data/sources/champions-team-coverage-refresh-2026-11-02.json',addedMatchesThisRun:added.length,integrativeDomesticRecords:canonical.matches.filter(m=>m.source.rawFile?.startsWith(rawRoot)).length,providerNamespace:'source.provider + providerTeamId; never substitute provider IDs'};
+ canonical.coverageRefresh={asOf,source:`data/sources/champions-team-coverage-refresh-${asOf}.json`,addedMatchesThisRun:added.length,integrativeDomesticRecords:canonical.matches.filter(m=>m.source.rawFile?.startsWith(rawRoot)).length,providerNamespace:'source.provider + providerTeamId; never substitute provider IDs'};
  write(file,canonical);
  console.log(JSON.stringify({schedules:schedules.length,matches:matches.length,canonicalAdded:added.length,failures:failures.length,weak:canonical.teams.filter(t=>weak.has(t.id)).map(t=>({id:t.id,league:t.league}))}));
 }
