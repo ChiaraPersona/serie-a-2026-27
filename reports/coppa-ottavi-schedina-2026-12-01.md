@@ -8,11 +8,11 @@ Le quote appartengono allo snapshot `2026-12-01T16:48:54.673Z` (17:48 Europe/Rom
 
 Il costruttore personale condivide i controlli esistenti, con un contesto Coppa distinto dalla Serie A e dalla Champions. La quota combinata resta un prodotto teorico; non certifica la combinabilità bookmaker. Le selezioni si possono aggiungere e rimuovere; la persistenza e l'isolamento tra competizioni sono verificati.
 
-Nelle tre Letture sono stati rimossi il riquadro aggiuntivo della Cremonese, la frase di accompagnamento delle probabili formazioni e il testo sul regolamento nello Scenario. Dati e stato probabile restano conservati. Ogni tabella delle ultime cinque gare ora include una breve lettura dei risultati, della continuità realizzativa e delle porte inviolate, ricavata dagli stessi incontri mostrati.
+Nelle tre Letture sono stati rimossi il riquadro aggiuntivo della Cremonese, la frase di accompagnamento delle probabili formazioni e il testo sul regolamento nello Scenario. Dati e stato probabile restano conservati. Su successiva richiesta sono stati rimossi anche i commenti riepilogativi e i due avvisi sopra i probabili ammoniti. Sono invece presenti due vere tabelle “Storico recente” per ciascuna Lettura, usando il componente condiviso della Serie A: ultime dieci gare precedenti alla Coppa, avversario, campo, risultato, tiri, SOT, corner, falli, cartellini e xG fatti/subiti. Serie A ed eventuali gare europee usano la proiezione canonica esistente; la Cremonese usa i referti normalizzati di Serie B. Gli xG mancanti restano N/D.
 
 Verifiche superate:
 
-- `scripts/test-coppa-readings.cjs`: tre fixture, 390/1440 px, formazioni, rimozioni, commenti recenti, dati e nessun overflow.
+- `scripts/test-coppa-readings.cjs`: tre fixture, 390/1440 px, formazioni, rimozioni, sei tabelle con dieci righe ciascuna, dati e nessun overflow.
 - `scripts/test-coppa-schedina.cjs`: contratti esatti, criteri del motore, 390/1440 px, orario visibile, selezione/rimozione e salvataggio, isolamento Serie A, collegamenti.
 - `scripts/test-schedina-loading.mjs`: caricamento e indice aggiornato a 20 schede.
 - `scripts/test-reading-bookings.mjs`: regressione del componente condiviso.

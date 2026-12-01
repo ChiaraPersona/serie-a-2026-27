@@ -45,6 +45,15 @@ function build(){
   const teamDirectory={teams:[home,away].map(t=>{const meta=directory.teams.find(x=>x.id===t.id)||t;return {id:t.id,name:t.name,logo:t.logo,colors:t.colors,coach:t.id==='cremonese'?cremonese.coach:meta.coach,stadium:meta.stadium,preferredFormation:meta.preferredFormation};})};
   const fixture={match,teams:[home,away].map(({id,name,shortName,logo,colors})=>({id,name,shortName:shortName||name,logo,colors})),teamDirectory,history,paragraphs:row.paragraphs,form,format:source.format,sources:source.sources,updatedAt:source.updatedAt,...(cremoneseProfile?{cremoneseProfile}:{}),...(formation?{probableFormation:formation}:{})};
   fixture.individualData=buildIndividuals(fixture);
+  const recentHistory=read('data/generated/serie-a-team-history.json');
+  fixture.recentTeamHistory={schemaVersion:1,season:match.season,teams:Object.fromEntries([home,away].map(team=>{
+   let rows=recentHistory.teams[team.id]||[];
+   if(team.id==='cremonese')rows=cremoneseProfile.seasonEvidence.matches.map(m=>{
+    const side=m.homeTeam===team.id?'home':'away',other=side==='home'?'away':'home',goalsFor=m.score[side],goalsAgainst=m.score[other];
+    return {id:m.id,date:m.date,competition:m.competition,competitionLabel:'Serie B',season:m.season,venue:side==='home'?'Casa':'Trasferta',opponent:cremoneseProfile.seasonEvidence.teamNames[m[other+'Team']],goalsFor,goalsAgainst,result:goalsFor>goalsAgainst?'V':goalsFor<goalsAgainst?'S':'P',stats:m.teamStats[side],statsAgainst:m.teamStats[other]};
+   });
+   return [team.id,rows.filter(r=>r.date.slice(0,10)<match.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10)];
+  }))};
   fixture.refereeHistory=refereeHistory.fixtures.find(f=>f.fixtureId===match.id);
   fixture.scenario=buildScenario(fixture,previous.find(f=>f.match.id===match.id)?.scenario);
   return fixture;

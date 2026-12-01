@@ -1,19 +1,10 @@
-import {bookingsMarkup} from './bookings.mjs?v=20261201-coppa-probable';
+import {bookingsMarkup} from './bookings.mjs?v=20261201-coppa-clean-v7';
 import {createReadingView} from './view-model.mjs?v=20261022-assets-v1';
 import {mountReadingShell} from './shell.mjs?v=20261201-coppa-data-v5';
 import {selectHistoryRows} from './head-to-head.mjs?v=20261121-clean-reading-copy';
 import {recentFormMarkup} from './tactics-history.mjs?v=20261121-clean-reading-copy';
+import {teamMatchHistoryMarkup} from '../../components/team-match-history.mjs?v=20261119-history-results-v6';
 
-export function recentHistoryReading(games,teamId,teamName){
- const rows=games.filter(m=>m.status==='finished'&&[m.homeTeam,m.awayTeam].includes(teamId)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
- if(!rows.length)return '';
- const own=m=>m.score[m.homeTeam===teamId?'home':'away'],against=m=>m.score[m.homeTeam===teamId?'away':'home'];
- const wins=rows.filter(m=>own(m)>against(m)).length,draws=rows.filter(m=>own(m)===against(m)).length,losses=rows.length-wins-draws;
- const scored=rows.filter(m=>own(m)>0).length,clean=rows.filter(m=>against(m)===0).length;
- const attack=scored===rows.length?'ha segnato in tutte le gare':`è rimasta senza segnare in ${rows.length-scored} gare`;
- const defence=clean===0?'ha sempre concesso gol':`ha mantenuto la porta inviolata ${clean} volte`;
- return `${teamName}, ultime ${rows.length} gare: ${wins} vittorie, ${draws} pareggi e ${losses} sconfitte. ${teamName} ${attack} e ${defence}.`;
-}
 
 // Cup evidence adapts to the league shell; forecasts arrive from the existing engine.
 export async function mountCoppaReading(data,{esc},root=document.querySelector('#app')){
@@ -37,8 +28,12 @@ export async function mountCoppaReading(data,{esc},root=document.querySelector('
   groups.get('disciplina').lastElementChild.insertAdjacentHTML('beforeend',bookingsMarkup(model,evidence));
   const tactical=groups.get('tattica').lastElementChild;
   tactical.innerHTML=`<div class="rd-tactical-comparison">${teams.map((team,i)=>{
-   return `<article class="rd-tactical-column rd-tactical-sheet" data-tactical-side="${i?'away':'home'}"><header class="rd-tactical-team"><span>${i?'Ospite':'Casa'}</span><h3>${esc(team.name)}</h3></header>${recentFormMarkup(model,evidence,{id:team.id,name:team.name})}<p class="rd-tactical-reading" data-cup-recent-reading>${esc(recentHistoryReading(analysis.matches,team.id,team.name))}</p></article>`;
+   return `<article class="rd-tactical-column rd-tactical-sheet" data-tactical-side="${i?'away':'home'}"><header class="rd-tactical-team"><span>${i?'Ospite':'Casa'}</span><h3>${esc(team.name)}</h3></header>${recentFormMarkup(model,evidence,{id:team.id,name:team.name})}</article>`;
   }).join('')}</div>`;
+  const history=document.createElement('div');
+  history.dataset.cupRecentHistory='true';
+  history.innerHTML=teams.map(team=>teamMatchHistoryMarkup(data.recentTeamHistory,team.id,{name:team.name,before:match.date})).join('');
+  groups.get('storico').lastElementChild.append(history);
 
  }});
 }
