@@ -96,6 +96,7 @@ for (const [file,id,label] of renderedPages) {
   const html = `<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Serie A, Coppa Italia e Champions League · ${label}"><title>${label} | Prima del Fischio</title><link rel="stylesheet" href="css/styles.css?v=${pageVersion}"></head><body data-page="${id}"><header id="site-top" class="site-header"><a class="brand" aria-label="Prima del Fischio — Home" href="index.html"><span class="brand-mark"><img src="assets/images/optimized/serie-a-logo-mark.webp" alt=""></span><span><strong>Prima del Fischio</strong><small>Statistiche, analisi e previsioni</small></span></a><button class="menu-button" type="button" aria-controls="site-nav" aria-label="Apri menu" aria-expanded="false">Menu</button><nav id="site-nav" class="site-nav" aria-label="Navigazione principale">${navigation("", id)}</nav></header>${main}${footer()}${scripts}</body></html>`;
   writeHtml(path.join(root,file), withFonts(html));
 }
+require('./model-prospective/run.cjs').autoCapture(root);
 if (bettingPageOnly || md3PagesOnly || championsPageOnly || readingsIndexOnly) { console.log("Generati i soli shell richiesti e relativi payload UI; archivi, previsioni e altre pagine invariati."); process.exit(0); }
 // Retired public overview; analytical motivation builders and datasets remain active.
 if (!teamPagesOnly) {

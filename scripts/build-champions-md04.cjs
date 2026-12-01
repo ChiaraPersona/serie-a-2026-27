@@ -81,7 +81,7 @@ function buildDatabase(lineups,current,registered,history,oldDatabase,preview){
  });
  return {schemaVersion:1,competition:'champions',season:'2026-27',matchday,teams};
 }
-function buildIndividuals({lineups,database,scenarios,evidence,observed,asOf}){
+function buildIndividuals({lineups,database,scenarios,evidence,observed,asOf,lineupSourcePath=lineupPath,targetMatchday=matchday}){
  const fixtures=scenarios.fixtures.map(f=>{
   const kickoffAt=zonedLocalToUtc(f.date,f.kickoff,'Europe/Rome');
   const teams=['home','away'].map((venue,i)=>{
@@ -112,7 +112,7 @@ function buildIndividuals({lineups,database,scenarios,evidence,observed,asOf}){
   return {fixtureId:f.fixtureId,date:f.date,kickoffAt,status:teams.every(t=>t.status==='official')?'official':'probable',teams};
  });
  const players=fixtures.flatMap(f=>f.teams.flatMap(t=>t.players));
- return {schemaVersion:1,competition:'champions',season:'2026-27',matchday,status:fixtures.every(f=>f.status==='official')?'official':'probable',source:{...lineups.source,path:lineupPath,sha256:hash(lineupPath)},summary:{fixtures:fixtures.length,teams:fixtures.length*2,probableStarters:players.filter(p=>p.projectedRole==='starter').length,predictedBench:players.filter(p=>p.projectedRole==='bench').length,operationalStarters:players.filter(p=>p.projectedRole==='starter'&&p.projectedShots!==null).length,blockedStarters:players.filter(p=>p.projectedRole==='starter'&&p.projectedShots===null).length},fixtures};
+ return {schemaVersion:1,competition:'champions',season:'2026-27',matchday:targetMatchday,status:fixtures.every(f=>f.status==='official')?'official':'probable',source:{...lineups.source,path:lineupSourcePath,sha256:hash(lineupSourcePath)},summary:{fixtures:fixtures.length,teams:fixtures.length*2,probableStarters:players.filter(p=>p.projectedRole==='starter').length,predictedBench:players.filter(p=>p.projectedRole==='bench').length,operationalStarters:players.filter(p=>p.projectedRole==='starter'&&p.projectedShots!==null).length,blockedStarters:players.filter(p=>p.projectedRole==='starter'&&p.projectedShots===null).length},fixtures};
 }
 async function buildTeamCatalog(scenarios,odds){
  const {createChampionsSelection}=await import('../js/pages/champions-market-ui.mjs');

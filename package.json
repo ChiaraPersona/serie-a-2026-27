@@ -2,6 +2,10 @@
   "name": "serie-a-2026-27",
   "private": true,
   "scripts": {
+    "validation:models:activate": "node scripts/model-prospective/run.cjs activate",
+    "validation:models:capture": "node scripts/model-prospective/run.cjs capture",
+    "validation:models:evaluate": "node scripts/model-prospective/run.cjs evaluate",
+    "test:models:prospective": "node scripts/test-model-prospective.cjs",
     "storage:output:plan": "node scripts/migrate-output-snapshots.cjs",
     "storage:output:migrate": "node scripts/migrate-output-snapshots.cjs --write",
     "storage:output:verify": "node scripts/migrate-output-snapshots.cjs --verify",

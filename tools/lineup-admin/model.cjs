@@ -20,7 +20,7 @@ function catalog(now = new Date()) {
     fixtures.push({id: fixture.id, competition, matchday: fixture.matchday, date: fixture.date,
       kickoff: fixture.kickoff, kickoffAt, teamIds,
       label: teamIds.map(id => competition === 'serie-a' ? domestic.find(t => t.id === id)?.name : europe.find(t => t.id === id)?.team).join(' – '),
-      canRecalculate: competition === 'champions' && [4, 5].includes(fixture.matchday)});
+      canRecalculate: true});
   };
   for (const f of read('data/normalized/matches.json')) if (f.competition === 'serie-a') append(f, 'serie-a', [f.homeTeam, f.awayTeam]);
   // Branding carries explicit canonical slugs; no approximate name matching.
@@ -77,7 +77,9 @@ function fixtureData(id, now) {
     const unresolved = [...(initial?.starters || initial?.players || []), ...(initial?.bench || [])]
       .filter(p => !players.some(known => known.id === (p.registeredPlayerId || p.playerId)))
       .map(p => p.canonicalName || p.currentName || p.sourceName || 'Identità N/D');
-    return {id, name: team.team || team.name, venue: index ? 'away' : 'home', players,
+    return {id, name: team.team || team.name, competition: fixture.competition,
+      colors: team.colors || read('data/teams/index.json').teams.find(t => t.id === id)?.colors,
+      venue: index ? 'away' : 'home', players,
       starters: ids(initial?.starters || initial?.players), bench: ids(initial?.bench),
       unresolved, prefill, formation: initial?.formation || '4-3-3', status: official ? 'official' : 'probable'};
   });

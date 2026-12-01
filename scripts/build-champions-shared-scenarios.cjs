@@ -21,6 +21,7 @@ async function build({asOf=new Date().toISOString(),matchday=null,allFuture=fals
  const ratingInputs=output.fixtures.some(f=>f.resultModel?.type==='OPTA_CLUB_RATING_RESULT')?{optaRatings:'data/sources/champions-opta-club-ratings-2026-27.json',optaModel:'data/normalized/champions-opta-result-model.json',optaAdapter:'scripts/champions/opta-result-policy.cjs'}:{initialEloModel:'data/normalized/champions-elo-initial-prior-model.json',initialEloDomestic:'data/normalized/champions-elo-prior-domestic.json'};
  for(const [key,p] of Object.entries(ratingInputs))if(fs.existsSync(path.join(root,p)))output.inputs[key]={path:p,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')};
  fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(output,null,2)+'\n');
+ require('./model-prospective/run.cjs').autoCapture(root);
  console.log(`Scenario Champions condiviso: MD${day??'N/D'}, ${output.fixtures.filter(f=>inputs.calendar.fixtures.some(c=>c.id===f.fixtureId&&eligible(c,asOf))).length} gare future; righe concluse conservate per le letture storiche`);
  return output;
 }

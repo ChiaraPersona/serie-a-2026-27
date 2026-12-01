@@ -72,6 +72,7 @@ function build({matchday=null,refreshArchived=false}={}){
  require('./spatial-prospective/auto-capture.cjs').autoCapture(root);
  require('./research/player-spatial/auto-capture.cjs').autoCapture(root);
  require('./research/player-spatial-v2/auto-capture.cjs').autoCapture(root);
+ require('./model-prospective/run.cjs').autoCapture(root);
  console.log(`Lettura: ${reused} archivi conclusi riutilizzati; ${matches.filter(m=>!isArchived(m,matches)&&(matchday===null||m.matchday===matchday)).length-reused} dettagli aggiornati senza ricalcoli previsionali.`);
 }
 module.exports={build};if(require.main===module){const i=process.argv.indexOf('--matchday');const matchday=i<0?null:Number(process.argv[i+1]);if(matchday!==null&&(!Number.isInteger(matchday)||matchday<1||matchday>38))throw Error('Giornata non valida');build({matchday,refreshArchived:process.argv.includes('--refresh-archived')});}

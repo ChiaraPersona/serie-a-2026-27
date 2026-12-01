@@ -677,5 +677,6 @@ if (cardResearch) {
   console.log(JSON.stringify({ generatedAt, engineVersion: ENGINE_VERSION, fixtures: cardRankings }));
 } else {
   fs.writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`);
+  if (!previewMode && !process.env.SERIE_A_PREDICTION_OUTPUT) require('./model-prospective/run.cjs').autoCapture(root);
   console.log(`OK pronostici preliminari: ${predictions.length} · motore ${ENGINE_VERSION} · ${path.relative(root, outputPath)}`);
 }

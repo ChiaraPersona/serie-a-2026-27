@@ -11,7 +11,7 @@ assert(fixtures.some(f => f.competition === 'champions'));
 assert(fixtures.every(f => Date.parse(f.kickoffAt) > now.getTime()));
 const domestic = fixtureData(fixtures.find(f => f.competition === 'serie-a').id, now);
 assert(domestic.teams.every(t => t.starters.length === 11 && t.formation));
-assert(domestic.teams.every(t => t.prefill.kind === 'reference' && t.status === 'probable'));
+assert(domestic.teams.every(t => t.prefill.kind !== 'reference' || t.status === 'probable'));
 assert(domestic.teams.every(t => t.starters.every(id => t.players.some(p => p.id === id))));
 assert(domestic.teams.every(t => t.bench.length === 0), 'Do not carry historical benches into future fixtures');
 const fixture = fixtures.find(f => f.canRecalculate);
@@ -19,6 +19,9 @@ const current = fixtureData(fixture.id, now);
 const input = {fixtureId: fixture.id, revision: current.revision, status: 'official', teams: current.teams.map(t => ({teamId: t.id,
   starters: t.players.slice(0, 11).map(p => p.id), bench: t.players.slice(11, 15).map(p => p.id), formation: '4-3-3', benchConfirmed: true}))};
 assert.equal(validate(input, now).teams.length, 2);
+const withoutBench = structuredClone(input);
+withoutBench.teams.forEach(t => {t.bench = []; t.benchConfirmed = false;});
+assert(validate(withoutBench, now).teams.every(t => !t.benchConfirmed && t.bench.length === 0));
 const bad = mutate => {const value = structuredClone(input); mutate(value); assert.throws(() => validate(value, now));};
 bad(v => v.revision = 'stale');
 bad(v => v.teams[0].starters.pop());

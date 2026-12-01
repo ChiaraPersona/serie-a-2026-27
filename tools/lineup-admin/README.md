@@ -31,11 +31,12 @@ Non richiede installazioni o dipendenze aggiuntive.
   trasferire panchine storiche. Nessuna risoluzione approssimativa dei nomi.
 - Bozze immutabili, recuperabili dal pannello, in `output/lineup-admin/drafts/`.
   Sono inserimenti dell'operatore, non certificazioni di una fonte esterna.
-- Champions MD4/MD5: ricalcolo con il builder esistente, limitato alla fixture,
-  seguito dal filtro ufficiale quando richiesto e dal build del sito nella copia.
-  Sono obbligatorie entrambe le panchine verificate e le identità canoniche esatte.
-  Gli ID provider mancanti restano null; non consentono di inventare contratti o quote.
-  Non vengono autorizzate automaticamente panchine mancanti.
+- Calcola: analisi provvisoria della singola fixture Serie A o Champions.
+  Usa i moduli correnti del repository: builder previsioni Serie A e scenario
+  condiviso Champions con le policy Opta/xGOT attive. Nessuna formula duplicata.
+  Gli undici scelti sono integrati nella copia isolata con ID canonici esatti.
+  Panchine facoltative: quelle non confermate non entrano negli input di analisi.
+  Nessuna quota, probabilità DUO o nuova selezione operativa viene inventata.
 - Ogni ricalcolo crea `output/lineup-admin/runs/<id>/`, con input materializzati
   dall'adattatore di staging esistente, report e log. Non promuove file nel checkout,
   non modifica dati canonici e non esegue commit, push o deploy.
@@ -49,16 +50,19 @@ Il listener accetta soltanto 127.0.0.1, controlla Host, Origin e token per le
 scritture e non serve i file del repository. Non è un sistema di autenticazione
 multiutente: l'autore è `local-admin`. Non esporlo tramite tunnel o sulla rete.
 
-Il ricalcolo Serie A e delle altre giornate Champions è disabilitato: prima
-occorre collegare e verificare gli adattatori per singola fixture, senza
-rigenerare operativamente gare estranee. Le bozze rimangono disponibili.
+Il risultato compare solo nel pannello. `stage.cjs` avvia `preview-stage.cjs`,
+che copia il codice in `output/lineup-admin/runs/<id>/` e avvia `compute.cjs`
+con il guard di scrittura `scripts/staging-inputs.cjs`. I file canonici vengono
+materializzati in sola copia; non viene costruito o pubblicato il sito.
+Il report conserva versione motore, fixture, undici usati e stato provvisorio.
+I dati mancanti rimangono N/D; il calcolo non aggiorna statistiche o quote online.
 
 Il report conferma l'esecuzione dei comandi; non certifica esiti, liquidazioni
 né approvazione statistica di nuove selezioni. Prima di introdurre promozione
 automatica serviranno confronti completi su quote/contratti e fixture estranee,
 suite delle competizioni e verifiche Lettura/Schedina/Preferiti/MyCombo.
 
-Passi successivi: adattatore Serie A, confronto completo delle selezioni,
+Passi successivi: confronto completo delle selezioni,
 identità con permessi limitati, archivio remoto e processo di
 pubblicazione autorizzato. Le credenziali tecniche dovranno rimanere sul server.
 

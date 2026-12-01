@@ -7,6 +7,7 @@ const {unpack}=require('./reading-archive-codec.cjs');
 const {hydrateSync}=require('../js/services/reading-shared.js');
 const result = plan(), files = new Set(result.files);
 const retired=result.retiredFiles;
+assert(![...files].some(file=>file.startsWith('data/predictions/model-prospective-v1/')),'Internal prospective model snapshots published');
 assert(files.has('js/services/archive-json.js'),'Missing archived reading decoder');
 for(const file of projectionInternalFiles)assert(!files.has(file),'Projection compiler input published: '+file);
 for(const day of [2,3,4]){

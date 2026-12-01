@@ -26,7 +26,7 @@ const projectionInternalFiles=new Set([
 ]);
 // Research freezes and full referee archives have no browser consumers.
 // Public verification snapshots and generated referee projections remain included.
-const internalDirectories = ['data/generated/readings/wire/','data/normalized/odds/', 'data/normalized/referee-history/',
+const internalDirectories = ['data/predictions/model-prospective-v1/','data/generated/readings/wire/','data/normalized/odds/', 'data/normalized/referee-history/',
   'data/predictions/champions-event-snapshots/', 'data/predictions/exact-score-research/',
   'data/predictions/player-spatial-prospective/', 'data/predictions/player-spatial-v2-prospective/',
   'data/predictions/spatial-prospective/', 'data/predictions/xgot-prospective/',

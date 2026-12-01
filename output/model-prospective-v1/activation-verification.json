@@ -1,0 +1,50 @@
+{
+  "result": {
+    "status": "ACTIVE",
+    "captured": 28,
+    "existing": 0,
+    "revisions": 0,
+    "abstentions": 276,
+    "evaluated": 0,
+    "pending": 28,
+    "quarantined": 0,
+    "predictiveUseApproved": false
+  },
+  "protectedFileHashes": {
+    "data/normalized/predictions.json": "1e3314c559ab039d7caf30b034ff7021456b59fdb5d9afd4d2fee5d50682c72a",
+    "data/generated/champions-shared-scenarios.json": "03d83c2528bedb270a8e89abade5a702733600e25309587fa90ec3a5f485f78b",
+    "data/normalized/matches.json": "8773937c30e3d43bea30283b416ec879681e7e8127d229d24fe0bad0b2994857",
+    "data/normalized/champions-league-2026-27.json": "d08f8b7ae798f0155b5db77cc3e3fee9302b9398c0563f6ec6f4833306bb7c5e",
+    "data/sources/xgot-operational-policy.json": "f47424360884cb4fa358c0ed0129433f81dfed096a1b46c9b4f28e82e3972493",
+    "data/normalized/champions-opta-result-model.json": "02b9e7f53de7f71996819beceee8be061f1fe69a06528a65a7718ece94af2843",
+    "data/normalized/official-starter-registry.json": "4a2ebee7af6c7361de7d5ff2007ca64763281e1458f8d6b114ad4e0c3992b844",
+    "data/normalized/odds/sisal/serie-a.json": "d6fa0b9b35f755a175db2c94a0256e35798fea8bec68c2cbc09f6d2af55f631d",
+    "scripts/predictions/engine.js": "f4c1802dbc286e825e8fa3bbc5df9d9860a09617aa0ffe4828b7f7c7ed936155",
+    "scripts/test-champions-opta-reading.cjs": "b3ecfd32bf21dc7624f5f22d84a6bdfd1510cf45c051857945e7d06a9db36450",
+    "scripts/test-xgot-operational.cjs": "50ae1e51ef3cd7af26d566a267f93538db0c22575b9b2dd78d01d4472770d94a"
+  },
+  "unchanged": true,
+  "automaticHook": {
+    "status": "ACTIVE",
+    "captured": 0,
+    "existing": 28,
+    "revisions": 0,
+    "abstentions": 276,
+    "evaluated": 0,
+    "pending": 28,
+    "quarantined": 0,
+    "predictiveUseApproved": false,
+    "idempotent": true
+  },
+  "checks": {
+    "newProspectiveTests": "PASS",
+    "packageExclusion": "PASS",
+    "championsXgotForecast": "PASS",
+    "syntax": "PASS",
+    "historicalTests": {
+      "opta": "Pre-existing: fixed expected 72 future fixtures, current calendar has 54",
+      "xgot": "Pre-existing: compares later forecasts with activation-time hash from November"
+    },
+    "historicalTestScriptsAndInputsUnchangedFromHead": true
+  }
+}

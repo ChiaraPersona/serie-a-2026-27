@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "studyId": "operational-opta-xgot-prospective-v1",
+  "activatedAt": "2026-12-01T20:31:10.751Z",
+  "clockPolicy": "LOCAL_SYSTEM_UTC; no backdating; no external timestamp certification",
+  "methodHashes": {
+    "scripts/model-prospective/core.cjs": "9e554a49513d808c247dfdfdc45298384c54137666cbc1fc4f84a3ac1f26cfb2",
+    "scripts/model-prospective/run.cjs": "f464794900e5bf7a0130bde25ac3e11f0c82b346471e41dd29254272326614af",
+    "scripts/predictions/engine.js": "4a7fee7f81dac7c7412cd7f33faf751e1b729ab27eaaf2dddb8fd859c870a291",
+    "scripts/predictions/snapshot-core.js": "5db2b3fcf07f1b4de7529e4d02218d605e8e8df41bc8ab9a7b728c1ba4eee593",
+    "scripts/champions/european-reading.cjs": "541631110a442401c1bcee67871d771286e9bd18c0099559c9f253dba7b53d8f",
+    "scripts/champions/xgot-result.cjs": "16bbfc81989468c37f739cccc4c5d04ad8b6f62c8c31b5971bdc317c61be7f77",
+    "scripts/champions/opta-result-policy.cjs": "cf404ca0aa15e1b34bb9bde502440aca8e52a70effe2149c7ba197c8a88b9a8e",
+    "data/normalized/champions-opta-result-model.json": "02b9e7f53de7f71996819beceee8be061f1fe69a06528a65a7718ece94af2843",
+    "data/sources/xgot-operational-policy.json": "f47424360884cb4fa358c0ed0129433f81dfed096a1b46c9b4f28e82e3972493"
+  },
+  "criteria": {
+    "minimumFixtures": 100,
+    "minimumWeeks": 6,
+    "logLoss95CIUpperBelow": 0,
+    "brierMustNotWorsen": true,
+    "eceMaximumWorsening": 0.01
+  },
+  "criteriaOrigin": "Existing xgot-prospective evaluation-method.json; research signal only, no automatic approval",
+  "maximumForecastAgeHours": 48,
+  "bootstrapReplicates": 2000,
+  "probabilityFloor": 1e-12,
+  "primary": "First eligible capture per fixture; revisions excluded from primary evaluation",
+  "markets": [
+    "1X2",
+    "over1.5",
+    "over2.5",
+    "over3.5",
+    "BTTS",
+    "exact-score",
+    "goals"
+  ],
+  "comparisons": [
+    "without-xgot",
+    "technical-before-opta"
+  ],
+  "limitations": [
+    "Technical-before-opta is the serialized technical baseline, not a reconstruction of the former Elo model.",
+    "Team counts receive descriptive MAE/bias only, without an invented reference or probability distribution. Individual markets, DUO, woodwork and financial returns have no new validation or approval in this study.",
+    "Exact-score/goals comparisons are diagnostic; 1X2 gates do not validate other markets."
+  ],
+  "predictiveUseApproved": false,
+  "certifiedProviderSettlement": false,
+  "integrity": {
+    "algorithm": "SHA-256",
+    "sha256": "722c8d2ed9e4e93534c5f0ad73473eaa3ecb56c883ca7b2b259ddfd9fc04e234"
+  }
+}

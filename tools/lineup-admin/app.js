@@ -15,8 +15,9 @@ function showProjection(report) {
   if (!report?.after) return;
   const before = report.before, after = report.after;
   const box = $('feedback'); box.append(element('h3', `${after.home} – ${after.away}`));
+  if (!report.benchAvailable) box.append(element('p', 'Panchina non confermata: analisi dei sostituti non disponibile.', 'hint'));
   const table = element('table', null, 'projection');
-  const header = element('tr'); for (const text of ['Stima', 'Prima', 'Dopo']) header.append(element('th', text)); table.append(header);
+  const header = element('tr'); for (const text of ['Stima', 'Attuale', 'Provvisoria']) header.append(element('th', text)); table.append(header);
   const number = (n, suffix = '') => typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('it-IT', {maximumFractionDigits: 2}) + suffix : 'N/D';
   const rows = [
     ['Gol attesi casa', number(before?.expectedGoals.home), number(after.expectedGoals.home)],
@@ -30,7 +31,7 @@ function showProjection(report) {
   box.append(table); for (const text of after.limits) box.append(element('p', text, 'hint'));
 }
 function renderTeam(team) {
-  return createTeamEditor(team, () => {dirty = true;});
+  return createTeamEditor(team, () => {dirty = true; $('feedback').hidden = true;});
 }
 function payload() {
   if (!current) throw Error('Scegli una partita disponibile.');
@@ -62,7 +63,7 @@ async function loadFixture() {
     current = result; $('teams').replaceChildren(...current.teams.map(renderTeam));
     $('status').value = current.teams.every(t => t.status === 'official') ? 'official' : 'probable';
     $('note').value = ''; dirty = false; selectedFixture = current.fixture.id; $('calculate').disabled = !current.fixture.canRecalculate;
-    $('scope').textContent = current.fixture.canRecalculate ? 'Puoi salvare una bozza o avviare il ricalcolo in una copia isolata. Il sito pubblico rimane invariato.' : current.teams.some(t => t.unresolved.length) ? 'Puoi salvare una bozza. Il ricalcolo richiede prima la risoluzione delle identità mancanti indicate nelle squadre.' : 'Compilazione e salvataggio bozze disponibili. Il ricalcolo per questa giornata deve ancora essere collegato.';
+    $('scope').textContent = current.teams.some(t => t.unresolved.length) ? 'Risolvi le identità mancanti prima del calcolo.' : '';
     await loadDrafts(request);
   } catch (error) {feedback('Partita non caricata', [error.message], true);}
 }
@@ -89,21 +90,21 @@ $('restore').addEventListener('click', () => {
   const teams = current.teams.map(team => {const saved = draft.teams.find(t => t.teamId === team.id); return {...team, ...saved};});
   $('teams').replaceChildren(...teams.map(renderTeam)); $('status').value = draft.status; $('note').value = draft.note;
   // Bench confirmation is deliberately requested again when resuming a draft.
-  dirty = true; feedback('Bozza ripresa', ['Controlla nuovamente entrambe le panchine prima del ricalcolo.']);
+  dirty = true; feedback('Bozza ripresa', ['Controlla gli undici prima di avviare l’analisi provvisoria.']);
 });
 for (const id of ['status', 'note']) $(id).addEventListener('change', () => {dirty = true;});
 $('review').addEventListener('click', () => {try {const data = check(); feedback('Formazioni pronte al controllo', [...describe(data), data.status === 'official' ? 'Ufficiale: il filtro definitivo dei titolari sarà applicato nel ricalcolo.' : 'Probabile: non attiva il filtro definitivo dei titolari.']);} catch (error) {feedback('Controlla la formazione', [error.message], true);}});
 $('save').addEventListener('click', async () => {try {const data = check(); setBusy(true); const result = await api('/api/draft', data); dirty = false; await loadDrafts(); feedback('Bozza salvata sul computer', [...describe(data), `Riferimento: ${result.id}. Nessuna modifica ai dati del sito.`]);} catch (error) {feedback('Bozza non salvata', [error.message], true);} finally {setBusy(false);}});
 $('calculate').addEventListener('click', async () => {
   try {
-    const data = check(); if (data.teams.some(t => !t.benchConfirmed)) throw Error('Verifica e conferma la panchina di entrambe le squadre.');
+    const data = check();
     setBusy(true); const job = await api('/api/recalculate', data); dirty = false;
-    feedback('Ricalcolo in corso', ['Puoi attendere qui. Le pagine pubbliche non vengono modificate.']);
+    feedback('Analisi provvisoria in corso', ['Puoi attendere qui. Le pagine pubbliche non vengono modificate.']);
     let result = job;
     while (result.status === 'running') {await new Promise(resolve => setTimeout(resolve, 1800)); result = await api(`/api/job?id=${encodeURIComponent(job.id)}`);}
-    feedback(result.status === 'completed' ? 'Ricalcolo locale completato' : 'Ricalcolo non completato', [result.message, ...(result.report?.error || result.error ? [result.report?.error || result.error] : []), `Registro: ${result.log}`], result.status !== 'completed');
+    feedback(result.status === 'completed' ? 'Analisi provvisoria' : 'Analisi non completata', [result.message, ...(result.report?.error || result.error ? [result.report?.error || result.error] : [])], result.status !== 'completed');
     if (result.status === 'completed') showProjection(result.report);
   } catch (error) {feedback('Aggiornamento non avviato', [error.message], true);} finally {setBusy(false);}
 });
 window.addEventListener('beforeunload', event => {if (dirty || busy) {event.preventDefault(); event.returnValue = '';}});
-api('/api/catalog').then(data => {fixtures = data.fixtures; token = data.token; chooseCompetition();}).catch(error => feedback('Pannello non disponibile', [error.message], true));
+Promise.all([api('/api/catalog'), editorKitsReady]).then(([data]) => {fixtures = data.fixtures; token = data.token; chooseCompetition();}).catch(error => feedback('Pannello non disponibile', [error.message], true));

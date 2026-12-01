@@ -7,6 +7,7 @@ const {spawn} = require('node:child_process');
 const {root, catalog, fixtureData, validate} = require('./model.cjs');
 const files = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/pitch.js', ['pitch.js', 'text/javascript']], ['/style.css', ['style.css', 'text/css']], ['/public-presentation.js', ['../../js/public-presentation.js', 'text/javascript']]]);
 const storage = path.join(root, 'output/lineup-admin');
+for (const name of ['lineup-kit', 'champions-kits']) files.set(`/js/components/${name}.mjs`, [`../../js/components/${name}.mjs`, 'text/javascript']);
 const token = crypto.randomBytes(32).toString('hex');
 const jobs = new Map();
 let activeJob = null;
@@ -45,7 +46,7 @@ function start({port = 8787} = {}) {
       if (req.headers.origin !== origin || req.headers['x-lineup-token'] !== token || !req.headers['content-type']?.startsWith('application/json')) return json(res, 403, {error: 'Richiesta non autorizzata.'});
       if (activeJob) return json(res, 409, {error: 'Attendi il termine del ricalcolo in corso.'});
       const draft = validate(await body(req));
-      if (url.pathname === '/api/recalculate' && !draft.canRecalculate) return json(res, 422, {error: 'Ricalcolo isolato disponibile per Champions MD4/MD5. Per questa gara puoi salvare la bozza.'});
+      if (url.pathname === '/api/recalculate' && !draft.canRecalculate) return json(res, 422, {error: 'Risolvi le identità mancanti prima del calcolo.'});
       const id = crypto.randomUUID();
       const record = {...draft, id, createdAt: new Date().toISOString(), actor: 'local-admin'};
       fs.mkdirSync(path.join(storage, 'drafts'), {recursive: true});
