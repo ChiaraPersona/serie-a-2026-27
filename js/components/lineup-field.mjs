@@ -1,4 +1,4 @@
-import {renderLineupKit} from "./lineup-kit.mjs?v=20261024-solid-goalkeepers";
+import {renderLineupKit} from "./lineup-kit.mjs?v=20261202-kits";
 
 const esc = value => String(value ?? "").replace(/[&<>"]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
 

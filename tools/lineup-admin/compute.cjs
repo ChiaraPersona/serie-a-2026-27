@@ -43,9 +43,19 @@ async function main() {
     if (!p) throw Error('Nessuna previsione generata per la partita selezionata.');
     after = snapshot(p, ...draft.teams.map(t => t.team));
     progress('Valutazione dei mercati disponibili');
-    const integrated = require('../../scripts/md06-player-forecast-integration.js').integratePlayerForecasts({
-      catalogMatches: [{matchId: draft.fixtureId, homeTeam: draft.teams[0].team, awayTeam: draft.teams[1].team, selections: [], suggestions: []}],
-      predictions: [p], odds: read('data/normalized/odds/sisal/serie-a.json'), probableLineups: loaded, officialLineups: official});
+    const marketOdds = read('data/normalized/odds/sisal/serie-a.json');
+    const statsPath = `data/analysis/serie-a-md${String(draft.matchday).padStart(2,'0')}-statistical-models.json`;
+    const catalog = require('../../scripts/md06-market-catalog.js').buildMd06MarketCatalog({
+      predictionsData: {predictions:[p]}, odds:{...marketOdds,events:marketOdds.events.filter(e=>e.canonicalMatchId===draft.fixtureId)},
+      matches:read('data/normalized/matches.json').filter(m=>m.id===draft.fixtureId), schedinaSlips:[],
+      probableLineups:loaded, officialLineups:official, statisticalModels:fs.existsSync(path.join(root,statsPath))?read(statsPath):null,
+      matchday:draft.matchday,targetMatchId:draft.fixtureId});
+    const teamCatalog = fs.existsSync(path.join(root,statsPath)) ? require('../../scripts/publish-md07-unquoted.js').build({
+      matchday:draft.matchday,targetMatchIds:[draft.fixtureId],sourceData:{competition:'serie-a',matchday:draft.matchday,marketCatalog:catalog},
+      statisticalModels:read(statsPath),teamNames:new Map(read('data/normalized/teams.json').map(t=>[t.id,t.name])),
+      predictionsData:{predictions:[p]},oddsData:marketOdds,writeOutput:false}).marketCatalog : catalog;
+    const integrated = {matches:teamCatalog.matches};
+    write('preview-market-catalog.json', teamCatalog);
     analysis = fullAnalysis({prediction:p, draft, current, legs:integrated.matches[0]?.selections || []});
   } else {
     progress('Calcolo dello scenario Champions con gli undici scelti');

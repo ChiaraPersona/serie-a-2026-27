@@ -1,6 +1,6 @@
 'use strict';
 let renderEditorKit;
-const editorKitsReady = import('../components/lineup-kit.mjs').then(module => {renderEditorKit = module.renderLineupKit;});
+const editorKitsReady = import('/js/components/lineup-kit.mjs?v=20261202-kits').then(module => {renderEditorKit = module.renderLineupKit;});
 const teamEditorStates = new WeakMap();
 const formationChoices = ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '3-4-2-1', '3-4-3', '4-1-4-1', '5-3-2', '5-4-1', '4-3-1-2', '3-4-1-2', '4-2-2-2'];
 const roleLabel = role => ({goalkeeper: 'Portiere', defender: 'Difensore', midfielder: 'Centrocampista', forward: 'Attaccante'})[role] || role;
@@ -28,8 +28,7 @@ function createTeamEditor(team, onChange) {
   const markings = node('div', null, 'pitch-markings'); markings.setAttribute('aria-hidden', 'true'); pitch.append(markings);
   const rows = node('div', null, 'pitch-rows'); pitch.append(rows); card.append(pitch);
   const benchHeading = node('div', null, 'bench-heading');
-  const benchToggle = node('button', null, 'bench-toggle'); benchToggle.type = 'button'; benchToggle.dataset.benchToggle = ''; benchToggle.setAttribute('aria-expanded', 'false');
-  const benchTitle = node('span'); const benchChevron = node('span', '⌄', 'bench-chevron'); benchChevron.setAttribute('aria-hidden', 'true'); benchToggle.append(benchTitle, benchChevron); benchHeading.append(benchToggle);
+  const benchTitle = node('h3'); benchHeading.append(benchTitle);
   const addBench = node('button', '+ Aggiungi', 'secondary'); addBench.type = 'button'; addBench.dataset.addBench = '';
   const addAllBench = node('button', 'Aggiungi tutti', 'secondary'); addAllBench.type = 'button'; addAllBench.dataset.addAllBench = '';
   addAllBench.addEventListener('click', () => {const remaining = team.players.filter(p => !state.slots.includes(p.id) && !state.bench.includes(p.id)); if (!remaining.length) return; state.bench.push(...remaining.map(p => p.id)); changed();});
@@ -44,8 +43,7 @@ function createTeamEditor(team, onChange) {
   benchIcon(removeAllBench, 'Rimuovi tutti dalla panchina', '<path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/>');
   const benchActions = node('div', null, 'bench-actions'); benchActions.append(addBench, addAllBench, removeAllBench);
   benchHeading.append(benchActions); card.append(benchHeading);
-  const bench = node('div', null, 'bench-list'); bench.id = `bench-${team.id}`; bench.hidden = true; benchToggle.setAttribute('aria-controls', bench.id);
-  benchToggle.addEventListener('click', () => {bench.hidden = !bench.hidden; benchToggle.setAttribute('aria-expanded', String(!bench.hidden));}); card.append(bench);
+  const bench = node('div', null, 'bench-list'); card.append(bench);
   const check = node('label', null, 'bench-check'); const confirmed = node('input'); confirmed.type = 'checkbox'; confirmed.dataset.benchConfirmed = '';
   check.append(confirmed, node('span', 'Ho verificato anche la panchina (facoltativo)')); card.append(check);
   confirmed.addEventListener('change', () => {state.benchConfirmed = confirmed.checked; onChange();});

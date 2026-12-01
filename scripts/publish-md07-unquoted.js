@@ -17,11 +17,11 @@ function markCanonical(leg,target){
   leg.suggestionAnalysis={...leg.suggestionAnalysis,suggested:true,quoteAvailability:'UNAVAILABLE',criteria:'EXISTING_MODEL_ADMISSION_WITHOUT_QUOTE_REQUIREMENT'};
   return leg;
 }
-function build({matchday=7,targetMatchIds=null}={}){
+function build({matchday=7,targetMatchIds=null,sourceData=null,statisticalModels=null,teamNames=null,predictionsData=null,oddsData=null,writeOutput=true}={}){
   const code=String(matchday).padStart(2,'0'),targets=targetMatchIds?new Set(targetMatchIds):new Set(['fiorentina-como','milan-atalanta','juventus-lazio','monza-cagliari','parma-torino'].map(p=>`${p}-2026-27-md-07`));
-  const data=read(`data/normalized/schedina-md${code}.json`),before=clone(data);
-  const stats=read(`data/analysis/serie-a-md${code}-statistical-models.json`);
-  const teams=new Map(read('data/normalized/teams.json').map(t=>[t.id,t.name]));
+  const data=sourceData?clone(sourceData):read(`data/normalized/schedina-md${code}.json`),before=clone(data);
+  const stats=statisticalModels||read(`data/analysis/serie-a-md${code}-statistical-models.json`);
+  const teams=teamNames||new Map(read('data/normalized/teams.json').map(t=>[t.id,t.name]));
   const excluded=clone(data.marketCatalog.unquotedPublication?.excluded||[]);
   for(const match of data.marketCatalog.matches){
     if(!targets.has(match.matchId))continue;
@@ -68,11 +68,11 @@ function build({matchday=7,targetMatchIds=null}={}){
   data.marketCatalog.totals.notModelled=after.size-data.marketCatalog.totals.evaluated;
   data.marketCatalog.totals.suggestionsByFamily=data.marketCatalog.matches.flatMap(m=>m.selections).filter(l=>l.suggestionAnalysis?.suggested).reduce((a,l)=>(a[l.suggestionAnalysis.family]=(a[l.suggestionAnalysis.family]||0)+1,a),{});
   data.marketCatalog.unquotedPublication={version:1,source:'cached forecasts only',excluded};
-  require('./reconcile-player-duo-quotes.cjs').reconcile(data,read('data/normalized/predictions.json').predictions,read('data/normalized/odds/sisal/serie-a.json'));
-  require('./reconcile-team-forecast-quotes.cjs').reconcile(data,read('data/normalized/odds/sisal/serie-a.json'));
+  require('./reconcile-player-duo-quotes.cjs').reconcile(data,(predictionsData||read('data/normalized/predictions.json')).predictions,oddsData||read('data/normalized/odds/sisal/serie-a.json'));
+  require('./reconcile-team-forecast-quotes.cjs').reconcile(data,oddsData||read('data/normalized/odds/sisal/serie-a.json'));
   const output=`data/normalized/schedina-md${code}.json`;
-  fs.writeFileSync(`${output}.tmp`,JSON.stringify(data,null,2)+'\n');
-  fs.renameSync(`${output}.tmp`,output);
+  if(writeOutput){fs.writeFileSync(`${output}.tmp`,JSON.stringify(data,null,2)+'\n');
+  fs.renameSync(`${output}.tmp`,output);}
   console.log(`MD${matchday}: ${data.marketCatalog.totals.suggestions} pronostici condivisi; nessuna ricerca quote o rigenerazione modello.`);
   return data;
 }

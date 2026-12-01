@@ -1,4 +1,5 @@
 import {championsKit} from './champions-kits.mjs?v=20261022-assets-v1';
+import {serieAKits, renderSerieAKit} from './serie-a-kits.mjs?v=20261202-kits';
 // Presentation only. Palette indices refer to the existing team.colors values.
 const styles = Object.freeze({
   frosinone: { pattern: "solid", primary: 1 },
@@ -20,6 +21,7 @@ let sequence = 0;
 const hex = (value, fallback) => /^#[\da-f]{3}(?:[\da-f]{3})?$/i.test(value || "") ? value : fallback;
 
 export function lineupKitStyle(team) {
+  if (serieAKits[team.id]) return {...serieAKits[team.id]};
   const config = styles[team.id] || { pattern: "panel" };
   const [primary, secondary] = team.colors || [];
   return {
@@ -37,6 +39,7 @@ export function renderLineupKit(team, { goalkeeper = false, shirtNumber = null, 
   }
   const champions = competition === "champions" ? championsKit(team) : null;
   if(champions)return renderChampionsKit(champions,shirtNumber);
+  if(competition !== 'champions' && serieAKits[team.id]) return renderSerieAKit(serieAKits[team.id],shirtNumber,`lineup-kit-${++sequence}`);
   const kit = goalkeeper ? { pattern: "panel" } : lineupKitStyle(team);
   const id = `lineup-kit-${++sequence}`;
   let definition = "";

@@ -21,17 +21,18 @@ function fullAnalysis({prediction, draft, current, individualPlayers = [], legs 
       starters: players(t.starters, false), bench: t.benchConfirmed ? players(t.bench, true) : [], benchConfirmed: t.benchConfirmed};
   });
   const allowed = new Set(draft.teams.flatMap(t => t.starters));
-  const markets = (prediction.marketComparison || []).filter(m => m.qualifies === true).map(m => ({preferred: true, label: `${m.market} · ${m.selection}`, probability: finite(m.modelProbabilityPct),
-    odds: m.providerSelectionId ? finite(m.odds) : null, ev: finite(m.expectedValuePct), status: m.qualifies ? 'Criteri superati' : m.classification || 'Preliminare'}));
+  const markets = [];
   for (const leg of legs) {
-    if (leg.suggestionAnalysis?.suggested !== true) continue;
-    const c = leg.betSelection || {}, subject = c.market?.subject, playerId = leg.playerId || subject?.id;
+    const c = leg.betSelection || {}, subject = c.market?.subject;
+    const playerSubject = ['named-player','named-player-with-substitute','player','player-plus-substitute','duo','player-duo'].includes(subject?.type);
+    const playerId = leg.playerId || (playerSubject ? subject?.id : null);
     const ids = c.identity?.canonicalPlayerIds || (playerId ? [playerId] : []);
     const isPlayer = ids.length > 0 || !!playerId || leg.marketScope === 'player' || ['named-player','player','player-plus-substitute','duo','player-duo'].includes(subject?.type);
     if (isPlayer && (!ids.length || ids.some(id => !allowed.has(id)))) continue;
-    markets.push({preferred: true, label: leg.label || leg.variant || [leg.market,leg.selection].filter(Boolean).join(' · '),
+    if (!isPlayer && leg.suggestionAnalysis?.suggested !== true) continue;
+    markets.push({origin:'schedina', scope: isPlayer?'player':leg.marketScope==='team'||subject?.type==='team'?'team':'match', selectionId:leg.selectionId, family:leg.suggestionAnalysis?.familyLabel || leg.marketFamily || null, preferred: leg.suggestionAnalysis?.suggested === true, label: leg.label || leg.variant || [leg.market,leg.selection].filter(Boolean).join(' · '),
       probability: finite(c.evaluation?.modelProbabilityPct), odds: c.quote?.availability === 'AVAILABLE_AT_SNAPSHOT' ? finite(c.quote.decimal) : null,
-      ev: finite(c.evaluation?.expectedValuePct), status: 'Simulazione preliminare', playerIds: ids,
+      ev: finite(c.evaluation?.expectedValuePct), status: leg.suggestionAnalysis?.suggested === true ? 'Suggerito dal modello' : 'Non suggerito', playerIds: ids,
       modifiers: c.market?.modifiers || null});
   }
   return {teams, scenarios: prediction.scenarios || [], scoreForecast: prediction.scoreForecast || null,

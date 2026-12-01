@@ -15,23 +15,9 @@ function feedback(title, lines = [], error = false) {
 }
 function showProjection(report) {
   if (!report?.after) return;
-  const before = report.before, after = report.after;
-  const box = $('feedback'); box.append(element('h3', `${after.home} – ${after.away}`));
-  if (!report.benchAvailable) box.append(element('p', 'Panchina non confermata: analisi dei sostituti non disponibile.', 'hint'));
-  const table = element('table', null, 'projection');
-  const header = element('tr'); for (const text of ['Stima', 'Attuale', 'Provvisoria']) header.append(element('th', text)); table.append(header);
-  const number = (n, suffix = '') => typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('it-IT', {maximumFractionDigits: 2}) + suffix : 'N/D';
-  const rows = [
-    ['Gol attesi casa', number(before?.expectedGoals.home), number(after.expectedGoals.home)],
-    ['Gol attesi ospite', number(before?.expectedGoals.away), number(after.expectedGoals.away)],
-    ['Probabilità 1', number(before?.probabilities.home, '%'), number(after.probabilities.home, '%')],
-    ['Probabilità X', number(before?.probabilities.draw, '%'), number(after.probabilities.draw, '%')],
-    ['Probabilità 2', number(before?.probabilities.away, '%'), number(after.probabilities.away, '%')],
-    ['Risultato centrale', before?.score || 'N/D', after.score || 'N/D']
-  ];
-  for (const row of rows) {const tr = element('tr'); row.forEach(text => tr.append(element('td', text))); table.append(tr);}
-  box.append(table); for (const text of after.limits) box.append(element('p', text, 'hint'));
+  const box = $('feedback');
   renderFullAnalysis(report, box, current);
+  for (const text of report.after.limits || []) box.append(element('p', text, 'hint'));
 }
 function renderTeam(team) {
   return createTeamEditor(team, () => {dirty = true; $('feedback').hidden = true;});
@@ -123,7 +109,6 @@ $('restore').addEventListener('click', () => {
   dirty = true; feedback('Bozza ripresa', ['Controlla gli undici prima di avviare l’analisi provvisoria.']);
 });
 for (const id of ['note']) $(id).addEventListener('change', () => {dirty = true;});
-$('review').addEventListener('click', () => {try {const data = check(); feedback('Formazioni pronte al controllo', [...describe(data), data.status === 'official' ? 'Ufficiale: il filtro definitivo dei titolari sarà applicato nel ricalcolo.' : 'Probabile: non attiva il filtro definitivo dei titolari.']);} catch (error) {feedback('Controlla la formazione', [error.message], true);}});
 $('save').addEventListener('click', async () => {try {const data = check(); setBusy(true); const result = await api('/api/draft', {...data, analysisRunId: calculatedDraft?.payload === JSON.stringify(data) ? calculatedDraft.id : undefined}); dirty = false; await loadDrafts(); feedback('Bozza salvata sul computer', [...describe(data), `Riferimento: ${result.id}. Nessuna modifica ai dati del sito.`]);} catch (error) {feedback('Bozza non salvata', [error.message], true);} finally {setBusy(false);}});
 $('calculate').addEventListener('click', async () => {
   try {
