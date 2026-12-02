@@ -33,6 +33,9 @@ export function createDataService(release,{deduplicate=false}={}){
       // contracts are loaded separately and continue through the starter policy.
       if(/^champions-md0[45]-probable-individuals-2026-27\.json$/.test(name))return data;
       if(name==='schedina-champions-md03-ui.json')return {...globalThis.officialStarterPolicy.filter({...data,fixtures:[]}),fixtures:data.fixtures};
+      // Cup fixture reports include the observed substitutes used to settle DUO.
+      // Filter operational contracts, while retaining the complete match evidence.
+      if(name==='schedina-coppa-ottavi.json')return {...globalThis.officialStarterPolicy.filter({...data,fixtures:[]}),fixtures:data.fixtures};
       return globalThis.officialStarterPolicy.filter(data);
     },
     loadGenerated:path=>fetchJson(`data/generated/${path}`,path),
