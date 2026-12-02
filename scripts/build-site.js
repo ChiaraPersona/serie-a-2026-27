@@ -41,7 +41,7 @@ const teamVersion = "20261018-no-player-media-v1";
 const leaderboardVersion = "20261013-md06-results-v1";
 const bettingVersion = "20261201-coppa-official-v3";
 const readingVersion = "20261201-coppa-forecast-labels-v11";
-const cupVersion = "20261130-coppa-ottavi-calendar-v2";
+const cupVersion = "20261202-coppa-inter-genoa-result-v1";
 const championsVersion = "20261130-champions-current-data";
 const headToHeadPath = path.join(root, "data/generated/head-to-head/first-leg-2026-27.json");
 if (!teamPagesOnly && !presentationOnly && fs.existsSync(headToHeadPath)) {
@@ -59,7 +59,7 @@ for (const obsoletePage of ((teamPagesOnly || presentationOnly) ? [] : ["calenda
   const obsoletePath = path.join(root, obsoletePage);
   if (fs.existsSync(obsoletePath)) fs.unlinkSync(obsoletePath);
 }
-const renderedPages = readingPagesOnly ? pages.filter(([,id])=>bettingPageOnly?id==='betting':md3PagesOnly?['champions','betting'].includes(id):championsPageOnly?id==='champions':readingsIndexOnly?id==="readings":["readings","champions"].includes(id)) : teamPagesOnly ? [] : pages;
+const renderedPages = process.argv.includes('--cup-page-only') ? pages.filter(([,id])=>id==='cup') : readingPagesOnly ? pages.filter(([,id])=>bettingPageOnly?id==='betting':md3PagesOnly?['champions','betting'].includes(id):championsPageOnly?id==='champions':readingsIndexOnly?id==="readings":["readings","champions"].includes(id)) : teamPagesOnly ? [] : pages;
 // Rebuild the descriptive player projection from archived evidence, without any acquisition or forecast calculation.
 if (renderedPages.some(([,id])=>id==='champions') && fs.existsSync(path.join(root,'data/sources/champions-senior-national-history-acquisition-2025-26.json'))) {
   require('./build-champions-player-history-context.cjs').main();
