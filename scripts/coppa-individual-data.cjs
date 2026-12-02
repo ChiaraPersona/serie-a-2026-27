@@ -14,7 +14,7 @@ function context(){
   return {recentMatches,teamNames:{...Object.fromEntries(read('data/normalized/teams.json').map(t=>[t.id,t.name])),...serieB.teamNames},teams:formation.teams.map(team=>{
    const localFile=path.join(root,`data/teams/${team.teamId}.json`),local=fs.existsSync(localFile)?read(`data/teams/${team.teamId}.json`).squad:[];
    const available=manifest.players.filter(p=>p.fixtureId===fixture.match.id&&p.teamId===team.teamId);
-   const records=[...(team.playerRecords||[]),...(team.bench||[])];
+   const records=[...(team.playerRecords||[]),...(team.bench||[]).filter(p=>p.playerId)];
    const members=records.length?records.map(r=>{const m=available.find(p=>p.playerId===r.playerId);assert(m,'Statistiche identità mancante: '+r.playerId);return {...m,name:r.sourceName,shirtNumber:r.shirtNumber};}):available;
    assert(members.length>=11);
    const players=members.map(member=>{

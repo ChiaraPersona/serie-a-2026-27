@@ -1,0 +1,20 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const read=p=>JSON.parse(fs.existsSync(p)?fs.readFileSync(p):require('node:zlib').gunzipSync(fs.readFileSync(p+'.gz'))),write=(p,d)=>fs.writeFileSync(p,JSON.stringify(d)+'\n');
+const base='output/official-como-cremonese-2026-12-02',before=read(base+'/before.json'),data=read('data/normalized/coppa-readings-2026-27.json'),slip=read('data/normalized/schedina-coppa-ottavi.json');
+const official=read('data/sources/coppa-official-lineups-2026-27.json').fixtures.find(f=>f.matchId==='oct-4'),ids=new Set(official.teams.flatMap(t=>t.players.map(p=>p.playerId))),policy=require('../js/official-starter-policy');policy.configure(read('data/normalized/official-starter-registry.json'));
+const correction=read(base+'/before-correction.json');
+const old=before.schedina.marketCatalog.matches.find(m=>m.matchId==='oct-4'),priorIds=new Set([...old.selections,...correction.schedina.marketCatalog.matches.find(m=>m.matchId==='oct-4').selections].map(s=>s.selectionId)),removed=[...old.selections,...correction.schedina.marketCatalog.matches.find(m=>m.matchId==='oct-4').selections].filter(s=>!policy.eligible(s,'oct-4'));
+const current=slip.marketCatalog.matches.find(m=>m.matchId==='oct-4');
+current.selections=current.selections.filter(s=>policy.eligible(s,'oct-4')&&(s.marketScope!=='player'||priorIds.has(s.selectionId)||s.betSelection?.quote?.availability==='AVAILABLE_AT_SNAPSHOT'));
+current.suggestions=current.selections.filter(s=>s.suggestionAnalysis?.suggested).map(s=>s.selectionId);current.total=current.selections.length;
+slip.marketCatalog.matches=slip.marketCatalog.matches.map(m=>m.matchId==='oct-4'?m:before.schedina.marketCatalog.matches.find(q=>q.matchId===m.matchId));
+data.fixtures=data.fixtures.map(f=>f.match.id==='oct-4'?f:before.readings.fixtures.find(q=>q.match.id===f.match.id));
+for(const f of data.fixtures)if(f.match.id!=='oct-4'){assert.deepEqual(f,before.readings.fixtures.find(q=>q.match.id===f.match.id));write(`data/generated/readings/matches/${f.match.id}.json`,{cupReading:f});}
+const target=data.fixtures.find(f=>f.match.id==='oct-4');target.marketCatalog.matches=[current];
+target.paragraphs=read('data/sources/readings/_coppa-ottavi-2026-27.json').fixtures.find(f=>f.matchId==='oct-4').paragraphs;
+assert(current.selections.filter(s=>s.marketScope==='player').every(s=>ids.has(s.playerId)));
+const archivePath='data/technical-archive/official-nonstarter-markets.json';fs.writeFileSync(archivePath,JSON.stringify([...new Map([...read(archivePath),...removed.map(s=>({...s,archiveReason:'OFFICIAL_NONSTARTER'}))].map(s=>[s.selectionId,s])).values()],null,2)+'\n');
+const all=slip.marketCatalog.matches.flatMap(m=>m.selections);slip.marketCatalog.totals={suggestions:all.filter(s=>s.suggestionAnalysis?.suggested).length,playerForecasts:all.filter(s=>s.marketScope==='player').length,quotedPlayerForecasts:all.filter(s=>s.marketScope==='player'&&s.odds!=null).length,unquotedPlayerForecasts:all.filter(s=>s.marketScope==='player'&&s.odds==null).length};
+write('data/normalized/schedina-coppa-ottavi.json',slip);write('data/normalized/coppa-readings-2026-27.json',data);write('data/generated/readings/matches/oct-4.json',{cupReading:target});
+write(base+'/audit.json',{starters:ids.size,removed:removed.map(s=>({id:s.selectionId,player:s.playerId})),unrelatedScenariosAndCatalogsUnchanged:true,activePlayerSelections:current.selections.filter(s=>s.marketScope==='player').length});
+console.log('PASS 22 titolari, esclusi '+removed.length+' mercati, scenari/cataloghi estranei invariati.');

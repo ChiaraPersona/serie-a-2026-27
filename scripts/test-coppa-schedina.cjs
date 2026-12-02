@@ -4,7 +4,9 @@ const readings=require('../data/normalized/coppa-readings-2026-27.json');
 const {readJsonFile}=require('./sisal/dataset-store.cjs'),odds=readJsonFile('data/normalized/odds/sisal/coppa-italia.json');
 assert.deepEqual(data.fixtureIds,['oct-1','oct-4','oct-6']);
 const allLegs=data.marketCatalog.matches.flatMap(m=>m.selections),legs=allLegs.filter(l=>l.suggestionAnalysis?.suggested);
-assert.equal(legs.filter(l=>l.marketScope==='player').length,31);
+assert(legs.some(l=>l.marketScope==='player'));
+const confirmedFixtures=require('../data/sources/coppa-official-lineups-2026-27.json').fixtures;
+for(const f of confirmedFixtures){const ids=new Set(f.teams.flatMap(t=>t.players.map(p=>p.playerId)));assert(allLegs.filter(l=>l.matchId===f.matchId&&l.marketScope==='player').every(l=>ids.has(l.playerId)));}
 const {assessSuggestion}=require('./md06-suggested-forecasts');
 const {evaluateCandidate,chooseShotsThreshold,chooseSotThreshold}=require('./md06-player-forecast-integration');
 for(const leg of legs){

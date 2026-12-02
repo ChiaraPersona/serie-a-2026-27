@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),
 const root=path.resolve(__dirname,'..'),base='data/raw/coppa-players/2026-12-01',read=f=>JSON.parse(fs.readFileSync(path.join(root,f))),raw=f=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,base,f+'.json.gz'))));
 async function main(){
  const officialOnly=process.argv.includes('--official'),previous=officialOnly?read('data/raw/coppa-players/2026-12-01/individual-manifest.json'):{players:[],requests:[]};
- const aliases=read('data/sources/coppa-player-aliases-2026-27.json'),lineups=officialOnly?{fixtures:read('data/sources/coppa-official-lineups-2026-27.json').fixtures.map(f=>({...f,teams:f.teams.map(t=>({...t,players:[...t.players,...t.bench].map(p=>p.sourceName)}))}))}:read('data/sources/coppa-probable-formations-2026-27.json'),tasks=[],players=[];
+ const aliases=read('data/sources/coppa-player-aliases-2026-27.json'),lineups=officialOnly?{fixtures:read('data/sources/coppa-official-lineups-2026-27.json').fixtures.map(f=>({...f,teams:f.teams.map(t=>({...t,players:[...t.players,...t.bench].filter(p=>p.playerId).map(p=>p.sourceName)}))}))}:read('data/sources/coppa-probable-formations-2026-27.json'),tasks=[],players=[];
  for(const f of lineups.fixtures)for(const t of f.teams){
   const roster=raw(t.teamId+'-roster-2026');assert.equal(roster.season.year,2026);
   const localFile=path.join(root,'data/teams/'+t.teamId+'.json'),local=fs.existsSync(localFile)?read('data/teams/'+t.teamId+'.json').squad:[];
