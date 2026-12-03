@@ -19,7 +19,7 @@ const cupRoundConfig=[
 function cupMatchCard(match,index,round){
   const pathLabel=["preliminary","round-32"].includes(round.id)?`Partita ${index+1}`:round.id==="final"?"Atto conclusivo":round.id==="semifinal"?`Semifinale ${index+1}`:`Percorso ${String(match.branch??index+1).padStart(2,"0")}`;
   const result=match.score?`${match.score.home}-${match.score.away}${match.shootout?` (${match.shootout.home}-${match.shootout.away} d.c.r.)`:""}`:null;
-  const source=match.resultSource?`<a class="cup-result-source" href="${esc(match.resultSource.url)}" target="_blank" rel="noreferrer">Tabellino</a>`:"";
+  const source=""; // Statistical provenance remains in the internal canonical data.
   return `<article class="cup-match-card${match.status==="finished"?" is-finished":""}" aria-label="${esc(`${match.home} contro ${match.away}, ${result||match.scheduleLabel||"data da definire"}`)}"><header><span>${pathLabel}</span>${result?`<b class="cup-result">${esc(result)}</b>`:round.id==="final"?'<b aria-hidden="true">CI</b>':""}</header><div class="cup-match-teams">${cupTeamSlot(match,match.home)}${cupTeamSlot(match,match.away)}</div><footer><span>${result?"Giocata":"Data"}</span><strong>${esc(match.scheduleLabel||"Data da definire")}</strong>${source}</footer></article>`;
 }
 function cupRound(round,data){

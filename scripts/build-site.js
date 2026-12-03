@@ -39,9 +39,9 @@ const version = "20260901-coppa-round16-calendar-v1";
 const homeVersion = "20261112-home-upcoming-kickoffs-v1";
 const teamVersion = "20261018-no-player-media-v1";
 const leaderboardVersion = "20261013-md06-results-v1";
-const bettingVersion = "20261202-coppa-duo-results-v4";
+const bettingVersion = "20261203-coppa-como-result-v1";
 const readingVersion = "20261201-coppa-forecast-labels-v11";
-const cupVersion = "20261202-coppa-inter-genoa-result-v1";
+const cupVersion = "20261203-coppa-como-result-v1";
 const championsVersion = "20261130-champions-current-data";
 const headToHeadPath = path.join(root, "data/generated/head-to-head/first-leg-2026-27.json");
 if (!teamPagesOnly && !presentationOnly && fs.existsSync(headToHeadPath)) {

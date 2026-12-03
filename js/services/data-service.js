@@ -28,7 +28,7 @@ export function createDataService(release,{deduplicate=false}={}){
       globalThis.officialStarterPolicy.configure(registry);
       // Preserve observed match reports, including substitutes. Public contracts
       // use the official-starter filter even after the fixture has finished.
-      if(name==='matches.json'||name==='champions-league-2026-27.json')return data;
+      if(name==='matches.json'||name==='champions-league-2026-27.json'||name==='coppa-italia-2026-27.json')return data;
       // Descriptive lineup projections include official substitutes. Operational
       // contracts are loaded separately and continue through the starter policy.
       if(/^champions-md0[45]-probable-individuals-2026-27\.json$/.test(name))return data;
