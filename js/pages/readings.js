@@ -210,6 +210,10 @@ function renderTacticalBaselines(match,dataset,teams){
     const requestedMatchday=Number(requestedMatchId?.match(/-md-(\d{2})$/)?.[1]);
     // The directory never needs forecasts, rosters, events or historical archives.
     const index=await loadGenerated('readings/index.json');
+    // Cup readings remain archived internally while public access is suspended.
+    const hiddenCupIds=new Set(index.matches.filter(m=>m.competition==='coppa-italia').map(m=>m.id));
+    index.matches=index.matches.filter(m=>m.competition!=='coppa-italia');
+    index.fixtureIds=index.fixtureIds.filter(id=>!hiddenCupIds.has(id));
     const archivedMatch=index.matches.find(m=>m.id===requestedMatchId&&m.status==="finished"&&m.matchday!==[...new Set(index.matches.map(f=>f.matchday))].sort((a,b)=>a-b).find(day=>index.matches.some(f=>f.matchday===day&&f.status!=="finished")));
     if(archivedMatch){document.querySelector("#app").innerHTML=`<nav class="reading-back"><a href="lettura.html">← Archivio risultati</a></nav><section class="section"><h1>${esc(teamsName(archivedMatch.homeTeam))} - ${esc(teamsName(archivedMatch.awayTeam))}</h1><p class="reading-final-score">${Number.isFinite(archivedMatch.score?.home)&&Number.isFinite(archivedMatch.score?.away)?`${archivedMatch.score.home} - ${archivedMatch.score.away}`:"N/D"}</p></section>`;return;}
     function teamsName(id){return index.teams.find(t=>t.id===id)?.name||id;}

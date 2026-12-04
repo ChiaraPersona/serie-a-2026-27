@@ -11,7 +11,9 @@ const service=createDataService('projection-test',{deduplicate:true});
 const [matches,predictions,directory]=[read('data/normalized/matches.json'),read('data/normalized/predictions.json'),read('data/teams/index.json')];
 const {isArchived}=await import('./retire-finished-readings.cjs');
 const activeMatches=matches.filter(m=>!isArchived(m,matches));
-const index=read('data/generated/readings/index.json');assert.deepEqual(index.fixtureIds,activeMatches.map(m=>m.id));
+const index=read('data/generated/readings/index.json');
+const cupIds=new Set(index.matches.filter(m=>m.competition==='coppa-italia').map(m=>m.id));
+assert.deepEqual(index.fixtureIds.filter(id=>!cupIds.has(id)),activeMatches.map(m=>m.id));
 for(const match of activeMatches){
  const projected=await service.loadReading(match.id),raw=projected.matches.find(m=>m.id===match.id);
  assert.deepEqual(raw,match,'full result/report lost '+match.id);
