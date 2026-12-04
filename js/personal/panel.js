@@ -204,7 +204,7 @@ function renderFullAnalysis(report, box, context) {
   const pct=v=>Number.isFinite(v)?`${num(v,1)}%`:'N/D';
   const fraction=v=>Number.isFinite(v)?pct(v*100):'N/D';
   function section(title,key){const s=el('section',null,'analysis-section');s.dataset.analysis=key;s.append(el('h3',title));box.append(s);return s;}
-  function table(parent,headers,rows,caption){const wrap=el('div',null,'analysis-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',caption);const t=el('table',null,'analysis-table');if(caption)t.append(el('caption',caption));const head=el('thead'),tr=el('tr');headers.forEach(h=>{const th=el('th',h);th.scope='col';tr.append(th);});head.append(tr);t.append(head);const body=el('tbody');rows.forEach(row=>{const r=el('tr');row.forEach((v,i)=>{const c=el(i===0?'th':'td',v);if(i===0)c.scope='row';r.append(c);});body.append(r);});t.append(body);wrap.append(t);parent.append(wrap);}
+  function table(parent,headers,rows,caption){const wrap=el('div',null,'analysis-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',caption);const t=el('table',null,headers[0]==='Tiri totali'?'analysis-table shot-markets':'analysis-table');if(caption)t.append(el('caption',caption));const head=el('thead'),tr=el('tr');headers.forEach(h=>{const th=el('th',h);th.scope='col';tr.append(th);});head.append(tr);t.append(head);const body=el('tbody');rows.forEach(row=>{const r=el('tr');row.forEach((v,i)=>{const c=el(i===0&&headers[0]!=='Tiri totali'?'th':'td',v);if(i===0&&headers[0]!=='Tiri totali')c.scope='row';r.append(c);});body.append(r);});t.append(body);wrap.append(t);parent.append(wrap);}
   const teamSection=section('Previsioni delle squadre','teams');
   const comparison=el('div',null,'team-comparison');teamSection.append(comparison);
   const names=el('div',null,'comparison-names');analysis.teams.forEach(t=>names.append(el('strong',t.name)));comparison.append(names);
@@ -223,17 +223,41 @@ function renderFullAnalysis(report, box, context) {
   playerSection.append(el('p','Stime preliminari condizionate alla titolarità. Gli indici cartellini sono comparativi, non probabilità.','hint'));
   for(const team of analysis.teams){
     playerSection.append(el('h4',`${team.name} · ${team.formation}`));
-    const renderPlayers=(players,caption)=>table(playerSection,['Giocatore','Minuti','Tiri','SOT','1+ tiri','2+ tiri','3+ tiri','1+ SOT','2+ SOT'],players.map(p=>[p.name,num(p.expectedMinutes,1),num(p.shots),num(p.sot),fraction(p.shotProbabilities?.over05),fraction(p.shotProbabilities?.over15),fraction(p.shotProbabilities?.over25),fraction(p.sotProbabilities?.over05),fraction(p.sotProbabilities?.over15)]),caption);
-    renderPlayers(team.starters,`Titolari ${team.name}`);
+    const renderPlayers=(players,caption)=>table(playerSection,['Giocatore','Minuti','Tiri','SOT','1+ tiri','2+ tiri','3+ tiri','1+ SOT','2+ SOT'],players.map(p=>['Portiere','goalkeeper','GK','POR'].includes(p.role)?[p.name,...Array(8).fill('')]:[p.name,num(p.expectedMinutes,1),num(p.shots),num(p.sot),fraction(p.shotProbabilities?.over05),fraction(p.shotProbabilities?.over15),fraction(p.shotProbabilities?.over25),fraction(p.sotProbabilities?.over05),fraction(p.sotProbabilities?.over15)]),caption);
+    renderPlayers(team.starters,'');
     if(team.benchConfirmed&&team.bench.length)renderPlayers(team.bench,`Panchina verificata ${team.name}`);
   }
   const booked=section('Possibili ammoniti','bookings');
   if(analysis.bookings.length)table(booked,['Giocatore','Squadra','Indice comparativo'],analysis.bookings.map(p=>[p.name,analysis.teams.find(t=>t.id===p.teamId)?.name||'N/D',num(p.risk,0)]),'');
   else booked.append(el('p','N/D: nessun indice individuale disponibile per questi undici.','hint'));
-  const markets=section('Pronostici Schedina · simulazione','markets');
+  const markets=section('Pronostici Schedina','markets');
   const evaluated=(analysis.markets||[]).filter(m=>m.origin==='schedina');
+  const marketLabel=m=>m.label?.replace(/e suo eventuale sostituto/gi,'(Duo)');
+  function teamMarketRows(entries){
+    const labels=entries.map(marketLabel),removed=new Set(),replacements=new Map();
+    const names=analysis.teams.map(t=>t.name);
+    if(names.length===2){
+      const combine=(first,second,label)=>{if(first<0||second<0||first===second)return;const start=Math.min(first,second);replacements.set(start,label);removed.add(Math.max(first,second));};
+      combine(labels.indexOf(`${names[0]} segna`),labels.indexOf(`${names[1]} segna`),'Goal');
+      labels.forEach((label,index)=>{
+        const prefix=`${names[0]} `;
+        if(!label?.startsWith(prefix))return;
+        const condition=label.slice(prefix.length);
+        if(!/^\d+\+ tiri in porta$/i.test(condition))return;
+        combine(index,labels.indexOf(`${names[1]} ${condition}`),`Entrambe le squadre ${condition}`);
+      });
+    }
+    return labels.flatMap((label,index)=>removed.has(index)?[]:[[replacements.get(index)||label]]);
+  }
   for(const [title,entries] of [['Squadre e partita',evaluated.filter(m=>m.scope!=='player'&&!m.playerIds?.length)],['Giocatori',evaluated.filter(m=>m.scope==='player'||m.playerIds?.length)]]){
-    if(entries.length)table(markets,['Pronostico'],entries.map(m=>[m.label]),title);
+    if(title==='Giocatori'){
+      const onTarget=entries.filter(m=>/tiri in porta/i.test(m.label||''));
+      const total=entries.filter(m=>/tiri/i.test(m.label||'')&&!/tiri in porta/i.test(m.label||''));
+      const other=entries.filter(m=>!/tiri/i.test(m.label||''));
+      const count=Math.max(total.length,onTarget.length);
+      if(count)table(markets,['Tiri totali','Tiri in porta'],Array.from({length:count},(_,i)=>[total[i]?marketLabel(total[i]):'',onTarget[i]?marketLabel(onTarget[i]):'']),title);
+      if(other.length)table(markets,['Pronostico'],other.map(m=>[marketLabel(m)]),count?'Altri pronostici giocatori':title);
+    }else if(entries.length)table(markets,['Pronostico · Squadre e partita'],teamMarketRows(entries),'');
   }
   if(!evaluated.length)markets.append(el('p','N/D: nessun pronostico disponibile per questa simulazione.','hint'));
 }
@@ -249,7 +273,7 @@ async function api(url, payload) {
   const data = await res.json(); if (!res.ok) throw Error(data.error || 'Operazione non riuscita.'); return data;
 }
 function feedback(title, lines = [], error = false) {
-  const box = $('feedback'); box.replaceChildren(element('h2', title));
+  const box = $('feedback'); box.replaceChildren(...(title ? [element('h2', title)] : []));
   for (const line of lines) box.append(element('p', line));
   box.classList.toggle('error', error); box.hidden = false; box.focus();
 }
@@ -304,15 +328,29 @@ async function loadFixture() {
         document.querySelectorAll('[data-team]').forEach(card=>{const t=saved.draft.teams.find(t=>t.teamId===card.dataset.team);if(t.benchConfirmed){const check=card.querySelector('[data-bench-confirmed]');check.checked=true;check.dispatchEvent(new Event('change'));}});
         $('note').value=saved.draft.note||'';dirty=false;
       }
-      feedback('Analisi provvisoria salvata',[...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
+      feedback('',[...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
       showProjection(saved.report);
     }
   } catch (error) {feedback('Partita non caricata', [error.message], true);}
 }
 function chooseCompetition() {
   const choices = fixtures.filter(f => f.competition === $('competition').value);
-  $('fixture').replaceChildren(...choices.map(f => {const opt = element('option', `${f.date.split('-').reverse().join('/')} · ${f.kickoff} · ${f.label} · G${f.matchday}`); opt.value = f.id; return opt;}));
-  const savedFixture=localStorage.getItem('lineup-admin-fixture');if(choices.some(f=>f.id===savedFixture))$('fixture').value=savedFixture;
+  const days=[...new Set(choices.map(f=>f.matchday))].sort((a,b)=>a-b);
+  $('matchday').replaceChildren(...days.map(day=>{const opt=element('option',String(day));opt.value=day;return opt;}));
+  const savedFixture=choices.find(f=>f.id===localStorage.getItem('lineup-admin-fixture'));
+  if(savedFixture)$('matchday').value=savedFixture.matchday;
+  chooseMatchday(savedFixture?.id);
+}
+function syncFixtureNavigation() {
+  $('fixture-prev').disabled=$('fixture').selectedIndex<=0;
+  $('fixture-next').disabled=$('fixture').selectedIndex<0||$('fixture').selectedIndex>=$('fixture').options.length-1;
+}
+function chooseMatchday(fixtureId) {
+  const choices=fixtures.filter(f=>f.competition===$('competition').value&&String(f.matchday)===$('matchday').value);
+  $('fixture').replaceChildren(...choices.map(f=>{const opt=element('option',`${f.date.split('-').reverse().join('/')} · ${f.kickoff} · ${f.label}`);opt.value=f.id;return opt;}));
+  if(choices.some(f=>f.id===fixtureId))$('fixture').value=fixtureId;
+  localStorage.setItem('lineup-admin-fixture',$('fixture').value);
+  syncFixtureNavigation();
   loadFixture();
 }
 async function loadDrafts(request = generation) {
@@ -338,7 +376,9 @@ $('rename').addEventListener('click', async () => {
 });
 function discard() {return !dirty || window.confirm('Cambiare partita e scartare le modifiche non salvate?');}
 $('competition').addEventListener('change', () => {if (!discard()) {$('competition').value = selectedCompetition; return;} selectedCompetition = $('competition').value; localStorage.setItem('lineup-admin-competition',selectedCompetition); chooseCompetition();});
-$('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} localStorage.setItem('lineup-admin-fixture',$('fixture').value); loadFixture();});
+$('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} localStorage.setItem('lineup-admin-fixture',$('fixture').value); syncFixtureNavigation(); loadFixture();});
+$('matchday').addEventListener('change',()=>{if(!discard()){const previous=fixtures.find(f=>f.id===selectedFixture);if(previous)$('matchday').value=previous.matchday;return;}chooseMatchday();});
+for(const [id,step] of [['fixture-prev',-1],['fixture-next',1]])$(id).addEventListener('click',()=>{const index=$('fixture').selectedIndex+step;if(index<0||index>=$('fixture').options.length||!discard())return;$('fixture').selectedIndex=index;localStorage.setItem('lineup-admin-fixture',$('fixture').value);syncFixtureNavigation();loadFixture();});
 $('restore').addEventListener('click', () => {
   const draft = drafts.find(d => d.id === $('draft').value);
   if (!draft || !current) return;

@@ -31,7 +31,7 @@ const server = start({port});
         let recalculations=0;const countCalculations=request=>{if(request.method()==='POST'&&request.url().endsWith('/api/recalculate'))recalculations++;};
         page.on('request',countCalculations);
         await page.reload();await page.waitForSelector('[data-team]');
-        await page.waitForFunction(()=>document.querySelector('#feedback h2')?.textContent==='Analisi provvisoria salvata');
+        await page.waitForFunction(()=>!document.querySelector('#feedback').hidden&&document.querySelector('#feedback .analysis-section'));
         assert.deepEqual(await page.locator('[data-selected-player]').evaluateAll(nodes=>nodes.map(n=>n.dataset.selectedPlayer)),selectedBefore);
         assert.equal(recalculations,0,'Reload must not run the engines');page.off('request',countCalculations);
       }

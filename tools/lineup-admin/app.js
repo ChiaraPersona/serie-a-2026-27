@@ -9,7 +9,7 @@ async function api(url, payload) {
   const data = await res.json(); if (!res.ok) throw Error(data.error || 'Operazione non riuscita.'); return data;
 }
 function feedback(title, lines = [], error = false) {
-  const box = $('feedback'); box.replaceChildren(element('h2', title));
+  const box = $('feedback'); box.replaceChildren(...(title ? [element('h2', title)] : []));
   for (const line of lines) box.append(element('p', line));
   box.classList.toggle('error', error); box.hidden = false; box.focus();
 }
@@ -64,15 +64,29 @@ async function loadFixture() {
         document.querySelectorAll('[data-team]').forEach(card=>{const t=saved.draft.teams.find(t=>t.teamId===card.dataset.team);if(t.benchConfirmed){const check=card.querySelector('[data-bench-confirmed]');check.checked=true;check.dispatchEvent(new Event('change'));}});
         $('note').value=saved.draft.note||'';dirty=false;
       }
-      feedback('Analisi provvisoria salvata',[...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
+      feedback('',[...(saved.stale?['I dati della partita sono cambiati: questa è l’analisi precedente, riferita agli undici salvati.']:[])]);
       showProjection(saved.report);
     }
   } catch (error) {feedback('Partita non caricata', [error.message], true);}
 }
 function chooseCompetition() {
   const choices = fixtures.filter(f => f.competition === $('competition').value);
-  $('fixture').replaceChildren(...choices.map(f => {const opt = element('option', `${f.date.split('-').reverse().join('/')} · ${f.kickoff} · ${f.label} · G${f.matchday}`); opt.value = f.id; return opt;}));
-  const savedFixture=localStorage.getItem('lineup-admin-fixture');if(choices.some(f=>f.id===savedFixture))$('fixture').value=savedFixture;
+  const days=[...new Set(choices.map(f=>f.matchday))].sort((a,b)=>a-b);
+  $('matchday').replaceChildren(...days.map(day=>{const opt=element('option',String(day));opt.value=day;return opt;}));
+  const savedFixture=choices.find(f=>f.id===localStorage.getItem('lineup-admin-fixture'));
+  if(savedFixture)$('matchday').value=savedFixture.matchday;
+  chooseMatchday(savedFixture?.id);
+}
+function syncFixtureNavigation() {
+  $('fixture-prev').disabled=$('fixture').selectedIndex<=0;
+  $('fixture-next').disabled=$('fixture').selectedIndex<0||$('fixture').selectedIndex>=$('fixture').options.length-1;
+}
+function chooseMatchday(fixtureId) {
+  const choices=fixtures.filter(f=>f.competition===$('competition').value&&String(f.matchday)===$('matchday').value);
+  $('fixture').replaceChildren(...choices.map(f=>{const opt=element('option',`${f.date.split('-').reverse().join('/')} · ${f.kickoff} · ${f.label}`);opt.value=f.id;return opt;}));
+  if(choices.some(f=>f.id===fixtureId))$('fixture').value=fixtureId;
+  localStorage.setItem('lineup-admin-fixture',$('fixture').value);
+  syncFixtureNavigation();
   loadFixture();
 }
 async function loadDrafts(request = generation) {
@@ -98,7 +112,9 @@ $('rename').addEventListener('click', async () => {
 });
 function discard() {return !dirty || window.confirm('Cambiare partita e scartare le modifiche non salvate?');}
 $('competition').addEventListener('change', () => {if (!discard()) {$('competition').value = selectedCompetition; return;} selectedCompetition = $('competition').value; localStorage.setItem('lineup-admin-competition',selectedCompetition); chooseCompetition();});
-$('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} localStorage.setItem('lineup-admin-fixture',$('fixture').value); loadFixture();});
+$('fixture').addEventListener('change', () => {if (!discard()) {$('fixture').value = selectedFixture; return;} localStorage.setItem('lineup-admin-fixture',$('fixture').value); syncFixtureNavigation(); loadFixture();});
+$('matchday').addEventListener('change',()=>{if(!discard()){const previous=fixtures.find(f=>f.id===selectedFixture);if(previous)$('matchday').value=previous.matchday;return;}chooseMatchday();});
+for(const [id,step] of [['fixture-prev',-1],['fixture-next',1]])$(id).addEventListener('click',()=>{const index=$('fixture').selectedIndex+step;if(index<0||index>=$('fixture').options.length||!discard())return;$('fixture').selectedIndex=index;localStorage.setItem('lineup-admin-fixture',$('fixture').value);syncFixtureNavigation();loadFixture();});
 $('restore').addEventListener('click', () => {
   const draft = drafts.find(d => d.id === $('draft').value);
   if (!draft || !current) return;
