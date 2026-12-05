@@ -24,6 +24,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Package committed site and validate size
         run: |
+          node scripts/test-pages-reading-preparation.cjs
+          node scripts/prepare-pages-readings.cjs
+          node scripts/test-reading-shared-data.mjs
           node scripts/test-package-pages.cjs
           node scripts/package-pages.cjs
       - name: Upload public site

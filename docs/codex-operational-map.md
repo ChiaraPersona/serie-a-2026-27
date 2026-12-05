@@ -71,6 +71,15 @@ Nei JSON filtrare per ID canonici e selezionare campi, conteggi e pochi esempi; 
 
 ## Effetti dei comandi
 
+Prima del pacchetto Pages, anche dopo aver ripristinato proiezioni di fixture estranee,
+eseguire `node scripts/prepare-pages-readings.cjs`. Ricompila soltanto manifest,
+wire, blocchi condivisi e suggerimenti dell'indice dai JSON Lettura presenti;
+non invoca motori, importazioni o acquisizioni. La pipeline Pages esegue sempre
+questa preparazione e verifica poi la ricostruzione esatta con
+`node scripts/test-reading-shared-data.mjs` prima del controllo del pacchetto.
+Il caso di regressione del ripristino parziale è coperto da
+`node scripts/test-pages-reading-preparation.cjs`.
+
 Classificazione verificata sul codice, senza eseguire generatori. Vale per le invocazioni indicate, senza redirezioni su file. Per comandi non elencati ispezionare anche moduli importati e sottoprocessi: il nome non basta.
 
 | Comando | Effetti |
