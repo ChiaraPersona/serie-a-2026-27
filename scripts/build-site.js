@@ -59,7 +59,7 @@ for (const obsoletePage of ((teamPagesOnly || presentationOnly) ? [] : ["calenda
   const obsoletePath = path.join(root, obsoletePage);
   if (fs.existsSync(obsoletePath)) fs.unlinkSync(obsoletePath);
 }
-const renderedPages = process.argv.includes('--cup-page-only') ? pages.filter(([,id])=>id==='cup') : readingPagesOnly ? pages.filter(([,id])=>bettingPageOnly?id==='betting':md3PagesOnly?['champions','betting'].includes(id):championsPageOnly?id==='champions':readingsIndexOnly?id==="readings":["readings","champions"].includes(id)) : teamPagesOnly ? [] : pages;
+const renderedPages = process.argv.includes('--cup-page-only') ? pages.filter(([,id])=>id==='cup') : readingPagesOnly ? pages.filter(([,id])=>bettingPageOnly?id==='betting':md3PagesOnly?['champions','betting'].includes(id):championsPageOnly?id==='champions':readingsIndexOnly?id==="readings":["readings","champions"].includes(id)) : teamPagesOnly ? [] : [...pages];
 // Rebuild the descriptive player projection from archived evidence, without any acquisition or forecast calculation.
 if (renderedPages.some(([,id])=>id==='champions') && fs.existsSync(path.join(root,'data/sources/champions-senior-national-history-acquisition-2025-26.json'))) {
   require('./build-champions-player-history-context.cjs').main();
