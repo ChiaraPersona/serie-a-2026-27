@@ -56,7 +56,24 @@ for (const summary of index.teams) {
 }
 assert.ok(mainApp.includes("data/teams/index.json") && mainApp.includes("team-directory-grid") && mainApp.includes("statistiche-squadra/${team.id}.html"), "Elenco delle 20 squadre non integrato nella pagina principale");
 assert.ok(mainApp.includes("team.monochromeLogo||team.logo"), "Le card Statistiche squadre non usano il logo monocromatico nero");
-assert.ok(styles.includes("Statistiche squadre mobile: logo e riepilogo dentro un'unica card") && styles.includes("grid-template-columns:98px minmax(0,1fr)") && styles.includes(".team-flip-face{\n    position:relative"), "Su mobile ogni squadra deve usare una sola card visiva");
+// Check the responsive declarations, independently of comments, whitespace
+// and LF/CRLF line endings. The browser audit checks the final CSS cascade.
+const responsiveTeamCards = styles.replace(/\/\*[\s\S]*?\*\//g, "")
+  .match(/@media\s*\(\s*max-width\s*:\s*1024px\s*\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g) || [];
+const declarationsFor = (css, selector) => {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const block = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1] || "";
+  return Object.fromEntries(block.split(";").filter(value => value.includes(":"))
+    .map(value => { const colon = value.indexOf(":"); return [value.slice(0, colon).trim(), value.slice(colon + 1).trim()]; }));
+};
+assert.ok(responsiveTeamCards.some(css => {
+  const inner = declarationsFor(css, ".team-flip-inner");
+  const face = declarationsFor(css, ".team-flip-face");
+  return inner.display === "grid" && /minmax\(\s*0\s*,\s*1fr\s*\)/.test(inner["grid-template-columns"] || "")
+    && /^none\s*!important$/.test(inner.transform || "")
+    && face.position === "relative" && /^(?:0|0px)$/.test(face.border || "")
+    && face.background === "none" && face["box-shadow"] === "none";
+}), "Su mobile logo e riepilogo devono condividere una card, senza bordi o sfondi separati");
 const expectedLeaderboardMetrics = ["goals", "assists", "shots", "shotsOnTarget", "cards", "foulsCommitted", "foulsWon"];
 const expectedComparatorMetrics = ["minutes", ...expectedLeaderboardMetrics];
 assert.strictEqual(playerLeaderboards.schemaVersion, 3);

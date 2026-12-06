@@ -17,6 +17,13 @@ function assert(condition,message){if(!condition)throw new Error(message)}
 
 assert(teams.length===20,`Squadre: ${teams.length}, attese 20`);
 const officialRosterKeys=new Set(fantasyQuotations.players.map(player=>`${player.teamId}:${player.playerId}`));
+const rosterSupplements=JSON.parse(fs.readFileSync(path.join(root,"data/sources/team-pages/verified-roster-supplements-2026-27.json"),"utf8"));
+for(const [teamId,supplement] of Object.entries(rosterSupplements.teams||{})){
+  const verified=require('./team-pages/verified-roster-supplements.cjs').mergeVerifiedRoster(teamId,[],rosterSupplements);
+  assert(teamIds.has(teamId),`Squadra supplementare non valida: ${teamId}`);
+  assert(verified.length===(supplement.players||[]).length,`ID supplementari duplicati: ${teamId}`);
+  for(const player of verified)officialRosterKeys.add(`${teamId}:${player.id}`);
+}
 const teamRosterPlayers=teams.flatMap(team=>JSON.parse(fs.readFileSync(path.join(root,`data/teams/${team.id}.json`),"utf8")).squad.map(player=>({teamId:team.id,id:player.id})));
 const playerProfileKeys=teams.flatMap(team=>fs.readdirSync(path.join(root,"data/players",team.id)).filter(name=>name.endsWith(".json")).map(name=>`${team.id}:${name.slice(0,-5)}`));
 assert(fantasyQuotations.players.length===fantasyQuotations.coverage.activePlayers&&fantasyQuotations.players.length>500&&fantasyQuotations.players.every(player=>player.status==="active"&&player.playerId),"Rosa Fantacalcio ufficiale incompleta o non collegata");

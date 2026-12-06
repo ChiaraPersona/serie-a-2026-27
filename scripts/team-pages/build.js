@@ -323,7 +323,7 @@ function buildTeam(team) {
     const details = playerDetailsByPlayer.get(`${team.id}:${player.id}`);
     return {
       ...player,
-      shirtNumber: shirtNumberByPlayer.get(`${team.id}:${player.id}`) ?? null,
+      shirtNumber: shirtNumberByPlayer.get(`${team.id}:${player.id}`) ?? player.shirtNumber ?? null,
       dateOfBirth: player.dateOfBirth || details?.dateOfBirth || null,
       age: player.age ?? ageAt(details?.dateOfBirth),
       nationality: player.nationality || details?.nationality || null,
@@ -406,7 +406,13 @@ const index = { schemaVersion: 1, season: "2026/27", previousSeason: "2025/26", 
     source: { provider: fixture.provider || officialLineups.provider, url: fixture.sourceUrl || officialLineups.sourceUrl || null, retrievedAt: fixture.retrievedAt || fixture.date }
   }
 ]))) };
-for (const team of builtTeams) write(`data/teams/${team.id}.json`, team);
+for (const team of builtTeams) {
+  write(`data/teams/${team.id}.json`, team);
+  const supplementalIds = new Set((verifiedRosterSupplements.teams?.[team.id]?.players || []).map(player => player.id));
+  for (const player of team.squad.filter(player => supplementalIds.has(player.id))) {
+    write(`data/players/${team.id}/${player.id}.json`, player);
+  }
+}
 write("data/teams/index.json", index);
 require('./sync-coaches.cjs').sync();
 

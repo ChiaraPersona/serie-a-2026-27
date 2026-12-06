@@ -249,7 +249,7 @@
     if (period === "combined") return combined;
     const current = period === "2026/27" ? new Map(currentSquadLeaderboardRows(team, matches).map(row => [row.player.id, {...row.totals, per90:row.per90}])) : null;
     return new Map(team.squad.map(player => {
-      if (current) return [player.id, current.get(player.id) || {}];
+      if (current) return [player.id, current.get(player.id) || player.currentSeasonStatistics?.totals || {}];
       const previous = seasonTotals(player);
       return [player.id, {...previous, cards: cards(previous), per90: previous.per90 || {}}];
     }));
