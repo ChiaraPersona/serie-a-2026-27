@@ -39,7 +39,7 @@ export async function loadEvidence(model,{benchForecasts=true}={}){
   // Presentation join only: exact identifiers or explicit source-name associations.
   const benchPlayers=bench.map((p,index)=>{
    const rawName=typeof p==='string'?p:p.canonicalName||p.currentName||p.suppliedName||p.name;
-   const associated=[...(canonical?.substitutes||[]),...(probable?.teams?.find(t=>t.teamId===side.id)?.players||[])].filter(q=>[q.currentName,q.sourceName,q.name,q.suppliedName].includes(rawName));
+   const associated=(canonical?.substitutes||(probable?.teams?.find(t=>t.teamId===side.id)?.players||[])).filter(q=>[q.currentName,q.sourceName,q.name,q.suppliedName].includes(rawName));
    const linked=associated.length===1?associated[0]:null;
    const id=typeof p==='object'?(p.canonicalPlayerId||p.playerId||p.id||linked?.playerId||null):linked?.playerId||null;
    const exactMember=id?roster.find(q=>q.id===id):roster.filter(q=>[q.name,q.canonicalName,q.currentName].includes(rawName)).length===1?roster.find(q=>[q.name,q.canonicalName,q.currentName].includes(rawName)):null;
