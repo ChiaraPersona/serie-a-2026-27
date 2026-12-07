@@ -40,14 +40,14 @@ async function build({matchday=4}={}){
    secondYellowCards:null,directRedCards:null,penaltiesAwarded:r.penalties,source:{...source,url:r.url}}));
   const samples=seasons(html),current=samples.filter(s=>['2026/2027','2026/27'].includes(s.season)&&s.competitionId===2);
   const seasonal={};
-  for(const [key,field] of [['yellowCards','yellowCards'],['dismissals','redCards'],['fouls','fouls'],['totalCards',null]]){
+  for(const [key,field] of [['yellowCards','yellowCards'],['dismissals','redCards'],['fouls','fouls'],['penaltiesAwarded','penalties'],['totalCards',null]]){
    const valid=current.filter(s=>field?s.metrics[field]?.total!==null:s.metrics.yellowCards.total!==null&&s.metrics.redCards.total!==null);
    const n=valid.reduce((n,s)=>n+s.matches,0),total=valid.reduce((n,s)=>n+(field?s.metrics[field].total:s.metrics.yellowCards.total+s.metrics.redCards.total),0);
    seasonal[key]={n,average:n?total/n:null};
   }
   // Aggregates remain explicitly descriptive; no certification or model activation.
   const recent={},percentDifference={};
-  for(const key of ['yellowCards','dismissals','fouls','totalCards']){
+  for(const key of ['yellowCards','dismissals','fouls','penaltiesAwarded','totalCards']){
    const available=rows.slice(0,5).filter(r=>Number.isFinite(r[key]));
    recent[key]={n:available.length,average:available.length?available.reduce((n,r)=>n+r[key],0)/available.length:null};
    percentDifference[key]=null; // Different competition scopes must not be compared.

@@ -19,7 +19,7 @@ for(const p of profiles){
  assert.equal(entry.rows.length,5);assert.deepEqual(entry.rows.map(r=>r.id),rows.map(r=>r.id));
  for(const row of entry.rows){assert(row.date<entry.cutoffDate);assert.equal(row.directRedCards,null);assert.equal(row.secondYellowCards,null);}
  const seasonal=seasons(html).filter(s=>['2026/2027','2026/27'].includes(s.season)&&s.competitionId===2);
- for(const [key,field] of [['yellowCards','yellowCards'],['dismissals','redCards'],['fouls','fouls']]){
+ for(const [key,field] of [['yellowCards','yellowCards'],['dismissals','redCards'],['fouls','fouls'],['penaltiesAwarded','penalties']]){
   const samples=seasonal.filter(s=>Number.isFinite(s.metrics[field].total)),n=samples.reduce((n,s)=>n+s.matches,0);
   assert.equal(entry.analysis.seasonal[key].n,n);
   assert.equal(entry.analysis.seasonal[key].average,n?samples.reduce((n,s)=>n+s.metrics[field].total,0)/n:null);
