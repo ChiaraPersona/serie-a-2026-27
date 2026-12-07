@@ -17,3 +17,7 @@ Il calendario usa il percorso --referees-only --fixtures con i 18 ID MD6. Le fix
 ## Verifiche dati
 
 Superati test-champions-md06-referees.cjs e regressione test-champions-md05-referees.cjs: identità, hash originali, cutoff delle 90 gare, medie Champions e proiezione condivisa. Build del sito completato. Nessun aggiornamento di quote, formule o pronostici operativi. Nessun commit, push o deploy.
+
+## Verifiche desktop e mobile
+
+Superate 36 verifiche: 18 gare a 1440 px e a 390 px, nome arbitro, quattro medie storiche esatte, cinque gare, assenza di provenienza pubblica e overflow. Il test MD6 usa i selettori del dashboard condiviso corrente. Completate anche le medie rigori stagionali e recenti nella proiezione descrittiva, senza cambiare formule.
