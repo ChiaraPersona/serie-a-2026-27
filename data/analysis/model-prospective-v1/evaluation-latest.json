@@ -1,9 +1,9 @@
 {
   "studyId": "operational-opta-xgot-prospective-v1",
-  "evaluatedAt": "2026-12-01T20:31:53.923Z",
+  "evaluatedAt": "2026-12-07T22:05:12.737Z",
   "protocolHash": "722c8d2ed9e4e93534c5f0ad73473eaa3ecb56c883ca7b2b259ddfd9fc04e234",
-  "evaluatedFixtures": 0,
-  "revisionsExcluded": 0,
+  "evaluatedFixtures": 10,
+  "revisionsExcluded": 28,
   "pending": [
     {
       "fixtureId": "ucl-2026-27-md06-01",
@@ -94,60 +94,2281 @@
       "fixtureId": "ucl-2026-27-md06-18",
       "competition": "champions-league",
       "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "bologna-roma-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "fiorentina-cagliari-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "frosinone-inter-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "genoa-torino-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "juventus-udinese-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "lazio-atalanta-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "milan-parma-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "monza-como-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "napoli-lecce-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "venezia-sassuolo-2026-27-md-14",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
     }
   ],
   "quarantine": [],
-  "comparisons": [],
+  "comparisons": [
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "1X2",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": 1.2743374856780245,
+        "brier": 0.775547,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.18373333333333328,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 7,
+            "predicted": 0.17342857142857143,
+            "observed": 0.42857142857142855
+          },
+          {
+            "bin": 2,
+            "n": 9,
+            "predicted": 0.2255555555555556,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 3,
+            "n": 5,
+            "predicted": 0.3498,
+            "observed": 0.2
+          },
+          {
+            "bin": 4,
+            "n": 3,
+            "predicted": 0.42900000000000005,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 5,
+            "n": 3,
+            "predicted": 0.585,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 6,
+            "n": 3,
+            "predicted": 0.6549999999999999,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 7,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": 1.2708520433801938,
+        "brier": 0.7731383236508658,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.18413461573689588,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 8,
+            "predicted": 0.17664404614841478,
+            "observed": 0.375
+          },
+          {
+            "bin": 2,
+            "n": 8,
+            "predicted": 0.22810354934490543,
+            "observed": 0.375
+          },
+          {
+            "bin": 3,
+            "n": 5,
+            "predicted": 0.34906010031806006,
+            "observed": 0.2
+          },
+          {
+            "bin": 4,
+            "n": 3,
+            "predicted": 0.43095556109742367,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 5,
+            "n": 3,
+            "predicted": 0.587526731789413,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 6,
+            "n": 3,
+            "predicted": 0.6537572852675425,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 7,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": {
+        "meanDelta": 0.0034854422978306933,
+        "lower95": 0.0034441745260584064,
+        "upper95": 0.00365051338491984,
+        "blocks": 2,
+        "replicates": 2000
+      },
+      "gates": {
+        "sample": false,
+        "weeks": false,
+        "logLoss": false,
+        "brier": false,
+        "calibration": true
+      },
+      "status": "insufficient-evidence-or-no-clear-benefit",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "p": [
+              0.209,
+              0.21600000000000003,
+              0.575
+            ],
+            "y": 0,
+            "logLoss": 1.565421027017326,
+            "brier": 1.0029620000000001
+          },
+          "baseline": {
+            "p": [
+              0.21011400704833724,
+              0.21696247694442738,
+              0.5729235160072351
+            ],
+            "y": 0,
+            "logLoss": 1.5601050048701464,
+            "brier": 0.9992339534571879
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.41100000000000003,
+              0.249,
+              0.34
+            ],
+            "y": 0,
+            "logLoss": 0.8891620644859024,
+            "brier": 0.524522
+          },
+          "baseline": {
+            "p": [
+              0.4160040181212108,
+              0.2486758175797421,
+              0.335320164299047
+            ],
+            "y": 0,
+            "logLoss": 0.8770603598223028,
+            "brier": 0.5153305816850642
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.22699999999999998,
+              0.179,
+              0.594
+            ],
+            "y": 1,
+            "logLoss": 1.720369473141382,
+            "brier": 1.0784059999999998
+          },
+          "baseline": {
+            "p": [
+              0.22380868311035643,
+              0.17712108856492745,
+              0.5990702283247165
+            ],
+            "y": 1,
+            "logLoss": 1.7309216641230845,
+            "brier": 1.0861051679851899
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.4,
+              0.25,
+              0.35
+            ],
+            "y": 1,
+            "logLoss": 1.3862943611198906,
+            "brier": 0.845
+          },
+          "baseline": {
+            "p": [
+              0.4026749388510963,
+              0.24830972790219802,
+              0.34901533324670597
+            ],
+            "y": 1,
+            "logLoss": 1.3930784092161312,
+            "brier": 0.8489970743865112
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.586,
+              0.214,
+              0.2
+            ],
+            "y": 0,
+            "logLoss": 0.5344354894051245,
+            "brier": 0.25719200000000003
+          },
+          "baseline": {
+            "p": [
+              0.5905864510362873,
+              0.21211041253869392,
+              0.19730313642501832
+            ],
+            "y": 0,
+            "logLoss": 0.5266392509508935,
+            "brier": 0.25153880882554674
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.47600000000000003,
+              0.217,
+              0.307
+            ],
+            "y": 1,
+            "logLoss": 1.5278579254416775,
+            "brier": 0.933914
+          },
+          "baseline": {
+            "p": [
+              0.474187726319964,
+              0.21759644158164762,
+              0.3082158320983883
+            ],
+            "y": 1,
+            "logLoss": 1.5251131171595782,
+            "brier": 0.9320063271742992
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.669,
+              0.195,
+              0.136
+            ],
+            "y": 0,
+            "logLoss": 0.4019712188539085,
+            "brier": 0.166082
+          },
+          "baseline": {
+            "p": [
+              0.6728803998318464,
+              0.19362772161330477,
+              0.13349187855484868
+            ],
+            "y": 0,
+            "logLoss": 0.3961876771183968,
+            "brier": 0.16231900903143456
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.179,
+              0.195,
+              0.626
+            ],
+            "y": 0,
+            "logLoss": 1.720369473141382,
+            "brier": 1.103942
+          },
+          "baseline": {
+            "p": [
+              0.18398089409973817,
+              0.19808445376901426,
+              0.6179346521312475
+            ],
+            "y": 0,
+            "logLoss": 1.6929233631789917,
+            "brier": 1.0869678663237974
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.67,
+              0.19399999999999998,
+              0.136
+            ],
+            "y": 2,
+            "logLoss": 1.995100393246085,
+            "brier": 1.2330320000000001
+          },
+          "baseline": {
+            "p": [
+              0.6704568038395334,
+              0.194112803578966,
+              0.1354303925815007
+            ],
+            "y": 2,
+            "logLoss": 1.9992974785410869,
+            "brier": 1.234672712399787
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.36700000000000005,
+              0.248,
+              0.385
+            ],
+            "y": 0,
+            "logLoss": 1.0023934309275666,
+            "brier": 0.610418
+          },
+          "baseline": {
+            "p": [
+              0.36524237348795596,
+              0.24725082805384072,
+              0.38750679845820296
+            ],
+            "y": 0,
+            "logLoss": 1.0071941088213265,
+            "brier": 0.6142117352398399
+          }
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "over1.5",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": 0.6154705795974766,
+        "brier": 0.4285912645098346,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.13352884856455915,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 1,
+            "predicted": 0.06952508562630311,
+            "observed": 0
+          },
+          {
+            "bin": 1,
+            "n": 4,
+            "predicted": 0.16500944776046328,
+            "observed": 0.25
+          },
+          {
+            "bin": 2,
+            "n": 5,
+            "predicted": 0.2148397617877717,
+            "observed": 0.4
+          },
+          {
+            "bin": 3,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 5,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 7,
+            "n": 5,
+            "predicted": 0.7851602382122282,
+            "observed": 0.6
+          },
+          {
+            "bin": 8,
+            "n": 4,
+            "predicted": 0.8349905522395368,
+            "observed": 0.75
+          },
+          {
+            "bin": 9,
+            "n": 1,
+            "predicted": 0.9304749143736969,
+            "observed": 1
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": 0.6137611031169479,
+        "brier": 0.4275108482857963,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.13381203705576644,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 1,
+            "predicted": 0.06787746545356532,
+            "observed": 0
+          },
+          {
+            "bin": 1,
+            "n": 4,
+            "predicted": 0.16550804927740348,
+            "observed": 0.25
+          },
+          {
+            "bin": 2,
+            "n": 5,
+            "predicted": 0.21354497955725735,
+            "observed": 0.4
+          },
+          {
+            "bin": 3,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 5,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 7,
+            "n": 5,
+            "predicted": 0.7864550204427425,
+            "observed": 0.6
+          },
+          {
+            "bin": 8,
+            "n": 4,
+            "predicted": 0.8344919507225965,
+            "observed": 0.75
+          },
+          {
+            "bin": 9,
+            "n": 1,
+            "predicted": 0.9321225345464347,
+            "observed": 1
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": {
+        "meanDelta": 0.0017094764805285726,
+        "lower95": 0.0010103417844891105,
+        "upper95": 0.001884260154538438,
+        "blocks": 2,
+        "replicates": 2000
+      },
+      "gates": null,
+      "status": "diagnostic-only",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "p": [
+              0.18629881204306586,
+              0.8137011879569341
+            ],
+            "y": 0,
+            "logLoss": 1.6804033779753549,
+            "brier": 1.3242192465650517
+          },
+          "baseline": {
+            "p": [
+              0.18770500635732057,
+              0.8122949936426794
+            ],
+            "y": 0,
+            "logLoss": 1.6728836636232558,
+            "brier": 1.3196463133939211
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.22111500705368847,
+              0.7788849929463115
+            ],
+            "y": 1,
+            "logLoss": 0.24989187822565348,
+            "brier": 0.0977836926887054
+          },
+          "baseline": {
+            "p": [
+              0.22111586368949054,
+              0.7788841363105095
+            ],
+            "y": 1,
+            "logLoss": 0.2498929780494797,
+            "brier": 0.09778445035029873
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.06952508562630311,
+              0.9304749143736969
+            ],
+            "y": 1,
+            "logLoss": 0.07206016256071782,
+            "brier": 0.009667475062689558
+          },
+          "baseline": {
+            "p": [
+              0.06787746545356532,
+              0.9321225345464347
+            ],
+            "y": 1,
+            "logLoss": 0.0702909981033742,
+            "brier": 0.009214700632799907
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.2227556431672304,
+              0.7772443568327696
+            ],
+            "y": 1,
+            "logLoss": 0.2520004904970743,
+            "brier": 0.09924015312569295
+          },
+          "baseline": {
+            "p": [
+              0.21786087134907217,
+              0.7821391286509278
+            ],
+            "y": 1,
+            "logLoss": 0.24572264038575586,
+            "brier": 0.09492671852995395
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.1877229625202258,
+              0.8122770374797742
+            ],
+            "y": 1,
+            "logLoss": 0.20791381784655127,
+            "brier": 0.0704798213147402
+          },
+          "baseline": {
+            "p": [
+              0.18492083573541107,
+              0.8150791642645889
+            ],
+            "y": 1,
+            "logLoss": 0.20447003639150207,
+            "brier": 0.06839143097816577
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.13188531959658312,
+              0.8681146804034169
+            ],
+            "y": 1,
+            "logLoss": 0.14143145276846825,
+            "brier": 0.03478747505018574
+          },
+          "baseline": {
+            "p": [
+              0.13291307956476306,
+              0.8670869204352369
+            ],
+            "y": 1,
+            "logLoss": 0.1426160529761551,
+            "brier": 0.03533177343877807
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.208610767331874,
+              0.791389232668126
+            ],
+            "y": 0,
+            "logLoss": 1.567285120624505,
+            "brier": 1.2525938351660906
+          },
+          "baseline": {
+            "p": [
+              0.20862018768687018,
+              0.7913798123131298
+            ],
+            "y": 0,
+            "logLoss": 1.5672399640756707,
+            "brier": 1.252564014673529
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.15413069688197834,
+              0.8458693031180217
+            ],
+            "y": 1,
+            "logLoss": 0.16739041935058374,
+            "brier": 0.047512543442648575
+          },
+          "baseline": {
+            "p": [
+              0.15649327545211922,
+              0.8435067245478808
+            ],
+            "y": 1,
+            "logLoss": 0.17018740483123412,
+            "brier": 0.04898029052346572
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.20706865330007218,
+              0.7929313466999278
+            ],
+            "y": 0,
+            "logLoss": 1.5747048822488208,
+            "brier": 1.2574802411587223
+          },
+          "baseline": {
+            "p": [
+              0.20706865330007218,
+              0.7929313466999278
+            ],
+            "y": 0,
+            "logLoss": 1.5747048822488208,
+            "brier": 1.2574802411587223
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.2146487380859936,
+              0.7853512619140064
+            ],
+            "y": 1,
+            "logLoss": 0.24162419387703593,
+            "brier": 0.09214816152381897
+          },
+          "baseline": {
+            "p": [
+              0.2130593217607818,
+              0.7869406782392182
+            ],
+            "y": 1,
+            "logLoss": 0.23960241048423148,
+            "brier": 0.0907885491783287
+          }
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "over2.5",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": 0.6531044413274939,
+        "brier": 0.4653830980353894,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.05678885763480224,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 1,
+            "predicted": 0.19247727560422123,
+            "observed": 0
+          },
+          {
+            "bin": 2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 3,
+            "n": 2,
+            "predicted": 0.33306254769001004,
+            "observed": 0.5
+          },
+          {
+            "bin": 4,
+            "n": 7,
+            "predicted": 0.43450519944626015,
+            "observed": 0.42857142857142855
+          },
+          {
+            "bin": 5,
+            "n": 7,
+            "predicted": 0.5654948005537398,
+            "observed": 0.5714285714285714
+          },
+          {
+            "bin": 6,
+            "n": 2,
+            "predicted": 0.66693745230999,
+            "observed": 0.5
+          },
+          {
+            "bin": 7,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 8,
+            "n": 1,
+            "predicted": 0.8075227243957788,
+            "observed": 1
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": 0.6488570897311492,
+        "brier": 0.46142483700344156,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.05471275930312101,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 1,
+            "predicted": 0.1888986967033216,
+            "observed": 0
+          },
+          {
+            "bin": 2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 3,
+            "n": 2,
+            "predicted": 0.3359282828226472,
+            "observed": 0.5
+          },
+          {
+            "bin": 4,
+            "n": 7,
+            "predicted": 0.4328693517104547,
+            "observed": 0.42857142857142855
+          },
+          {
+            "bin": 5,
+            "n": 7,
+            "predicted": 0.5671306482895453,
+            "observed": 0.5714285714285714
+          },
+          {
+            "bin": 6,
+            "n": 2,
+            "predicted": 0.6640717171773528,
+            "observed": 0.5
+          },
+          {
+            "bin": 7,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 8,
+            "n": 1,
+            "predicted": 0.8111013032966784,
+            "observed": 1
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": {
+        "meanDelta": 0.004247351596344648,
+        "lower95": 0.0020771280010080106,
+        "upper95": 0.004789907495178807,
+        "blocks": 2,
+        "replicates": 2000
+      },
+      "gates": null,
+      "status": "diagnostic-only",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "p": [
+              0.4037559865257553,
+              0.5962440134742447
+            ],
+            "y": 0,
+            "logLoss": 0.906944577246822,
+            "brier": 0.7110138472077506
+          },
+          "baseline": {
+            "p": [
+              0.4059212774735077,
+              0.5940787225264923
+            ],
+            "y": 0,
+            "logLoss": 0.9015960360295258,
+            "brier": 0.705859057117418
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.4553938039055473,
+              0.5446061960944527
+            ],
+            "y": 1,
+            "logLoss": 0.6076923214762173,
+            "brier": 0.4147670332711281
+          },
+          "baseline": {
+            "p": [
+              0.45539556817583204,
+              0.544604431824168
+            ],
+            "y": 1,
+            "logLoss": 0.6076955610154571,
+            "brier": 0.4147702470283778
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.19247727560422123,
+              0.8075227243957788
+            ],
+            "y": 1,
+            "logLoss": 0.21378408261469561,
+            "brier": 0.07409500324804667
+          },
+          "baseline": {
+            "p": [
+              0.1888986967033216,
+              0.8111013032966784
+            ],
+            "y": 1,
+            "logLoss": 0.2093623210809936,
+            "brier": 0.07136543523242697
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.45773391740435165,
+              0.5422660825956483
+            ],
+            "y": 1,
+            "logLoss": 0.6119984707096279,
+            "brier": 0.4190406782846676
+          },
+          "baseline": {
+            "p": [
+              0.4507249449724928,
+              0.5492750550275072
+            ],
+            "y": 1,
+            "logLoss": 0.5991559519576369,
+            "brier": 0.40630595204091335
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.4059601085559942,
+              0.5940398914440058
+            ],
+            "y": 1,
+            "logLoss": 0.5208088045613024,
+            "brier": 0.32960721947758914
+          },
+          "baseline": {
+            "p": [
+              0.4016390346887403,
+              0.5983609653112597
+            ],
+            "y": 1,
+            "logLoss": 0.5135610862154967,
+            "brier": 0.32262782837140624
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.3139044904177878,
+              0.6860955095822122
+            ],
+            "y": 1,
+            "logLoss": 0.376738434151175,
+            "brier": 0.19707205820890206
+          },
+          "baseline": {
+            "p": [
+              0.31571844304694363,
+              0.6842815569530564
+            ],
+            "y": 1,
+            "logLoss": 0.37938581308489183,
+            "brier": 0.19935627055997238
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.4374366592747403,
+              0.5625633407252597
+            ],
+            "y": 0,
+            "logLoss": 0.8268233624665238,
+            "brier": 0.6329550246559293
+          },
+          "baseline": {
+            "p": [
+              0.43745641285060455,
+              0.5625435871493955
+            ],
+            "y": 0,
+            "logLoss": 0.8267782059176906,
+            "brier": 0.6329105748858189
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.3522206049622323,
+              0.6477793950377677
+            ],
+            "y": 0,
+            "logLoss": 1.0434975810474483,
+            "brier": 0.8392362892709926
+          },
+          "baseline": {
+            "p": [
+              0.35613812259835076,
+              0.6438618774016492
+            ],
+            "y": 0,
+            "logLoss": 1.032436638549929,
+            "brier": 0.8291162343423528
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.4351718122043605,
+              0.5648281877956395
+            ],
+            "y": 0,
+            "logLoss": 0.8320143552890649,
+            "brier": 0.6380617634570124
+          },
+          "baseline": {
+            "p": [
+              0.4351718122043605,
+              0.5648281877956395
+            ],
+            "y": 0,
+            "logLoss": 0.8320143552890649,
+            "brier": 0.6380617634570124
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.44608410825307143,
+              0.5539158917469286
+            ],
+            "y": 1,
+            "logLoss": 0.5907424237120611,
+            "brier": 0.3979820632718759
+          },
+          "baseline": {
+            "p": [
+              0.44377641160764525,
+              0.5562235883923548
+            ],
+            "y": 1,
+            "logLoss": 0.5865849281708053,
+            "brier": 0.39387500699871636
+          }
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "over3.5",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": 0.6740690802918851,
+        "brier": 0.4797696128595704,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.033911077102267484,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 3,
+            "n": 8,
+            "predicted": 0.3452921304486311,
+            "observed": 0.375
+          },
+          {
+            "bin": 4,
+            "n": 2,
+            "predicted": 0.44927609269413804,
+            "observed": 0.5
+          },
+          {
+            "bin": 5,
+            "n": 2,
+            "predicted": 0.550723907305862,
+            "observed": 0.5
+          },
+          {
+            "bin": 6,
+            "n": 8,
+            "predicted": 0.6547078695513688,
+            "observed": 0.625
+          },
+          {
+            "bin": 7,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": 0.6696640980412116,
+        "brier": 0.4757623291184682,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.033962379878403004,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 3,
+            "n": 8,
+            "predicted": 0.34603425525839077,
+            "observed": 0.375
+          },
+          {
+            "bin": 4,
+            "n": 2,
+            "predicted": 0.4460510795744218,
+            "observed": 0.5
+          },
+          {
+            "bin": 5,
+            "n": 2,
+            "predicted": 0.5539489204255782,
+            "observed": 0.5
+          },
+          {
+            "bin": 6,
+            "n": 8,
+            "predicted": 0.6539657447416092,
+            "observed": 0.625
+          },
+          {
+            "bin": 7,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": {
+        "meanDelta": 0.004404982250673467,
+        "lower95": -0.0016737634765915943,
+        "upper95": 0.005924668682489732,
+        "blocks": 2,
+        "replicates": 2000
+      },
+      "gates": null,
+      "status": "diagnostic-only",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "p": [
+              0.6277368762429257,
+              0.37226312375707427
+            ],
+            "y": 0,
+            "logLoss": 0.4656341871877863,
+            "brier": 0.2771596666187496
+          },
+          "baseline": {
+            "p": [
+              0.6299566491527933,
+              0.37004335084720674
+            ],
+            "y": 0,
+            "logLoss": 0.46210427283271727,
+            "brier": 0.27386416301245786
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.6787395902376531,
+              0.32126040976234693
+            ],
+            "y": 1,
+            "logLoss": 1.135503239368219,
+            "brier": 0.9213748627119543
+          },
+          "baseline": {
+            "p": [
+              0.6787422197861444,
+              0.32125778021385565
+            ],
+            "y": 1,
+            "logLoss": 1.135511424501441,
+            "brier": 0.9213820018404454
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.3707579510722022,
+              0.6292420489277978
+            ],
+            "y": 1,
+            "logLoss": 0.4632392808386811,
+            "brier": 0.27492291656651496
+          },
+          "baseline": {
+            "p": [
+              0.36558969432796595,
+              0.634410305672034
+            ],
+            "y": 1,
+            "logLoss": 0.45505936403929137,
+            "brier": 0.2673116491976312
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.6809632779296174,
+              0.3190367220703826
+            ],
+            "y": 1,
+            "logLoss": 1.1424490666145588,
+            "brier": 0.9274219717772988
+          },
+          "baseline": {
+            "p": [
+              0.674274455650977,
+              0.32572554434902307
+            ],
+            "y": 1,
+            "logLoss": 1.1217001407025111,
+            "brier": 0.9092920830868426
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.6300169118193832,
+              0.3699830881806168
+            ],
+            "y": 1,
+            "logLoss": 0.9942979820084465,
+            "brier": 0.793842618356865
+          },
+          "baseline": {
+            "p": [
+              0.6255811736071799,
+              0.3744188263928201
+            ],
+            "y": 1,
+            "logLoss": 0.9823802514740494,
+            "brier": 0.7827036095434732
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.5286871119868091,
+              0.471312888013191
+            ],
+            "y": 1,
+            "logLoss": 0.7522330997586294,
+            "brier": 0.5590201247619055
+          },
+          "baseline": {
+            "p": [
+              0.5308194207443093,
+              0.4691805792556906
+            ],
+            "y": 1,
+            "logLoss": 0.7567675542451106,
+            "brier": 0.5635385148786481
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.6616860333787495,
+              0.3383139666212504
+            ],
+            "y": 0,
+            "logLoss": 0.41296410536725237,
+            "brier": 0.2289126800220091
+          },
+          "baseline": {
+            "p": [
+              0.6617159135110646,
+              0.3382840864889353
+            ],
+            "y": 0,
+            "logLoss": 0.41291894881841945,
+            "brier": 0.228872246343307
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.5727607026249149,
+              0.4272392973750851
+            ],
+            "y": 0,
+            "logLoss": 0.5572872714417763,
+            "brier": 0.36506683444311283
+          },
+          "baseline": {
+            "p": [
+              0.5770784201068471,
+              0.422921579893153
+            ],
+            "y": 0,
+            "logLoss": 0.5497771116451138,
+            "brier": 0.3577253254786411
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.6594732517935775,
+              0.3405267482064225
+            ],
+            "y": 0,
+            "logLoss": 0.41631386595876047,
+            "brier": 0.2319169324880805
+          },
+          "baseline": {
+            "p": [
+              0.6594732517935775,
+              0.3405267482064225
+            ],
+            "y": 0,
+            "logLoss": 0.41631386595876047,
+            "brier": 0.2319169324880805
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.6698049660812465,
+              0.3301950339187535
+            ],
+            "y": 0,
+            "logLoss": 0.4007687043747401,
+            "brier": 0.21805752084921354
+          },
+          "baseline": {
+            "p": [
+              0.667571988759103,
+              0.332428011240897
+            ],
+            "y": 0,
+            "logLoss": 0.4041080461947012,
+            "brier": 0.2210167653151559
+          }
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "BTTS",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": 0.6292374015678639,
+        "brier": 0.4403476014054202,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.10707447643588786,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 2,
+            "n": 1,
+            "predicted": 0.24553062190640684,
+            "observed": 0
+          },
+          {
+            "bin": 3,
+            "n": 1,
+            "predicted": 0.31934428075149934,
+            "observed": 0
+          },
+          {
+            "bin": 4,
+            "n": 8,
+            "predicted": 0.4382337327126215,
+            "observed": 0.375
+          },
+          {
+            "bin": 5,
+            "n": 8,
+            "predicted": 0.5617662672873784,
+            "observed": 0.625
+          },
+          {
+            "bin": 6,
+            "n": 1,
+            "predicted": 0.6806557192485007,
+            "observed": 1
+          },
+          {
+            "bin": 7,
+            "n": 1,
+            "predicted": 0.7544693780935932,
+            "observed": 1
+          },
+          {
+            "bin": 8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": 0.6277850763419378,
+        "brier": 0.43894989687946423,
+        "mae": null,
+        "meanBias": null,
+        "ece10": 0.10588290039761683,
+        "calibrationBins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 2,
+            "n": 1,
+            "predicted": 0.24391822287636644,
+            "observed": 0
+          },
+          {
+            "bin": 3,
+            "n": 1,
+            "predicted": 0.32043781454057785,
+            "observed": 0
+          },
+          {
+            "bin": 4,
+            "n": 8,
+            "predicted": 0.43680912081990303,
+            "observed": 0.375
+          },
+          {
+            "bin": 5,
+            "n": 8,
+            "predicted": 0.563190879180097,
+            "observed": 0.625
+          },
+          {
+            "bin": 6,
+            "n": 1,
+            "predicted": 0.6795621854594222,
+            "observed": 1
+          },
+          {
+            "bin": 7,
+            "n": 1,
+            "predicted": 0.7560817771236336,
+            "observed": 1
+          },
+          {
+            "bin": 8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "bin": 9,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": {
+        "meanDelta": 0.00145232522592601,
+        "lower95": 0.0011292251724903668,
+        "upper95": 0.0015331002392849208,
+        "blocks": 2,
+        "replicates": 2000
+      },
+      "gates": null,
+      "status": "diagnostic-only",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "p": [
+              0.4222277474788013,
+              0.5777722525211987
+            ],
+            "y": 0,
+            "logLoss": 0.8622104245554989,
+            "brier": 0.6676415515668396
+          },
+          "baseline": {
+            "p": [
+              0.42315598985252545,
+              0.5768440101474746
+            ],
+            "y": 0,
+            "logLoss": 0.8600143975779883,
+            "brier": 0.6654980240860394
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.42292729844816057,
+              0.5770727015518394
+            ],
+            "y": 1,
+            "logLoss": 0.549787021187981,
+            "brier": 0.35773499954531895
+          },
+          "baseline": {
+            "p": [
+              0.4233348905148041,
+              0.5766651094851959
+            ],
+            "y": 1,
+            "logLoss": 0.5504935804767572,
+            "brier": 0.3584248590543624
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.24553062190640684,
+              0.7544693780935932
+            ],
+            "y": 1,
+            "logLoss": 0.2817405872922312,
+            "brier": 0.12057057258749382
+          },
+          "baseline": {
+            "p": [
+              0.24391822287636644,
+              0.7560817771236336
+            ],
+            "y": 1,
+            "logLoss": 0.2796057378541859,
+            "brier": 0.11899219890232955
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.4239446980788717,
+              0.5760553019211283
+            ],
+            "y": 1,
+            "logLoss": 0.5515516126152011,
+            "brier": 0.35945821405837136
+          },
+          "baseline": {
+            "p": [
+              0.418621159847298,
+              0.581378840152702
+            ],
+            "y": 1,
+            "logLoss": 0.5423526861658581,
+            "brier": 0.350487350943794
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.4290748721081511,
+              0.5709251278918489
+            ],
+            "y": 0,
+            "logLoss": 0.8461238482235681,
+            "brier": 0.6519110033166481
+          },
+          "baseline": {
+            "p": [
+              0.4273093697766238,
+              0.5726906302233762
+            ],
+            "y": 0,
+            "logLoss": 0.8502470087077821,
+            "brier": 0.6559491158912956
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.31934428075149934,
+              0.6806557192485007
+            ],
+            "y": 1,
+            "logLoss": 0.3846986524313205,
+            "brier": 0.20396153929738486
+          },
+          "baseline": {
+            "p": [
+              0.32043781454057785,
+              0.6795621854594222
+            ],
+            "y": 1,
+            "logLoss": 0.38630653308174356,
+            "brier": 0.20536078597508353
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "p": [
+              0.50452734158334,
+              0.49547265841665994
+            ],
+            "y": 0,
+            "logLoss": 0.6841332452489836,
+            "brier": 0.4909863104769444
+          },
+          "baseline": {
+            "p": [
+              0.5077044999522656,
+              0.49229550004773437
+            ],
+            "y": 0,
+            "logLoss": 0.6778556936600209,
+            "brier": 0.48470971873449764
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.4018118923157671,
+              0.5981881076842329
+            ],
+            "y": 0,
+            "logLoss": 0.9117712294390866,
+            "brier": 0.7156580243496868
+          },
+          "baseline": {
+            "p": [
+              0.4010846643799153,
+              0.5989153356200847
+            ],
+            "y": 0,
+            "logLoss": 0.9135827408440319,
+            "brier": 0.7173991584818374
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "p": [
+              0.5038490619983098,
+              0.49615093800169024
+            ],
+            "y": 0,
+            "logLoss": 0.6854785359259912,
+            "brier": 0.4923315065599141
+          },
+          "baseline": {
+            "p": [
+              0.5038490619983098,
+              0.49615093800169024
+            ],
+            "y": 0,
+            "logLoss": 0.6854785359259912,
+            "brier": 0.4923315065599141
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "p": [
+              0.41425975685287053,
+              0.5857402431471295
+            ],
+            "y": 1,
+            "logLoss": 0.5348788587587758,
+            "brier": 0.3432222922955988
+          },
+          "baseline": {
+            "p": [
+              0.41252045413863314,
+              0.5874795458613669
+            ],
+            "y": 1,
+            "logLoss": 0.5319138491250188,
+            "brier": 0.34034625016548825
+          }
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "exact-score",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": 3.143070944359112,
+        "brier": 0.9548497751618011,
+        "mae": null,
+        "meanBias": null,
+        "ece10": null,
+        "calibrationBins": null,
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": 3.1323131328553524,
+        "brier": 0.9540580745473504,
+        "mae": null,
+        "meanBias": null,
+        "ece10": null,
+        "calibrationBins": null,
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": {
+        "meanDelta": 0.01075781150375903,
+        "lower95": 0.004578765512153415,
+        "upper95": 0.012302573001660433,
+        "blocks": 2,
+        "replicates": 2000
+      },
+      "gates": null,
+      "status": "diagnostic-only",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "logLoss": 2.984588332705821,
+            "brier": 0.9593141256256983,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 2.9746206367150827,
+            "brier": 0.9584647922095502,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "logLoss": 3.115065426688201,
+            "brier": 0.9737821678500213,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 3.1026944789251596,
+            "brier": 0.972712929800279,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "logLoss": 4.713836684947753,
+            "brier": 1.0231204291885019,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 4.699049282110761,
+            "brier": 1.0226466266988707,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "logLoss": 2.8223417330555,
+            "brier": 0.9437817254237637,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 2.8109309249537207,
+            "brier": 0.9416793684171363,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "logLoss": 3.4843501031138784,
+            "brier": 0.9997582258695287,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 3.4644782188350187,
+            "brier": 0.9982046739728849,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "logLoss": 2.669478566185686,
+            "brier": 0.9110107982566867,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 2.669637474108041,
+            "brier": 0.9111670914079928,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "logLoss": 2.1917778964463723,
+            "brier": 0.8462403917181873,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 2.187004598701593,
+            "brier": 0.8455138871105539,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "logLoss": 3.8222558534666073,
+            "brier": 1.013027770944115,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 3.784487450484118,
+            "brier": 1.011435221393182,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "logLoss": 3.1347500393533445,
+            "brier": 0.9824829136383431,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 3.1347500393533445,
+            "brier": 0.9824829136383431,
+            "outsideGrid": false
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "logLoss": 2.492264807627954,
+            "brier": 0.8959792031031645,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 2.4954782243666886,
+            "brier": 0.8962732408247095,
+            "outsideGrid": false
+          }
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "comparison": "without-xgot",
+      "market": "goals",
+      "fixtures": 10,
+      "weeks": 2,
+      "candidate": {
+        "n": 10,
+        "logLoss": null,
+        "brier": null,
+        "mae": 1.033870381377209,
+        "meanBias": -0.009931275670578676,
+        "ece10": null,
+        "calibrationBins": null,
+        "outsideGrid": 0
+      },
+      "baseline": {
+        "n": 10,
+        "logLoss": null,
+        "brier": null,
+        "mae": 1.027549341379712,
+        "meanBias": -0.007520353341779062,
+        "ece10": null,
+        "calibrationBins": null,
+        "outsideGrid": 0
+      },
+      "pairedLogLossCI": null,
+      "gates": null,
+      "status": "diagnostic-only",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "date": "2026-12-04",
+          "candidate": {
+            "mae": 1.041685694950145,
+            "meanBias": 1.041685694950145
+          },
+          "baseline": {
+            "mae": 1.036783113493406,
+            "meanBias": 1.036783113493406
+          }
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "mae": 0.920308686033404,
+            "meanBias": -0.5708762021501008
+          },
+          "baseline": {
+            "mae": 0.9103483011367804,
+            "meanBias": -0.5708884178240331
+          }
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "mae": 1.8446715897005215,
+            "meanBias": -1.8446715897005215
+          },
+          "baseline": {
+            "mae": 1.830803973400459,
+            "meanBias": -1.830803973400459
+          }
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "mae": 0.5758327972956123,
+            "meanBias": -0.5758327972956123
+          },
+          "baseline": {
+            "mae": 0.5608957285998232,
+            "meanBias": -0.5608957285998232
+          }
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "mae": 1.5433785012137147,
+            "meanBias": -0.4635032192163929
+          },
+          "baseline": {
+            "mae": 1.5335900783430787,
+            "meanBias": -0.45371479634575773
+          }
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "mae": 0.23397032030477938,
+            "meanBias": -0.23397032030477938
+          },
+          "baseline": {
+            "mae": 0.23887290176151832,
+            "meanBias": -0.23887290176151832
+          }
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "date": "2026-12-06",
+          "candidate": {
+            "mae": 0.9652576234103203,
+            "meanBias": 0.9652576234103203
+          },
+          "baseline": {
+            "mae": 0.9651246787963298,
+            "meanBias": 0.9651246787963298
+          }
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "mae": 1.5535374910365016,
+            "meanBias": 0.6633867971156033
+          },
+          "baseline": {
+            "mae": 1.5340360309390724,
+            "meanBias": 0.6538757382389504
+          }
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "date": "2026-12-05",
+          "candidate": {
+            "mae": 1.1401433535939796,
+            "meanBias": 0.9701238672238796
+          },
+          "baseline": {
+            "mae": 1.1401433535939796,
+            "meanBias": 0.9701238672238796
+          }
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "date": "2026-12-07",
+          "candidate": {
+            "mae": 0.5199177562331124,
+            "meanBias": -0.05091261073832809
+          },
+          "baseline": {
+            "mae": 0.5248952537326756,
+            "meanBias": -0.04593511323876509
+          }
+        }
+      ]
+    }
+  ],
   "criteria": {
     "minimumFixtures": 100,
     "minimumWeeks": 6,
@@ -155,9 +2376,1050 @@
     "brierMustNotWorsen": true,
     "eceMaximumWorsening": 0.01
   },
-  "countDiagnostics": [],
+  "countDiagnostics": [
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "home",
+      "metric": "shotsTotal",
+      "fixtures": 10,
+      "mae": 4.7700000000000005,
+      "meanBias": -3.63,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 14.5,
+          "actual": 13,
+          "mae": 1.5,
+          "meanBias": 1.5
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 16.2,
+          "actual": 27,
+          "mae": 10.8,
+          "meanBias": -10.8
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 17,
+          "actual": 19,
+          "mae": 2,
+          "meanBias": -2
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 13.7,
+          "actual": 12,
+          "mae": 1.6999999999999993,
+          "meanBias": 1.6999999999999993
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 15.6,
+          "actual": 16,
+          "mae": 0.40000000000000036,
+          "meanBias": -0.40000000000000036
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 14.7,
+          "actual": 15,
+          "mae": 0.3000000000000007,
+          "meanBias": -0.3000000000000007
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 14,
+          "actual": 19,
+          "mae": 5,
+          "meanBias": -5
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 13.5,
+          "actual": 11,
+          "mae": 2.5,
+          "meanBias": 2.5
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 15.8,
+          "actual": 24,
+          "mae": 8.2,
+          "meanBias": -8.2
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 14.7,
+          "actual": 30,
+          "mae": 15.3,
+          "meanBias": -15.3
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "home",
+      "metric": "shotsOnTarget",
+      "fixtures": 10,
+      "mae": 2.03,
+      "meanBias": -0.9299999999999999,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.3,
+          "actual": 7,
+          "mae": 1.7000000000000002,
+          "meanBias": -1.7000000000000002
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.4,
+          "actual": 11,
+          "mae": 5.6,
+          "meanBias": -5.6
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.8,
+          "actual": 9,
+          "mae": 3.2,
+          "meanBias": -3.2
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 4.6,
+          "actual": 3,
+          "mae": 1.5999999999999996,
+          "meanBias": 1.5999999999999996
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.5,
+          "actual": 6,
+          "mae": 0.5,
+          "meanBias": -0.5
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 4.7,
+          "actual": 5,
+          "mae": 0.2999999999999998,
+          "meanBias": -0.2999999999999998
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.3,
+          "actual": 4,
+          "mae": 1.2999999999999998,
+          "meanBias": 1.2999999999999998
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.1,
+          "actual": 4,
+          "mae": 1.0999999999999996,
+          "meanBias": 1.0999999999999996
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 5.5,
+          "actual": 4,
+          "mae": 1.5,
+          "meanBias": 1.5
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 4.5,
+          "actual": 8,
+          "mae": 3.5,
+          "meanBias": -3.5
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "home",
+      "metric": "corners",
+      "fixtures": 10,
+      "mae": 3.18,
+      "meanBias": -1.8399999999999999,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 5.2,
+          "actual": 3,
+          "mae": 2.2,
+          "meanBias": 2.2
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 5.5,
+          "actual": 8,
+          "mae": 2.5,
+          "meanBias": -2.5
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 5.9,
+          "actual": 5,
+          "mae": 0.9000000000000004,
+          "meanBias": 0.9000000000000004
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 4.5,
+          "actual": 5,
+          "mae": 0.5,
+          "meanBias": -0.5
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 6,
+          "actual": 10,
+          "mae": 4,
+          "meanBias": -4
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 5.3,
+          "actual": 8,
+          "mae": 2.7,
+          "meanBias": -2.7
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 4.9,
+          "actual": 11,
+          "mae": 6.1,
+          "meanBias": -6.1
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 4.6,
+          "actual": 1,
+          "mae": 3.5999999999999996,
+          "meanBias": 3.5999999999999996
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 6,
+          "actual": 12,
+          "mae": 6,
+          "meanBias": -6
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "home",
+          "metric": "corners",
+          "mean": 4.7,
+          "actual": 8,
+          "mae": 3.3,
+          "meanBias": -3.3
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "home",
+      "metric": "fouls",
+      "fixtures": 10,
+      "mae": 2.2,
+      "meanBias": -1.44,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 12.1,
+          "actual": 14,
+          "mae": 1.9000000000000004,
+          "meanBias": -1.9000000000000004
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 12,
+          "actual": 13,
+          "mae": 1,
+          "meanBias": -1
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 13.1,
+          "actual": 20,
+          "mae": 6.9,
+          "meanBias": -6.9
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 10.6,
+          "actual": 13,
+          "mae": 2.4000000000000004,
+          "meanBias": -2.4000000000000004
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 10.8,
+          "actual": 11,
+          "mae": 0.1999999999999993,
+          "meanBias": -0.1999999999999993
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 10.3,
+          "actual": 9,
+          "mae": 1.3000000000000007,
+          "meanBias": 1.3000000000000007
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 11.1,
+          "actual": 9,
+          "mae": 2.0999999999999996,
+          "meanBias": 2.0999999999999996
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 11.3,
+          "actual": 13,
+          "mae": 1.6999999999999993,
+          "meanBias": -1.6999999999999993
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 10.4,
+          "actual": 10,
+          "mae": 0.40000000000000036,
+          "meanBias": 0.40000000000000036
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 10.9,
+          "actual": 15,
+          "mae": 4.1,
+          "meanBias": -4.1
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "home",
+      "metric": "cards",
+      "fixtures": 10,
+      "mae": 1.1199999999999999,
+      "meanBias": 0.42000000000000004,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.7,
+          "actual": 1,
+          "mae": 0.7,
+          "meanBias": 0.7
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.8,
+          "actual": 1,
+          "mae": 0.8,
+          "meanBias": 0.8
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.7,
+          "actual": 2,
+          "mae": 0.30000000000000004,
+          "meanBias": -0.30000000000000004
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.6,
+          "actual": 1,
+          "mae": 0.6000000000000001,
+          "meanBias": 0.6000000000000001
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.2,
+          "actual": 0,
+          "mae": 1.2,
+          "meanBias": 1.2
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.7,
+          "actual": 1,
+          "mae": 0.7,
+          "meanBias": 0.7
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.5,
+          "actual": 0,
+          "mae": 1.5,
+          "meanBias": 1.5
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 2,
+          "actual": 1,
+          "mae": 1,
+          "meanBias": 1
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.2,
+          "actual": 0,
+          "mae": 1.2,
+          "meanBias": 1.2
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.8,
+          "actual": 5,
+          "mae": 3.2,
+          "meanBias": -3.2
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "away",
+      "metric": "shotsTotal",
+      "fixtures": 10,
+      "mae": 5.7299999999999995,
+      "meanBias": 1.3699999999999999,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 14,
+          "actual": 21,
+          "mae": 7,
+          "meanBias": -7
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 12.2,
+          "actual": 5,
+          "mae": 7.199999999999999,
+          "meanBias": 7.199999999999999
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 17.4,
+          "actual": 30,
+          "mae": 12.600000000000001,
+          "meanBias": -12.600000000000001
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 12.8,
+          "actual": 15,
+          "mae": 2.1999999999999993,
+          "meanBias": -2.1999999999999993
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 13,
+          "actual": 4,
+          "mae": 9,
+          "meanBias": 9
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 14.2,
+          "actual": 14,
+          "mae": 0.1999999999999993,
+          "meanBias": 0.1999999999999993
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 11.4,
+          "actual": 4,
+          "mae": 7.4,
+          "meanBias": 7.4
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 14.5,
+          "actual": 14,
+          "mae": 0.5,
+          "meanBias": 0.5
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 12.9,
+          "actual": 5,
+          "mae": 7.9,
+          "meanBias": 7.9
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 13.3,
+          "actual": 10,
+          "mae": 3.3000000000000007,
+          "meanBias": 3.3000000000000007
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "away",
+      "metric": "shotsOnTarget",
+      "fixtures": 10,
+      "mae": 2.1900000000000004,
+      "meanBias": 0.73,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 4.6,
+          "actual": 4,
+          "mae": 0.5999999999999996,
+          "meanBias": 0.5999999999999996
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 3.7,
+          "actual": 3,
+          "mae": 0.7000000000000002,
+          "meanBias": 0.7000000000000002
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 6,
+          "actual": 11,
+          "mae": 5,
+          "meanBias": -5
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 4.2,
+          "actual": 4,
+          "mae": 0.20000000000000018,
+          "meanBias": 0.20000000000000018
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 3.6,
+          "actual": 0,
+          "mae": 3.6,
+          "meanBias": 3.6
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 5.7,
+          "actual": 8,
+          "mae": 2.3,
+          "meanBias": -2.3
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 4,
+          "actual": 0,
+          "mae": 4,
+          "meanBias": 4
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 5.8,
+          "actual": 3,
+          "mae": 2.8,
+          "meanBias": 2.8
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 4.4,
+          "actual": 3,
+          "mae": 1.4000000000000004,
+          "meanBias": 1.4000000000000004
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 4.3,
+          "actual": 3,
+          "mae": 1.2999999999999998,
+          "meanBias": 1.2999999999999998
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "away",
+      "metric": "corners",
+      "fixtures": 10,
+      "mae": 2.2600000000000002,
+      "meanBias": 0.8800000000000001,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 5,
+          "actual": 10,
+          "mae": 5,
+          "meanBias": -5
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 3.9,
+          "actual": 3,
+          "mae": 0.8999999999999999,
+          "meanBias": 0.8999999999999999
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 5.6,
+          "actual": 7,
+          "mae": 1.4000000000000004,
+          "meanBias": -1.4000000000000004
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4.4,
+          "actual": 2,
+          "mae": 2.4000000000000004,
+          "meanBias": 2.4000000000000004
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4.3,
+          "actual": 0,
+          "mae": 4.3,
+          "meanBias": 4.3
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4,
+          "actual": 3,
+          "mae": 1,
+          "meanBias": 1
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4.1,
+          "actual": 0,
+          "mae": 4.1,
+          "meanBias": 4.1
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4.5,
+          "actual": 5,
+          "mae": 0.5,
+          "meanBias": -0.5
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4.6,
+          "actual": 3,
+          "mae": 1.5999999999999996,
+          "meanBias": 1.5999999999999996
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "away",
+          "metric": "corners",
+          "mean": 4.4,
+          "actual": 3,
+          "mae": 1.4000000000000004,
+          "meanBias": 1.4000000000000004
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "away",
+      "metric": "fouls",
+      "fixtures": 10,
+      "mae": 2.4099999999999993,
+      "meanBias": 0.7300000000000001,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 12.4,
+          "actual": 19,
+          "mae": 6.6,
+          "meanBias": -6.6
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 13.5,
+          "actual": 11,
+          "mae": 2.5,
+          "meanBias": 2.5
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 11.2,
+          "actual": 11,
+          "mae": 0.1999999999999993,
+          "meanBias": 0.1999999999999993
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 12.3,
+          "actual": 12,
+          "mae": 0.3000000000000007,
+          "meanBias": 0.3000000000000007
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 11.1,
+          "actual": 5,
+          "mae": 6.1,
+          "meanBias": 6.1
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 11.4,
+          "actual": 13,
+          "mae": 1.5999999999999996,
+          "meanBias": -1.5999999999999996
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 10.8,
+          "actual": 11,
+          "mae": 0.1999999999999993,
+          "meanBias": -0.1999999999999993
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 10.1,
+          "actual": 9,
+          "mae": 1.0999999999999996,
+          "meanBias": 1.0999999999999996
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 12.8,
+          "actual": 8,
+          "mae": 4.800000000000001,
+          "meanBias": 4.800000000000001
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 10.7,
+          "actual": 10,
+          "mae": 0.6999999999999993,
+          "meanBias": 0.6999999999999993
+        }
+      ]
+    },
+    {
+      "competition": "serie-a",
+      "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
+      "side": "away",
+      "metric": "cards",
+      "fixtures": 10,
+      "mae": 1.0500000000000003,
+      "meanBias": -0.36999999999999994,
+      "baseline": null,
+      "status": "diagnostic-only-no-comparative-baseline",
+      "predictiveUseApproved": false,
+      "rows": [
+        {
+          "fixtureId": "bologna-roma-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.9,
+          "actual": 5,
+          "mae": 3.1,
+          "meanBias": -3.1
+        },
+        {
+          "fixtureId": "fiorentina-cagliari-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 2,
+          "actual": 2,
+          "mae": 0,
+          "meanBias": 0
+        },
+        {
+          "fixtureId": "frosinone-inter-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 2,
+          "actual": 1,
+          "mae": 1,
+          "meanBias": 1
+        },
+        {
+          "fixtureId": "genoa-torino-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 2,
+          "actual": 3,
+          "mae": 1,
+          "meanBias": -1
+        },
+        {
+          "fixtureId": "juventus-udinese-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.8,
+          "actual": 2,
+          "mae": 0.19999999999999996,
+          "meanBias": -0.19999999999999996
+        },
+        {
+          "fixtureId": "lazio-atalanta-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.8,
+          "actual": 4,
+          "mae": 2.2,
+          "meanBias": -2.2
+        },
+        {
+          "fixtureId": "milan-parma-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.7,
+          "actual": 2,
+          "mae": 0.30000000000000004,
+          "meanBias": -0.30000000000000004
+        },
+        {
+          "fixtureId": "monza-como-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.6,
+          "actual": 0,
+          "mae": 1.6,
+          "meanBias": 1.6
+        },
+        {
+          "fixtureId": "napoli-lecce-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.8,
+          "actual": 1,
+          "mae": 0.8,
+          "meanBias": 0.8
+        },
+        {
+          "fixtureId": "venezia-sassuolo-2026-27-md-14",
+          "side": "away",
+          "metric": "cards",
+          "mean": 1.7,
+          "actual": 2,
+          "mae": 0.30000000000000004,
+          "meanBias": -0.30000000000000004
+        }
+      ]
+    }
+  ],
   "missingCounts": [],
-  "status": "waiting-for-future-results",
+  "status": "prospective-evaluation-active",
   "predictiveUseApproved": false,
   "certifiedProviderSettlement": false,
   "financialReturns": {
