@@ -63,7 +63,7 @@ function build({matchday=null}={}){
   const previous=read('data/generated/reading-referee-history.json'),replacements=new Map(fixtures.map(f=>[f.fixtureId,f]));
   output.fixtures=[...previous.fixtures.map(f=>replacements.get(f.fixtureId)||f),...fixtures.filter(f=>!previous.fixtures.some(p=>p.fixtureId===f.fixtureId))];
  }
- for(const md of ['04','05']){
+ for(const md of ['04','05','06']){
  const md4Path=`data/normalized/champions-referee-match-history-md${md}-2026-27.json`;
  if(fs.existsSync(path.join(root,md4Path))){
   const entries=read(md4Path).presentation||[],byId=new Map(entries.map(e=>[e.fixtureId,e]));

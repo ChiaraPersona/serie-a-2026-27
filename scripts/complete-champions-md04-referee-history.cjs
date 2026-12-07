@@ -4,12 +4,12 @@ const fs=require('node:fs'),zlib=require('node:zlib'),crypto=require('node:crypt
 const {recentRows,seasons,arrayField,profilePayload}=require('./champions/referee-profile-data.cjs');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 async function build({matchday=4}={}){
- assert([4,5].includes(matchday),'Unsupported matchday');
+ assert([4,5,6].includes(matchday),'Unsupported matchday');
  const md=String(matchday).padStart(2,'0');
  const profiles=read(`data/normalized/champions-referee-profiles-md${md}-2026-27.json`);
  const calendar=read('data/normalized/champions-league-2026-27.json').fixtures;
  const generated=read('data/generated/reading-referee-history.json');
- const directory=matchday===4?'data/raw/champions-referees/md04-2026-11-04':'data/raw/champions-referees/md05-2026-11-24';fs.mkdirSync(directory,{recursive:true});
+ const directory=matchday===4?'data/raw/champions-referees/md04-2026-11-04':matchday===5?'data/raw/champions-referees/md05-2026-11-24':'data/raw/champions-referees/md06-2026-12-07';fs.mkdirSync(directory,{recursive:true});
  const entries=[],records=[];
  for(const profile of profiles.fixtures){
   const fixture=calendar.find(f=>f.id===profile.fixtureId);

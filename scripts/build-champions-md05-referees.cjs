@@ -4,17 +4,18 @@ const fs=require('node:fs'),zlib=require('node:zlib'),crypto=require('node:crypt
 const {parseProfile}=require('./import-champions-referee-history');
 const {seasons}=require('./champions/referee-profile-data.cjs');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-async function build(){
- const directory='data/raw/champions-referees/md05-2026-11-24';fs.mkdirSync(directory,{recursive:true});
+async function build({matchday=5}={}){
+ assert([5,6].includes(matchday)); const md=String(matchday).padStart(2,"0");
+ const directory=`data/raw/champions-referees/md${md}-${matchday===6?'2026-12-07':'2026-11-24'}`;fs.mkdirSync(directory,{recursive:true});
  const get=async(url,file)=>{if(!fs.existsSync(file)){const r=await fetch(url,{signal:AbortSignal.timeout(25000)});assert(r.ok,'HTTP '+r.status);fs.writeFileSync(file,zlib.gzipSync(await r.text()));}return zlib.gunzipSync(fs.readFileSync(file)).toString();};
  const index=await get('https://www.footymetrics.com/referees',directory+'/index.html.gz');
  const links=[...index.matchAll(/href="(\/referees\/[^"?#]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m=>({url:'https://www.footymetrics.com'+m[1],name:m[2].replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}));
- const aliases={'Umut Meler':'Halil Umut Meler','Alejandro Hernández':'Alejandro José Hernández Hernández','István Kovács':'Istvan Kovacs','Ivan Kružliak':'Ivan Kruzliak','Rade Obrenovič':'Rade Obrenović'};
- const verified={'Umut Meler':'139-halil-umut-meler','Javier Alberola Rojas':'7948-javier-alberola-rojas','Espen Eskås':'140-espen-eskas','Jérôme Brisard':'32-jerome-brisard','Erik Lambrechts':'4848-erik-lambrechts','Alejandro Hernández':'127-alejandro-jose-hernandez-hernandez'};
+ const aliases={'Danny Makkelie':'Danny Desmond Makkelie','João Pinheiro':'João Pedro Silva Pinheiro','Umut Meler':'Halil Umut Meler','Alejandro Hernández':'Alejandro José Hernández Hernández','István Kovács':'Istvan Kovacs','Ivan Kružliak':'Ivan Kruzliak','Rade Obrenovič':'Rade Obrenović'};
+ const verified={'Danny Makkelie':'59-danny-desmond-makkelie','Andrea Colombo':'910-andrea-colombo','Goga Kikacheishvili':'7542-goga-kikacheishvili','Umut Meler':'139-halil-umut-meler','Javier Alberola Rojas':'7948-javier-alberola-rojas','Espen Eskås':'140-espen-eskas','Jérôme Brisard':'32-jerome-brisard','Erik Lambrechts':'4848-erik-lambrechts','Alejandro Hernández':'127-alejandro-jose-hernandez-hernandez'};
  const registry=read('data/sources/champions-referees/registry-2026-27.json').referees;
  const previous=[...read('data/normalized/champions-referee-profiles-md04-2026-27.json').fixtures,...read('data/normalized/champions-referee-dataset-md03-2026-27.json').fixtures];
  const fixtures=[];
- for(const a of read('data/sources/champions-referee-assignments-md05-2026-27.json').assignments){
+ for(const a of read(`data/sources/champions-referee-assignments-md${md}-2026-27.json`).assignments){
   const name=a.referee.name,identity=registry.find(r=>a.refereeId&&r.id===a.refereeId),old=previous.find(r=>r.name===name);
   const names=[name,aliases[name],...(identity?.aliases||[])].filter(Boolean);
   const link=links.find(l=>names.includes(l.name));
@@ -30,7 +31,7 @@ async function build(){
   const capturedAt=fs.statSync(file).mtime.toISOString();
   fixtures.push({...row,status:'AVAILABLE',capturedAt,source:{url,file,providerRefereeId:id,sha256:crypto.createHash('sha256').update(html).digest('hex'),retrievedAt:capturedAt},career:profile.career,seasonCompetitionSamples:seasons(html),quality:{aggregateCutoffCertified:false},sampleNote:'Storico descrittivo, tutte le competizioni; acquisizione '+capturedAt.slice(0,10)+'.'});
  }
- fs.writeFileSync('data/normalized/champions-referee-profiles-md05-2026-27.json',JSON.stringify({schemaVersion:1,matchday:5,predictionEligible:false,fixtures},null,2)+'\n');
+ fs.writeFileSync(`data/normalized/champions-referee-profiles-md${md}-2026-27.json`,JSON.stringify({schemaVersion:1,matchday,predictionEligible:false,fixtures},null,2)+'\n');
  console.log(JSON.stringify(fixtures.map(r=>({name:r.name,status:r.status,matches:r.career?.matches}))));
 }
-module.exports={build};if(require.main===module)build().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={build};if(require.main===module)build({matchday:Number(process.argv[process.argv.indexOf('--matchday')+1])||5}).catch(e=>{console.error(e);process.exitCode=1;});

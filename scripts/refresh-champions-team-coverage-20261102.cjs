@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const option=name=>{const i=process.argv.indexOf(name);return i<0?null:process.argv[i+1]};
 const root=path.resolve(__dirname,'..'),asOf=option('--as-of')||'2026-11-02',from=option('--from')||'2026-10-17';
+const publicPages=process.argv.includes('--public-pages');
 assert(/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&/^\d{4}-\d{2}-\d{2}$/.test(from)&&from<=asOf,'Invalid date interval');
 const rawRoot=`data/raw/champions-team-coverage/${asOf}`;
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -13,11 +14,21 @@ const leagues={441:'ukr.1',176:'svk.1',38:'aut.1',42:'uefa.champions',47:'eng.1'
 const fields={totalShots:'total_shots',shotsOnTarget:'ShotsOnTarget',wonCorners:'corners',foulsCommitted:'fouls',yellowCards:'yellow_cards'};
 async function parallel(jobs,worker){let i=0;await Promise.all(Array.from({length:5},async()=>{while(i<jobs.length)await worker(jobs[i++]);}));}
 async function acquire(url,key){
- const file=`${rawRoot}/${key}.json.gz`,absolute=path.join(root,file);
+ const file=`${rawRoot}/${publicPages?'public-pages/':''}${key}.json.gz`,absolute=path.join(root,file);
  if(fs.existsSync(absolute))return {...JSON.parse(zlib.gunzipSync(fs.readFileSync(absolute))),rawFile:file};
  let last;for(let attempt=0;attempt<2;attempt++)try{
   const response=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('HTTP '+response.status);
-  const payload=await response.json(),raw={url,retrievedAt:new Date().toISOString(),status:response.status,payload};
+  let payload,body;
+  if(publicPages){
+   body=await response.text();
+   const tag=/<script\b[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(body);
+   assert(tag,'Missing public page data');
+   const props=JSON.parse(tag[1]).props?.pageProps;
+   const teamId=/\/teams\/(\d+)\//.exec(url)?.[1];
+   payload=teamId?props?.fallback?.['team-'+teamId]:props;
+   assert(payload,'Missing public page payload');
+  }else payload=await response.json();
+  const raw={url,retrievedAt:new Date().toISOString(),status:response.status,payload,...(body?{body,acquisitionChannel:'public-page'}:{})};
   fs.mkdirSync(path.dirname(absolute),{recursive:true});fs.writeFileSync(absolute,zlib.gzipSync(JSON.stringify(raw)));
   return {...raw,rawFile:file};
  }catch(e){last=e;}
@@ -51,10 +62,10 @@ async function main(){
  const failures=[],schedules=[],jobs=new Map();
  await parallel(scope,async teamId=>{
   try{
-   const raw=await acquire('https://www.fotmob.com/api/data/teams?id='+providerIds[teamId],'teams/'+teamId);
+   const raw=await acquire(publicPages?`https://www.fotmob.com/teams/${providerIds[teamId]}/fixtures/${teamId}`:'https://www.fotmob.com/api/data/teams?id='+providerIds[teamId],'teams/'+teamId);
    assert.equal(String(raw.payload.details.id),String(providerIds[teamId]));
    const selected=(raw.payload.fixtures?.allFixtures?.fixtures||[]).filter(f=>{
-    const date=f.status?.utcTime?.slice(0,10),start=weak.has(teamId)?'2026-07-01':from;
+    const date=f.status?.utcTime?.slice(0,10),start=weak.has(teamId)&&!publicPages?'2026-07-01':from;
     return date&&date>=start&&date<=asOf&&f.status.finished&&!f.status.cancelled&&!f.status.awarded&&!/friendly|testimonial|atlantic cup|joan.?gamper/i.test(f.tournament?.name||'');
    });
    schedules.push({teamId,providerTeamId:String(providerIds[teamId]),rawFile:raw.rawFile,expectedRecent:selected.filter(f=>f.status.utcTime.slice(0,10)>=from).map(f=>String(f.id)),expectedSeason:weak.has(teamId)?selected.map(f=>String(f.id)):null});
@@ -64,7 +75,7 @@ async function main(){
  console.log(JSON.stringify({schedules:schedules.length,matchesToAcquire:jobs.size}));
  const matches=[];let done=0;
  await parallel([...jobs.values()],async job=>{
-  try{const raw=await acquire('https://www.fotmob.com/api/data/matchDetails?matchId='+job.id,'matches/'+job.id);matches.push(normalize(raw,job));}
+  try{const raw=await acquire(publicPages?'https://www.fotmob.com/match/'+job.id:'https://www.fotmob.com/api/data/matchDetails?matchId='+job.id,'matches/'+job.id);matches.push(normalize(raw,job));}
   catch(e){failures.push({...job,stage:'match',error:e.message});}
   done++;if(done%25===0)console.log('Referti verificati '+done+'/'+jobs.size);
  });
