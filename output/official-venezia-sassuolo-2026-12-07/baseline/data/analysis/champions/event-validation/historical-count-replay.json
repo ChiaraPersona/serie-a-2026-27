@@ -1,0 +1,5803 @@
+{
+  "schemaVersion": 1,
+  "status": "DIAGNOSTIC_ONLY_NOT_PRODUCTION_MD3",
+  "approvable": false,
+  "model": "SHARED_MD7_COUNT_ENGINE_COMPARATOR",
+  "trainingMatches": 93,
+  "testMatches": 93,
+  "independentFixtures": 93,
+  "protocol": "FIRST_HALF_TRAIN_FIXED_DISPERSION_THEN_EVENT_DATE_WALK_FORWARD_STRICTLY_BEFORE_TARGET_DATE",
+  "chronologyLimitation": "Historical event dates are ordered; no historical as-of receipt proves availability of every feature. Not admitted by the prospective validation gate.",
+  "thresholdLimitation": "Current provider threshold grid used for diagnostic comparison, not selected on test performance and not a preregistered 2025/26 portfolio.",
+  "subfamilies": {
+    "corners-match-over": {
+      "matchClusters": 93,
+      "probabilityObservations": 744,
+      "brier": 0.2026,
+      "baselineBrier": 0.2036,
+      "deltaBrier": -0.001,
+      "logLoss": 0.5927,
+      "ece": 0.0233,
+      "meanBias": -0.2402,
+      "mae": 2.8599,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "10.5": {
+          "observations": 93,
+          "positives": 39,
+          "negatives": 54,
+          "brier": 0.2435,
+          "baselineBrier": 0.2492,
+          "deltaBrier": -0.0057,
+          "ece": 0.0603,
+          "gate": "PASS"
+        },
+        "11.5": {
+          "observations": 93,
+          "positives": 23,
+          "negatives": 70,
+          "brier": 0.1879,
+          "baselineBrier": 0.1875,
+          "deltaBrier": 0.0004,
+          "ece": 0.0403,
+          "gate": "FAIL"
+        },
+        "12.5": {
+          "observations": 93,
+          "positives": 18,
+          "negatives": 75,
+          "brier": 0.1576,
+          "baselineBrier": 0.1568,
+          "deltaBrier": 0.0008,
+          "ece": 0.0337,
+          "gate": "FAIL"
+        },
+        "13.5": {
+          "observations": 93,
+          "positives": 15,
+          "negatives": 78,
+          "brier": 0.136,
+          "baselineBrier": 0.1366,
+          "deltaBrier": -0.0005,
+          "ece": 0.0498,
+          "gate": "FAIL"
+        },
+        "7.5": {
+          "observations": 93,
+          "positives": 64,
+          "negatives": 29,
+          "brier": 0.2152,
+          "baselineBrier": 0.2157,
+          "deltaBrier": -0.0005,
+          "ece": 0.0334,
+          "gate": "FAIL"
+        },
+        "8.5": {
+          "observations": 93,
+          "positives": 57,
+          "negatives": 36,
+          "brier": 0.2427,
+          "baselineBrier": 0.2417,
+          "deltaBrier": 0.001,
+          "ece": 0.0826,
+          "gate": "PASS"
+        },
+        "9.5": {
+          "observations": 93,
+          "positives": 47,
+          "negatives": 46,
+          "brier": 0.2512,
+          "baselineBrier": 0.2552,
+          "deltaBrier": -0.004,
+          "ece": 0.048,
+          "gate": "PASS"
+        },
+        "6.5": {
+          "observations": 93,
+          "positives": 70,
+          "negatives": 23,
+          "brier": 0.1869,
+          "baselineBrier": 0.1862,
+          "deltaBrier": 0.0007,
+          "ece": 0.0171,
+          "gate": "FAIL"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "corners-1x2-fulltime": {
+      "matchClusters": 93,
+      "probabilityObservations": 279,
+      "brier": 0.1759,
+      "baselineBrier": 0.1844,
+      "deltaBrier": -0.0085,
+      "logLoss": 0.5221,
+      "ece": 0.047,
+      "meanBias": -0.1201,
+      "mae": 2.3845,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "overall": {
+          "observations": 279,
+          "positives": 93,
+          "negatives": 186,
+          "brier": 0.1759,
+          "baselineBrier": 0.1844,
+          "deltaBrier": -0.0085,
+          "ece": 0.047,
+          "gate": "PASS"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "shots-1x2": {
+      "matchClusters": 93,
+      "probabilityObservations": 279,
+      "brier": 0.1624,
+      "baselineBrier": 0.1717,
+      "deltaBrier": -0.0092,
+      "logLoss": 0.5026,
+      "ece": 0.0856,
+      "meanBias": 0.2336,
+      "mae": 4.5391,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "overall": {
+          "observations": 279,
+          "positives": 93,
+          "negatives": 186,
+          "brier": 0.1624,
+          "baselineBrier": 0.1717,
+          "deltaBrier": -0.0092,
+          "ece": 0.0856,
+          "gate": "PASS"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "sot-1x2": {
+      "matchClusters": 93,
+      "probabilityObservations": 279,
+      "brier": 0.181,
+      "baselineBrier": 0.1833,
+      "deltaBrier": -0.0023,
+      "logLoss": 0.5356,
+      "ece": 0.0222,
+      "meanBias": 0.0032,
+      "mae": 2.2119,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "overall": {
+          "observations": 279,
+          "positives": 93,
+          "negatives": 186,
+          "brier": 0.181,
+          "baselineBrier": 0.1833,
+          "deltaBrier": -0.0023,
+          "ece": 0.0222,
+          "gate": "PASS"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "sot-match-over": {
+      "matchClusters": 93,
+      "probabilityObservations": 1488,
+      "brier": 0.1284,
+      "baselineBrier": 0.1334,
+      "deltaBrier": -0.005,
+      "logLoss": 0.4017,
+      "ece": 0.0368,
+      "meanBias": 0.0064,
+      "mae": 2.9859,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "10.5": {
+          "observations": 93,
+          "positives": 45,
+          "negatives": 48,
+          "brier": 0.2371,
+          "baselineBrier": 0.253,
+          "deltaBrier": -0.0159,
+          "ece": 0.0619,
+          "gate": "PASS"
+        },
+        "11.5": {
+          "observations": 93,
+          "positives": 37,
+          "negatives": 56,
+          "brier": 0.2322,
+          "baselineBrier": 0.2427,
+          "deltaBrier": -0.0105,
+          "ece": 0.0422,
+          "gate": "PASS"
+        },
+        "12.5": {
+          "observations": 93,
+          "positives": 30,
+          "negatives": 63,
+          "brier": 0.2128,
+          "baselineBrier": 0.2215,
+          "deltaBrier": -0.0087,
+          "ece": 0.0402,
+          "gate": "PASS"
+        },
+        "13.5": {
+          "observations": 93,
+          "positives": 23,
+          "negatives": 70,
+          "brier": 0.1832,
+          "baselineBrier": 0.1883,
+          "deltaBrier": -0.0051,
+          "ece": 0.0661,
+          "gate": "FAIL"
+        },
+        "14.5": {
+          "observations": 93,
+          "positives": 13,
+          "negatives": 80,
+          "brier": 0.1185,
+          "baselineBrier": 0.1212,
+          "deltaBrier": -0.0028,
+          "ece": 0.0379,
+          "gate": "FAIL"
+        },
+        "15.5": {
+          "observations": 93,
+          "positives": 9,
+          "negatives": 84,
+          "brier": 0.0866,
+          "baselineBrier": 0.0881,
+          "deltaBrier": -0.0015,
+          "ece": 0.0375,
+          "gate": "FAIL"
+        },
+        "16.5": {
+          "observations": 93,
+          "positives": 6,
+          "negatives": 87,
+          "brier": 0.0598,
+          "baselineBrier": 0.0609,
+          "deltaBrier": -0.0011,
+          "ece": 0.0353,
+          "gate": "FAIL"
+        },
+        "4.5": {
+          "observations": 93,
+          "positives": 90,
+          "negatives": 3,
+          "brier": 0.0326,
+          "baselineBrier": 0.0333,
+          "deltaBrier": -0.0007,
+          "ece": 0.04,
+          "gate": "FAIL"
+        },
+        "5.5": {
+          "observations": 93,
+          "positives": 85,
+          "negatives": 8,
+          "brier": 0.08,
+          "baselineBrier": 0.0807,
+          "deltaBrier": -0.0007,
+          "ece": 0.0396,
+          "gate": "FAIL"
+        },
+        "6.5": {
+          "observations": 93,
+          "positives": 77,
+          "negatives": 16,
+          "brier": 0.1444,
+          "baselineBrier": 0.1436,
+          "deltaBrier": 0.0008,
+          "ece": 0.054,
+          "gate": "FAIL"
+        },
+        "7.5": {
+          "observations": 93,
+          "positives": 68,
+          "negatives": 25,
+          "brier": 0.192,
+          "baselineBrier": 0.1971,
+          "deltaBrier": -0.0051,
+          "ece": 0.0106,
+          "gate": "FAIL"
+        },
+        "8.5": {
+          "observations": 93,
+          "positives": 63,
+          "negatives": 30,
+          "brier": 0.2102,
+          "baselineBrier": 0.2221,
+          "deltaBrier": -0.0119,
+          "ece": 0.055,
+          "gate": "PASS"
+        },
+        "9.5": {
+          "observations": 93,
+          "positives": 55,
+          "negatives": 38,
+          "brier": 0.2282,
+          "baselineBrier": 0.2467,
+          "deltaBrier": -0.0185,
+          "ece": 0.1077,
+          "gate": "FAIL"
+        },
+        "17.5": {
+          "observations": 93,
+          "positives": 3,
+          "negatives": 90,
+          "brier": 0.0326,
+          "baselineBrier": 0.0323,
+          "deltaBrier": 0.0003,
+          "ece": 0.0408,
+          "gate": "FAIL"
+        },
+        "18.5": {
+          "observations": 93,
+          "positives": 0,
+          "negatives": 93,
+          "brier": 0.0031,
+          "baselineBrier": 0.0021,
+          "deltaBrier": 0.0011,
+          "ece": 0.0528,
+          "gate": "FAIL"
+        },
+        "19.5": {
+          "observations": 93,
+          "positives": 0,
+          "negatives": 93,
+          "brier": 0.0016,
+          "baselineBrier": 0.001,
+          "deltaBrier": 0.0006,
+          "ece": 0.0376,
+          "gate": "FAIL"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "shots-match-over": {
+      "matchClusters": 93,
+      "probabilityObservations": 1674,
+      "brier": 0.1863,
+      "baselineBrier": 0.1944,
+      "deltaBrier": -0.008,
+      "logLoss": 0.5531,
+      "ece": 0.0229,
+      "meanBias": 0.4672,
+      "mae": 5.7638,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "18.5": {
+          "observations": 93,
+          "positives": 83,
+          "negatives": 10,
+          "brier": 0.0957,
+          "baselineBrier": 0.0976,
+          "deltaBrier": -0.0019,
+          "ece": 0.0282,
+          "gate": "FAIL"
+        },
+        "19.5": {
+          "observations": 93,
+          "positives": 77,
+          "negatives": 16,
+          "brier": 0.1377,
+          "baselineBrier": 0.1433,
+          "deltaBrier": -0.0056,
+          "ece": 0.0515,
+          "gate": "FAIL"
+        },
+        "20.5": {
+          "observations": 93,
+          "positives": 75,
+          "negatives": 18,
+          "brier": 0.1514,
+          "baselineBrier": 0.1576,
+          "deltaBrier": -0.0063,
+          "ece": 0.0225,
+          "gate": "FAIL"
+        },
+        "21.5": {
+          "observations": 93,
+          "positives": 71,
+          "negatives": 22,
+          "brier": 0.1759,
+          "baselineBrier": 0.1822,
+          "deltaBrier": -0.0063,
+          "ece": 0.0675,
+          "gate": "FAIL"
+        },
+        "22.5": {
+          "observations": 93,
+          "positives": 63,
+          "negatives": 30,
+          "brier": 0.2119,
+          "baselineBrier": 0.22,
+          "deltaBrier": -0.0081,
+          "ece": 0.062,
+          "gate": "PASS"
+        },
+        "23.5": {
+          "observations": 93,
+          "positives": 59,
+          "negatives": 34,
+          "brier": 0.224,
+          "baselineBrier": 0.2334,
+          "deltaBrier": -0.0094,
+          "ece": 0.0408,
+          "gate": "PASS"
+        },
+        "24.5": {
+          "observations": 93,
+          "positives": 56,
+          "negatives": 37,
+          "brier": 0.23,
+          "baselineBrier": 0.2413,
+          "deltaBrier": -0.0113,
+          "ece": 0.0519,
+          "gate": "PASS"
+        },
+        "25.5": {
+          "observations": 93,
+          "positives": 51,
+          "negatives": 42,
+          "brier": 0.2345,
+          "baselineBrier": 0.2498,
+          "deltaBrier": -0.0152,
+          "ece": 0.052,
+          "gate": "PASS"
+        },
+        "26.5": {
+          "observations": 93,
+          "positives": 46,
+          "negatives": 47,
+          "brier": 0.2417,
+          "baselineBrier": 0.2518,
+          "deltaBrier": -0.0101,
+          "ece": 0.0525,
+          "gate": "PASS"
+        },
+        "27.5": {
+          "observations": 93,
+          "positives": 44,
+          "negatives": 49,
+          "brier": 0.2397,
+          "baselineBrier": 0.2513,
+          "deltaBrier": -0.0116,
+          "ece": 0.0648,
+          "gate": "PASS"
+        },
+        "28.5": {
+          "observations": 93,
+          "positives": 40,
+          "negatives": 53,
+          "brier": 0.2358,
+          "baselineBrier": 0.2476,
+          "deltaBrier": -0.0118,
+          "ece": 0.0498,
+          "gate": "PASS"
+        },
+        "29.5": {
+          "observations": 93,
+          "positives": 35,
+          "negatives": 58,
+          "brier": 0.2254,
+          "baselineBrier": 0.2365,
+          "deltaBrier": -0.0112,
+          "ece": 0.0354,
+          "gate": "PASS"
+        },
+        "30.5": {
+          "observations": 93,
+          "positives": 27,
+          "negatives": 66,
+          "brier": 0.1977,
+          "baselineBrier": 0.2077,
+          "deltaBrier": -0.01,
+          "ece": 0.0892,
+          "gate": "FAIL"
+        },
+        "31.5": {
+          "observations": 93,
+          "positives": 26,
+          "negatives": 67,
+          "brier": 0.1939,
+          "baselineBrier": 0.2022,
+          "deltaBrier": -0.0083,
+          "ece": 0.0692,
+          "gate": "FAIL"
+        },
+        "32.5": {
+          "observations": 93,
+          "positives": 23,
+          "negatives": 70,
+          "brier": 0.1773,
+          "baselineBrier": 0.1871,
+          "deltaBrier": -0.0098,
+          "ece": 0.0483,
+          "gate": "FAIL"
+        },
+        "33.5": {
+          "observations": 93,
+          "positives": 20,
+          "negatives": 73,
+          "brier": 0.1671,
+          "baselineBrier": 0.1695,
+          "deltaBrier": -0.0024,
+          "ece": 0.0146,
+          "gate": "FAIL"
+        },
+        "34.5": {
+          "observations": 93,
+          "positives": 18,
+          "negatives": 75,
+          "brier": 0.1528,
+          "baselineBrier": 0.157,
+          "deltaBrier": -0.0043,
+          "ece": 0.0541,
+          "gate": "FAIL"
+        },
+        "17.5": {
+          "observations": 93,
+          "positives": 87,
+          "negatives": 6,
+          "brier": 0.0614,
+          "baselineBrier": 0.0628,
+          "deltaBrier": -0.0013,
+          "ece": 0.0416,
+          "gate": "FAIL"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "corners-team-over": {
+      "matchClusters": 93,
+      "probabilityObservations": 2046,
+      "brier": 0.1342,
+      "baselineBrier": 0.1384,
+      "deltaBrier": -0.0042,
+      "logLoss": 0.4095,
+      "ece": 0.0214,
+      "meanBias": -0.1201,
+      "mae": 2.3845,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "10.5": {
+          "observations": 186,
+          "positives": 8,
+          "negatives": 178,
+          "brier": 0.0395,
+          "baselineBrier": 0.0409,
+          "deltaBrier": -0.0014,
+          "ece": 0.0097,
+          "gate": "FAIL"
+        },
+        "11.5": {
+          "observations": 186,
+          "positives": 5,
+          "negatives": 181,
+          "brier": 0.0249,
+          "baselineBrier": 0.0258,
+          "deltaBrier": -0.0009,
+          "ece": 0.0069,
+          "gate": "FAIL"
+        },
+        "12.5": {
+          "observations": 186,
+          "positives": 4,
+          "negatives": 182,
+          "brier": 0.0205,
+          "baselineBrier": 0.0209,
+          "deltaBrier": -0.0004,
+          "ece": 0.0102,
+          "gate": "FAIL"
+        },
+        "2.5": {
+          "observations": 186,
+          "positives": 138,
+          "negatives": 48,
+          "brier": 0.1897,
+          "baselineBrier": 0.1938,
+          "deltaBrier": -0.0042,
+          "ece": 0.0398,
+          "gate": "PASS"
+        },
+        "3.5": {
+          "observations": 186,
+          "positives": 117,
+          "negatives": 69,
+          "brier": 0.2243,
+          "baselineBrier": 0.2314,
+          "deltaBrier": -0.007,
+          "ece": 0.0327,
+          "gate": "PASS"
+        },
+        "4.5": {
+          "observations": 186,
+          "positives": 89,
+          "negatives": 97,
+          "brier": 0.2416,
+          "baselineBrier": 0.2519,
+          "deltaBrier": -0.0103,
+          "ece": 0.0399,
+          "gate": "PASS"
+        },
+        "5.5": {
+          "observations": 186,
+          "positives": 70,
+          "negatives": 116,
+          "brier": 0.2296,
+          "baselineBrier": 0.238,
+          "deltaBrier": -0.0083,
+          "ece": 0.0428,
+          "gate": "PASS"
+        },
+        "6.5": {
+          "observations": 186,
+          "positives": 49,
+          "negatives": 137,
+          "brier": 0.1874,
+          "baselineBrier": 0.1907,
+          "deltaBrier": -0.0032,
+          "ece": 0.0605,
+          "gate": "PASS"
+        },
+        "7.5": {
+          "observations": 186,
+          "positives": 35,
+          "negatives": 151,
+          "brier": 0.1439,
+          "baselineBrier": 0.1486,
+          "deltaBrier": -0.0047,
+          "ece": 0.0401,
+          "gate": "PASS"
+        },
+        "8.5": {
+          "observations": 186,
+          "positives": 23,
+          "negatives": 163,
+          "brier": 0.103,
+          "baselineBrier": 0.1064,
+          "deltaBrier": -0.0035,
+          "ece": 0.0462,
+          "gate": "FAIL"
+        },
+        "9.5": {
+          "observations": 186,
+          "positives": 15,
+          "negatives": 171,
+          "brier": 0.072,
+          "baselineBrier": 0.0743,
+          "deltaBrier": -0.0023,
+          "ece": 0.0225,
+          "gate": "FAIL"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "sot-team-over": {
+      "matchClusters": 93,
+      "probabilityObservations": 2418,
+      "brier": 0.113,
+      "baselineBrier": 0.1174,
+      "deltaBrier": -0.0044,
+      "logLoss": 0.3562,
+      "ece": 0.0202,
+      "meanBias": 0.0032,
+      "mae": 2.2119,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "10.5": {
+          "observations": 186,
+          "positives": 12,
+          "negatives": 174,
+          "brier": 0.0588,
+          "baselineBrier": 0.0604,
+          "deltaBrier": -0.0016,
+          "ece": 0.0069,
+          "gate": "FAIL"
+        },
+        "11.5": {
+          "observations": 186,
+          "positives": 9,
+          "negatives": 177,
+          "brier": 0.0452,
+          "baselineBrier": 0.0461,
+          "deltaBrier": -0.0009,
+          "ece": 0.0105,
+          "gate": "FAIL"
+        },
+        "2.5": {
+          "observations": 186,
+          "positives": 149,
+          "negatives": 37,
+          "brier": 0.154,
+          "baselineBrier": 0.1587,
+          "deltaBrier": -0.0046,
+          "ece": 0.0101,
+          "gate": "PASS"
+        },
+        "3.5": {
+          "observations": 186,
+          "positives": 135,
+          "negatives": 51,
+          "brier": 0.1912,
+          "baselineBrier": 0.1999,
+          "deltaBrier": -0.0086,
+          "ece": 0.0789,
+          "gate": "PASS"
+        },
+        "4.5": {
+          "observations": 186,
+          "positives": 107,
+          "negatives": 79,
+          "brier": 0.2348,
+          "baselineBrier": 0.2467,
+          "deltaBrier": -0.0119,
+          "ece": 0.0486,
+          "gate": "PASS"
+        },
+        "5.5": {
+          "observations": 186,
+          "positives": 71,
+          "negatives": 115,
+          "brier": 0.2252,
+          "baselineBrier": 0.2355,
+          "deltaBrier": -0.0103,
+          "ece": 0.0433,
+          "gate": "PASS"
+        },
+        "6.5": {
+          "observations": 186,
+          "positives": 52,
+          "negatives": 134,
+          "brier": 0.1881,
+          "baselineBrier": 0.196,
+          "deltaBrier": -0.0079,
+          "ece": 0.0339,
+          "gate": "PASS"
+        },
+        "7.5": {
+          "observations": 186,
+          "positives": 37,
+          "negatives": 149,
+          "brier": 0.1513,
+          "baselineBrier": 0.1586,
+          "deltaBrier": -0.0073,
+          "ece": 0.0515,
+          "gate": "PASS"
+        },
+        "8.5": {
+          "observations": 186,
+          "positives": 23,
+          "negatives": 163,
+          "brier": 0.1051,
+          "baselineBrier": 0.107,
+          "deltaBrier": -0.0018,
+          "ece": 0.0264,
+          "gate": "FAIL"
+        },
+        "9.5": {
+          "observations": 186,
+          "positives": 15,
+          "negatives": 171,
+          "brier": 0.073,
+          "baselineBrier": 0.0743,
+          "deltaBrier": -0.0013,
+          "ece": 0.0222,
+          "gate": "FAIL"
+        },
+        "12.5": {
+          "observations": 186,
+          "positives": 5,
+          "negatives": 181,
+          "brier": 0.0259,
+          "baselineBrier": 0.0263,
+          "deltaBrier": -0.0004,
+          "ece": 0.0031,
+          "gate": "FAIL"
+        },
+        "13.5": {
+          "observations": 186,
+          "positives": 2,
+          "negatives": 184,
+          "brier": 0.0107,
+          "baselineBrier": 0.0108,
+          "deltaBrier": -0.0001,
+          "ece": 0.0086,
+          "gate": "FAIL"
+        },
+        "14.5": {
+          "observations": 186,
+          "positives": 1,
+          "negatives": 185,
+          "brier": 0.0053,
+          "baselineBrier": 0.0054,
+          "deltaBrier": -0.0001,
+          "ece": 0.007,
+          "gate": "FAIL"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    },
+    "shots-team-over": {
+      "matchClusters": 93,
+      "probabilityObservations": 3906,
+      "brier": 0.1385,
+      "baselineBrier": 0.147,
+      "deltaBrier": -0.0084,
+      "logLoss": 0.4274,
+      "ece": 0.0209,
+      "meanBias": 0.2336,
+      "mae": 4.5391,
+      "gate": "FAIL",
+      "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+      "thresholds": {
+        "10.5": {
+          "observations": 186,
+          "positives": 121,
+          "negatives": 65,
+          "brier": 0.2064,
+          "baselineBrier": 0.218,
+          "deltaBrier": -0.0116,
+          "ece": 0.0647,
+          "gate": "PASS"
+        },
+        "11.5": {
+          "observations": 186,
+          "positives": 106,
+          "negatives": 80,
+          "brier": 0.2223,
+          "baselineBrier": 0.2378,
+          "deltaBrier": -0.0155,
+          "ece": 0.0933,
+          "gate": "PASS"
+        },
+        "12.5": {
+          "observations": 186,
+          "positives": 95,
+          "negatives": 91,
+          "brier": 0.2247,
+          "baselineBrier": 0.2381,
+          "deltaBrier": -0.0134,
+          "ece": 0.0662,
+          "gate": "PASS"
+        },
+        "13.5": {
+          "observations": 186,
+          "positives": 84,
+          "negatives": 102,
+          "brier": 0.222,
+          "baselineBrier": 0.2346,
+          "deltaBrier": -0.0126,
+          "ece": 0.0694,
+          "gate": "PASS"
+        },
+        "14.5": {
+          "observations": 186,
+          "positives": 77,
+          "negatives": 109,
+          "brier": 0.2212,
+          "baselineBrier": 0.2338,
+          "deltaBrier": -0.0126,
+          "ece": 0.0457,
+          "gate": "PASS"
+        },
+        "15.5": {
+          "observations": 186,
+          "positives": 63,
+          "negatives": 123,
+          "brier": 0.2011,
+          "baselineBrier": 0.2119,
+          "deltaBrier": -0.0108,
+          "ece": 0.066,
+          "gate": "PASS"
+        },
+        "16.5": {
+          "observations": 186,
+          "positives": 55,
+          "negatives": 131,
+          "brier": 0.1861,
+          "baselineBrier": 0.1968,
+          "deltaBrier": -0.0107,
+          "ece": 0.0421,
+          "gate": "PASS"
+        },
+        "17.5": {
+          "observations": 186,
+          "positives": 47,
+          "negatives": 139,
+          "brier": 0.1645,
+          "baselineBrier": 0.1775,
+          "deltaBrier": -0.013,
+          "ece": 0.0797,
+          "gate": "PASS"
+        },
+        "18.5": {
+          "observations": 186,
+          "positives": 35,
+          "negatives": 151,
+          "brier": 0.1358,
+          "baselineBrier": 0.147,
+          "deltaBrier": -0.0112,
+          "ece": 0.0411,
+          "gate": "PASS"
+        },
+        "19.5": {
+          "observations": 186,
+          "positives": 29,
+          "negatives": 157,
+          "brier": 0.117,
+          "baselineBrier": 0.1295,
+          "deltaBrier": -0.0124,
+          "ece": 0.0579,
+          "gate": "FAIL"
+        },
+        "20.5": {
+          "observations": 186,
+          "positives": 23,
+          "negatives": 163,
+          "brier": 0.0932,
+          "baselineBrier": 0.1028,
+          "deltaBrier": -0.0096,
+          "ece": 0.0576,
+          "gate": "FAIL"
+        },
+        "21.5": {
+          "observations": 186,
+          "positives": 18,
+          "negatives": 168,
+          "brier": 0.0795,
+          "baselineBrier": 0.0852,
+          "deltaBrier": -0.0056,
+          "ece": 0.0369,
+          "gate": "FAIL"
+        },
+        "22.5": {
+          "observations": 186,
+          "positives": 13,
+          "negatives": 173,
+          "brier": 0.0591,
+          "baselineBrier": 0.0644,
+          "deltaBrier": -0.0053,
+          "ece": 0.0399,
+          "gate": "FAIL"
+        },
+        "23.5": {
+          "observations": 186,
+          "positives": 13,
+          "negatives": 173,
+          "brier": 0.0591,
+          "baselineBrier": 0.0639,
+          "deltaBrier": -0.0048,
+          "ece": 0.0375,
+          "gate": "FAIL"
+        },
+        "24.5": {
+          "observations": 186,
+          "positives": 13,
+          "negatives": 173,
+          "brier": 0.0598,
+          "baselineBrier": 0.0641,
+          "deltaBrier": -0.0043,
+          "ece": 0.0446,
+          "gate": "FAIL"
+        },
+        "5.5": {
+          "observations": 186,
+          "positives": 173,
+          "negatives": 13,
+          "brier": 0.0627,
+          "baselineBrier": 0.0635,
+          "deltaBrier": -0.0008,
+          "ece": 0.0086,
+          "gate": "FAIL"
+        },
+        "6.5": {
+          "observations": 186,
+          "positives": 167,
+          "negatives": 19,
+          "brier": 0.0863,
+          "baselineBrier": 0.0883,
+          "deltaBrier": -0.002,
+          "ece": 0.0365,
+          "gate": "FAIL"
+        },
+        "7.5": {
+          "observations": 186,
+          "positives": 158,
+          "negatives": 28,
+          "brier": 0.118,
+          "baselineBrier": 0.1221,
+          "deltaBrier": -0.0041,
+          "ece": 0.0663,
+          "gate": "FAIL"
+        },
+        "8.5": {
+          "observations": 186,
+          "positives": 143,
+          "negatives": 43,
+          "brier": 0.1656,
+          "baselineBrier": 0.1713,
+          "deltaBrier": -0.0057,
+          "ece": 0.0424,
+          "gate": "PASS"
+        },
+        "9.5": {
+          "observations": 186,
+          "positives": 131,
+          "negatives": 55,
+          "brier": 0.1895,
+          "baselineBrier": 0.1997,
+          "deltaBrier": -0.0102,
+          "ece": 0.0674,
+          "gate": "PASS"
+        },
+        "4.5": {
+          "observations": 186,
+          "positives": 179,
+          "negatives": 7,
+          "brier": 0.0351,
+          "baselineBrier": 0.0357,
+          "deltaBrier": -0.0006,
+          "ece": 0.0033,
+          "gate": "FAIL"
+        }
+      },
+      "status": "DIAGNOSTIC_TESTED"
+    }
+  },
+  "rows": [
+    {
+      "fixtureId": "757746",
+      "date": "2025-12-09",
+      "family": "shots",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 15.261944444444445,
+        "away": 10.607777777777777,
+        "baselineHome": 15.655555555555555,
+        "baselineAway": 11.544444444444444
+      },
+      "actual": {
+        "home": 19,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757746",
+      "date": "2025-12-09",
+      "family": "sot",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.756774691358025,
+        "away": 4.093024691358025,
+        "baselineHome": 5.944444444444445,
+        "baselineAway": 4.411111111111111
+      },
+      "actual": {
+        "home": 7,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757746",
+      "date": "2025-12-09",
+      "family": "corners",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.101682098765432,
+        "away": 3.847932098765432,
+        "baselineHome": 5.355555555555555,
+        "baselineAway": 3.8666666666666667
+      },
+      "actual": {
+        "home": 5,
+        "away": 0
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757747",
+      "date": "2025-12-09",
+      "family": "shots",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 15.791805555555555,
+        "away": 12.103611111111112,
+        "baselineHome": 15.655555555555555,
+        "baselineAway": 11.544444444444444
+      },
+      "actual": {
+        "home": 14,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757747",
+      "date": "2025-12-09",
+      "family": "sot",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.2713580246913585,
+        "away": 4.340941358024692,
+        "baselineHome": 5.944444444444445,
+        "baselineAway": 4.411111111111111
+      },
+      "actual": {
+        "home": 4,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757747",
+      "date": "2025-12-09",
+      "family": "corners",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.215570987654321,
+        "away": 4.089598765432099,
+        "baselineHome": 5.355555555555555,
+        "baselineAway": 3.8666666666666667
+      },
+      "actual": {
+        "home": 2,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757748",
+      "date": "2025-12-09",
+      "family": "shots",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 15.884166666666667,
+        "away": 12.518194444444445,
+        "baselineHome": 15.655555555555555,
+        "baselineAway": 11.544444444444444
+      },
+      "actual": {
+        "home": 8,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757748",
+      "date": "2025-12-09",
+      "family": "sot",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 6.286635802469137,
+        "away": 4.681219135802469,
+        "baselineHome": 5.944444444444445,
+        "baselineAway": 4.411111111111111
+      },
+      "actual": {
+        "home": 6,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757748",
+      "date": "2025-12-09",
+      "family": "corners",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.221820987654321,
+        "away": 3.93820987654321,
+        "baselineHome": 5.355555555555555,
+        "baselineAway": 3.8666666666666667
+      },
+      "actual": {
+        "home": 2,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757749",
+      "date": "2025-12-09",
+      "family": "shots",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 14.955,
+        "away": 11.544583333333332,
+        "baselineHome": 15.655555555555555,
+        "baselineAway": 11.544444444444444
+      },
+      "actual": {
+        "home": 16,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757749",
+      "date": "2025-12-09",
+      "family": "sot",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.279691358024692,
+        "away": 4.007608024691359,
+        "baselineHome": 5.944444444444445,
+        "baselineAway": 4.411111111111111
+      },
+      "actual": {
+        "home": 10,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757749",
+      "date": "2025-12-09",
+      "family": "corners",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 4.886404320987655,
+        "away": 3.6701543209876544,
+        "baselineHome": 5.355555555555555,
+        "baselineAway": 3.8666666666666667
+      },
+      "actual": {
+        "home": 8,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757750",
+      "date": "2025-12-09",
+      "family": "shots",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 15.139722222222222,
+        "away": 12.052916666666667,
+        "baselineHome": 15.655555555555555,
+        "baselineAway": 11.544444444444444
+      },
+      "actual": {
+        "home": 13,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757750",
+      "date": "2025-12-09",
+      "family": "sot",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.702608024691359,
+        "away": 4.470108024691358,
+        "baselineHome": 5.944444444444445,
+        "baselineAway": 4.411111111111111
+      },
+      "actual": {
+        "home": 3,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757750",
+      "date": "2025-12-09",
+      "family": "corners",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.235015432098765,
+        "away": 4.637515432098766,
+        "baselineHome": 5.355555555555555,
+        "baselineAway": 3.8666666666666667
+      },
+      "actual": {
+        "home": 9,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757751",
+      "date": "2025-12-09",
+      "family": "shots",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 14.666111111111112,
+        "away": 12.645972222222222,
+        "baselineHome": 15.655555555555555,
+        "baselineAway": 11.544444444444444
+      },
+      "actual": {
+        "home": 19,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757751",
+      "date": "2025-12-09",
+      "family": "sot",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.485246913580247,
+        "away": 4.877052469135803,
+        "baselineHome": 5.944444444444445,
+        "baselineAway": 4.411111111111111
+      },
+      "actual": {
+        "home": 5,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757751",
+      "date": "2025-12-09",
+      "family": "corners",
+      "latestInputEventDate": "2025-11-26",
+      "mean": {
+        "home": 5.137793209876543,
+        "away": 3.7395987654320986,
+        "baselineHome": 5.355555555555555,
+        "baselineAway": 3.8666666666666667
+      },
+      "actual": {
+        "home": 8,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757752",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 14.018265993265992,
+        "away": 11.00747053872054,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 17,
+        "away": 20
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757752",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.658999719416386,
+        "away": 3.8664492143658813,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 6,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757752",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 4.819626823793491,
+        "away": 4.277833894500562,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 4,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757753",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 14.596043771043773,
+        "away": 11.917192760942761,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 19,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757753",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.294416386083053,
+        "away": 4.678949214365882,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 5,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757753",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 4.477960157126824,
+        "away": 4.288250561167228,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 6,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757754",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 15.688404882154883,
+        "away": 10.767887205387206,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 13,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757754",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.592333052749719,
+        "away": 4.022004769921437,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 5,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757754",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.646710157126824,
+        "away": 4.032695005611672,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 2,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757755",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 15.377293771043773,
+        "away": 11.485248316498316,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 22,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757755",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 6.515249719416386,
+        "away": 4.597004769921437,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 9,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757755",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.09601571268238,
+        "away": 3.743111672278339,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 10,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757756",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 16.246738215488215,
+        "away": 10.528303872053872,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 25,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757756",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.993721941638609,
+        "away": 4.115060325476993,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 5,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757756",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.442543490460157,
+        "away": 3.3181116722783397,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 13,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757757",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 14.648821548821548,
+        "away": 12.71997053872054,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 18,
+        "away": 20
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757757",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.483999719416387,
+        "away": 5.172004769921437,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 7,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757757",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 4.333515712682379,
+        "away": 4.083389450056117,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 1,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757758",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 14.249515993265993,
+        "away": 12.840803872053872,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 17,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757758",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.3041386083052755,
+        "away": 5.140754769921437,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 7,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757758",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.351571268237934,
+        "away": 4.295889450056117,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 9,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757759",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 14.469654882154883,
+        "away": 13.508164983164985,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 9,
+        "away": 18
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757759",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 5.064555274971942,
+        "away": 5.362282547699214,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 1,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757759",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 4.91476571268238,
+        "away": 4.400056116722784,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 4,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757760",
+      "date": "2025-12-10",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 16.685627104377105,
+        "away": 12.872053872053872,
+        "baselineHome": 15.505050505050505,
+        "baselineAway": 11.525252525252526
+      },
+      "actual": {
+        "home": 16,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757760",
+      "date": "2025-12-10",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 6.633305274971942,
+        "away": 5.117143658810326,
+        "baselineHome": 5.878787878787879,
+        "baselineAway": 4.444444444444445
+      },
+      "actual": {
+        "home": 1,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757760",
+      "date": "2025-12-10",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-09",
+      "mean": {
+        "home": 6.045321268237935,
+        "away": 4.157695005611672,
+        "baselineHome": 5.3232323232323235,
+        "baselineAway": 3.8484848484848486
+      },
+      "actual": {
+        "home": 3,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757761",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 15.211358024691359,
+        "away": 11.70074074074074,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 8,
+        "away": 17
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757761",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.19716049382716,
+        "away": 4.649629629629629,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 2,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757761",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 4.79,
+        "away": 3.7606172839506176,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 1,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757762",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 15.034691358024691,
+        "away": 12.87074074074074,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 8,
+        "away": 16
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757762",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.02827160493827,
+        "away": 5.635185185185184,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 5,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757762",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 4.878888888888889,
+        "away": 4.201728395061728,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 2,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757763",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 15.671358024691358,
+        "away": 12.280740740740741,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 18,
+        "away": 17
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757763",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.433827160493827,
+        "away": 5.348518518518518,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 4,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757763",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.203333333333333,
+        "away": 3.9239506172839507,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 4,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757764",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 17.676913580246914,
+        "away": 12.39074074074074,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 25,
+        "away": 20
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757764",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 6.454938271604938,
+        "away": 4.71962962962963,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 5,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757764",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.816666666666666,
+        "away": 4.255061728395062,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 10,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757765",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 15.945802469135804,
+        "away": 11.29074074074074,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 6,
+        "away": 17
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757765",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.602716049382716,
+        "away": 4.127407407407407,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 2,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757765",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.32,
+        "away": 3.838395061728395,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 2,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757766",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 15.360246913580248,
+        "away": 11.41074074074074,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 19,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757766",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.420493827160493,
+        "away": 4.321851851851852,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 8,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757766",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 4.783333333333333,
+        "away": 4.089506172839506,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 7,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757767",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 15.092469135802471,
+        "away": 11.094074074074074,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 5,
+        "away": 19
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757767",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.971604938271605,
+        "away": 3.9640740740740736,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 4,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757767",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.064444444444445,
+        "away": 4.417283950617285,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 1,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757768",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 14.593580246913582,
+        "away": 13.665185185185184,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 10,
+        "away": 28
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757768",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.56716049382716,
+        "away": 5.0996296296296295,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 4,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757768",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 4.738888888888889,
+        "away": 4.550617283950618,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 2,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757769",
+      "date": "2026-01-20",
+      "family": "shots",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 14.640246913580249,
+        "away": 11.767407407407408,
+        "baselineHome": 15.657407407407407,
+        "baselineAway": 11.666666666666666
+      },
+      "actual": {
+        "home": 16,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757769",
+      "date": "2026-01-20",
+      "family": "sot",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 5.760493827160493,
+        "away": 4.658518518518518,
+        "baselineHome": 5.814814814814815,
+        "baselineAway": 4.527777777777778
+      },
+      "actual": {
+        "home": 5,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757769",
+      "date": "2026-01-20",
+      "family": "corners",
+      "latestInputEventDate": "2025-12-10",
+      "mean": {
+        "home": 4.957777777777778,
+        "away": 4.187283950617284,
+        "baselineHome": 5.361111111111111,
+        "baselineAway": 3.935185185185185
+      },
+      "actual": {
+        "home": 4,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757770",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 14.5925641025641,
+        "away": 11.228005698005699,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 11,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757770",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.596951566951567,
+        "away": 4.281908831908831,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 5,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757770",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 4.6484615384615395,
+        "away": 3.977435897435898,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 7,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757771",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 15.465897435897435,
+        "away": 12.566894586894586,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 7,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757771",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.672507122507122,
+        "away": 4.737464387464387,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 2,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757771",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.044017094017095,
+        "away": 4.682991452991454,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 4,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757772",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 15.10145299145299,
+        "away": 11.754672364672366,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 14,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757772",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.114729344729344,
+        "away": 4.277464387464387,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 4,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757772",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 4.726239316239317,
+        "away": 3.9207692307692312,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 5,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757773",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 15.71145299145299,
+        "away": 10.623561253561254,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 21,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757773",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.4102849002849,
+        "away": 3.943019943019942,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 7,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757773",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.814017094017095,
+        "away": 3.5252136752136756,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 15,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757774",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 16.26034188034188,
+        "away": 11.991339031339031,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 14,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757774",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 6.248062678062678,
+        "away": 4.524131054131054,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 4,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757774",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.432905982905984,
+        "away": 3.9741025641025645,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 4,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757775",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 15.975897435897435,
+        "away": 11.412450142450142,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 12,
+        "away": 16
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757775",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 6.023618233618233,
+        "away": 4.109686609686609,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 4,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757775",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 6.107350427350427,
+        "away": 4.334102564102564,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 4,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757776",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 13.829230769230769,
+        "away": 13.645783475783476,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 15,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757776",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.173618233618234,
+        "away": 5.504131054131054,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 4,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757776",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.0829059829059835,
+        "away": 5.014102564102564,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 7,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757777",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 15.138119658119658,
+        "away": 11.61911680911681,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 11,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757777",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.951396011396011,
+        "away": 4.226353276353276,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 4,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757777",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.701794871794872,
+        "away": 4.6318803418803425,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 3,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757778",
+      "date": "2026-01-21",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 14.324786324786324,
+        "away": 13.18022792022792,
+        "baselineHome": 15.435897435897436,
+        "baselineAway": 12.094017094017094
+      },
+      "actual": {
+        "home": 12,
+        "away": 20
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757778",
+      "date": "2026-01-21",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 5.401396011396011,
+        "away": 4.955242165242165,
+        "baselineHome": 5.700854700854701,
+        "baselineAway": 4.572649572649572
+      },
+      "actual": {
+        "home": 2,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757778",
+      "date": "2026-01-21",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-20",
+      "mean": {
+        "home": 4.654017094017094,
+        "away": 4.092991452991454,
+        "baselineHome": 5.230769230769231,
+        "baselineAway": 4.153846153846154
+      },
+      "actual": {
+        "home": 5,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757779",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 12.89891774891775,
+        "away": 12.34911014911015,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 11,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757779",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.616786916786916,
+        "away": 4.5977633477633475,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 4,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757779",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.005844155844156,
+        "away": 4.28032708032708,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 5,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757780",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 15.93982683982684,
+        "away": 11.296584896584898,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 25,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757780",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.349615199615199,
+        "away": 3.9270562770562765,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 11,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757780",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.215440115440116,
+        "away": 3.5187109187109185,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 11,
+        "away": 0
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757781",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 14.603463203463203,
+        "away": 11.087493987493987,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 9,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757781",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.977898027898028,
+        "away": 4.213419913419913,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 2,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757781",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.993722943722944,
+        "away": 3.58032708032708,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 6,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757782",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 16.02164502164502,
+        "away": 11.442544492544492,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 27,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757782",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.530423280423281,
+        "away": 4.576046176046175,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 8,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757782",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.963924963924964,
+        "away": 3.9798220298220293,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 12,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757783",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 15.087301587301589,
+        "away": 11.423352573352574,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 28,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757783",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.617797017797018,
+        "away": 4.54018759018759,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 13,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757783",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.974531024531025,
+        "away": 4.362145262145262,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 10,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757784",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 13.53780663780664,
+        "away": 12.818302068302069,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 15,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757784",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.9981000481000475,
+        "away": 4.183621933621933,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 7,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757784",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.057359307359308,
+        "away": 3.937902837902838,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 4,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757785",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 14.972150072150074,
+        "away": 13.061736411736412,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 22,
+        "away": 16
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757785",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.332443482443482,
+        "away": 5.164430014430014,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 12,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757785",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.076046176046177,
+        "away": 4.411640211640211,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 6,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757786",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 14.513059163059165,
+        "away": 13.085978835978835,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 9,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757786",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.864766714766715,
+        "away": 4.632106782106781,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 1,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757786",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.097258297258298,
+        "away": 4.213155363155363,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 5,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757787",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 15.42770562770563,
+        "away": 12.955675805675806,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 11,
+        "away": 18
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757787",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.20012025012025,
+        "away": 4.903823953823953,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 5,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757787",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.227056277056277,
+        "away": 4.0833573833573835,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 4,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757788",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 13.433766233766235,
+        "away": 12.461736411736412,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 4,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757788",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.91123136123136,
+        "away": 4.873015873015873,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 1,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757788",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.563419913419913,
+        "away": 4.541438191438191,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 0,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757789",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 16.550937950937954,
+        "away": 11.305170755170755,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 38,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757789",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.142544492544491,
+        "away": 4.428571428571428,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 12,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757789",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.9518037518037525,
+        "away": 3.9783068783068782,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 14,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757790",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 15.715584415584416,
+        "away": 11.91022126022126,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 10,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757790",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.055170755170755,
+        "away": 4.438672438672438,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 5,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757790",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.57049062049062,
+        "away": 3.7434583934583934,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 4,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757791",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 16.005988455988458,
+        "away": 13.674867724867724,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 11,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757791",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.6349687349687345,
+        "away": 5.25988455988456,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 5,
+        "away": 0
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757791",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.784126984126984,
+        "away": 4.627801827801827,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 6,
+        "away": 0
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757792",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 14.55901875901876,
+        "away": 11.952645502645503,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 8,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757792",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.946079846079846,
+        "away": 4.459884559884559,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 5,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757792",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.266955266955266,
+        "away": 4.493458393458393,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 4,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757793",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 14.267099567099567,
+        "away": 13.395574795574795,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 13,
+        "away": 17
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757793",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.218302068302068,
+        "away": 5.582611832611832,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 7,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757793",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.457359307359307,
+        "away": 4.262145262145261,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 5,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757794",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 13.895887445887446,
+        "away": 12.724362674362673,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 17,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757794",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.923352573352573,
+        "away": 4.782106782106782,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 8,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757794",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.694227994227994,
+        "away": 3.7419432419432415,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 8,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757795",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 16.941847041847044,
+        "away": 12.414261664261662,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 25,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757795",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.502645502645503,
+        "away": 5.046753246753246,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 7,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757795",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 6.10079365079365,
+        "away": 4.302044252044252,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 5,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757796",
+      "date": "2026-01-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 14.499422799422799,
+        "away": 12.793554593554592,
+        "baselineHome": 15.261904761904763,
+        "baselineAway": 11.936507936507937
+      },
+      "actual": {
+        "home": 8,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757796",
+      "date": "2026-01-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 5.6571909571909575,
+        "away": 4.589177489177489,
+        "baselineHome": 5.579365079365079,
+        "baselineAway": 4.523809523809524
+      },
+      "actual": {
+        "home": 4,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "757796",
+      "date": "2026-01-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-21",
+      "mean": {
+        "home": 4.9326118326118324,
+        "away": 4.0328523328523325,
+        "baselineHome": 5.285714285714286,
+        "baselineAway": 4.087301587301587
+      },
+      "actual": {
+        "home": 0,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858735",
+      "date": "2026-02-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 15.696805555555557,
+        "away": 13.258472222222224,
+        "baselineHome": 15.375,
+        "baselineAway": 11.729166666666666
+      },
+      "actual": {
+        "home": 10,
+        "away": 16
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858735",
+      "date": "2026-02-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 6.030555555555556,
+        "away": 5.227222222222222,
+        "baselineHome": 5.694444444444445,
+        "baselineAway": 4.472222222222222
+      },
+      "actual": {
+        "home": 3,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858735",
+      "date": "2026-02-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.212268518518519,
+        "away": 4.4256018518518525,
+        "baselineHome": 5.381944444444445,
+        "baselineAway": 3.986111111111111
+      },
+      "actual": {
+        "home": 3,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858758",
+      "date": "2026-02-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 14.273472222222221,
+        "away": 14.931805555555554,
+        "baselineHome": 15.375,
+        "baselineAway": 11.729166666666666
+      },
+      "actual": {
+        "home": 7,
+        "away": 30
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858758",
+      "date": "2026-02-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.06888888888889,
+        "away": 5.022222222222222,
+        "baselineHome": 5.694444444444445,
+        "baselineAway": 4.472222222222222
+      },
+      "actual": {
+        "home": 4,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858758",
+      "date": "2026-02-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.253935185185186,
+        "away": 4.780601851851852,
+        "baselineHome": 5.381944444444445,
+        "baselineAway": 3.986111111111111
+      },
+      "actual": {
+        "home": 1,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858759",
+      "date": "2026-02-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 14.95347222222222,
+        "away": 13.021805555555556,
+        "baselineHome": 15.375,
+        "baselineAway": 11.729166666666666
+      },
+      "actual": {
+        "home": 22,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858759",
+      "date": "2026-02-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.567222222222222,
+        "away": 4.942222222222223,
+        "baselineHome": 5.694444444444445,
+        "baselineAway": 4.472222222222222
+      },
+      "actual": {
+        "home": 9,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858759",
+      "date": "2026-02-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.255601851851852,
+        "away": 4.5906018518518525,
+        "baselineHome": 5.381944444444445,
+        "baselineAway": 3.986111111111111
+      },
+      "actual": {
+        "home": 5,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858761",
+      "date": "2026-02-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 14.305138888888889,
+        "away": 11.946805555555555,
+        "baselineHome": 15.375,
+        "baselineAway": 11.729166666666666
+      },
+      "actual": {
+        "home": 9,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858761",
+      "date": "2026-02-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.765555555555556,
+        "away": 4.070555555555556,
+        "baselineHome": 5.694444444444445,
+        "baselineAway": 4.472222222222222
+      },
+      "actual": {
+        "home": 2,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858761",
+      "date": "2026-02-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-01-28",
+      "mean": {
+        "home": 5.132268518518519,
+        "away": 3.860601851851852,
+        "baselineHome": 5.381944444444445,
+        "baselineAway": 3.986111111111111
+      },
+      "actual": {
+        "home": 3,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858734",
+      "date": "2026-02-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 14.227927927927928,
+        "away": 13.665810810810813,
+        "baselineHome": 15.283783783783784,
+        "baselineAway": 11.817567567567568
+      },
+      "actual": {
+        "home": 8,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858734",
+      "date": "2026-02-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 5.120135135135136,
+        "away": 5.1188738738738735,
+        "baselineHome": 5.662162162162162,
+        "baselineAway": 4.506756756756757
+      },
+      "actual": {
+        "home": 6,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858734",
+      "date": "2026-02-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 4.697027027027027,
+        "away": 4.6609909909909915,
+        "baselineHome": 5.3175675675675675,
+        "baselineAway": 4.02027027027027
+      },
+      "actual": {
+        "home": 3,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858736",
+      "date": "2026-02-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 14.416261261261262,
+        "away": 12.789144144144146,
+        "baselineHome": 15.283783783783784,
+        "baselineAway": 11.817567567567568
+      },
+      "actual": {
+        "home": 8,
+        "away": 22
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858736",
+      "date": "2026-02-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 5.451801801801802,
+        "away": 5.1172072072072075,
+        "baselineHome": 5.662162162162162,
+        "baselineAway": 4.506756756756757
+      },
+      "actual": {
+        "home": 2,
+        "away": 14
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858736",
+      "date": "2026-02-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 5.215360360360361,
+        "away": 4.442657657657659,
+        "baselineHome": 5.3175675675675675,
+        "baselineAway": 4.02027027027027
+      },
+      "actual": {
+        "home": 8,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858737",
+      "date": "2026-02-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 14.73626126126126,
+        "away": 11.959144144144146,
+        "baselineHome": 15.283783783783784,
+        "baselineAway": 11.817567567567568
+      },
+      "actual": {
+        "home": 13,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858737",
+      "date": "2026-02-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 5.141801801801802,
+        "away": 4.337207207207207,
+        "baselineHome": 5.662162162162162,
+        "baselineAway": 4.506756756756757
+      },
+      "actual": {
+        "home": 1,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858737",
+      "date": "2026-02-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 4.963693693693693,
+        "away": 4.275990990990991,
+        "baselineHome": 5.3175675675675675,
+        "baselineAway": 4.02027027027027
+      },
+      "actual": {
+        "home": 3,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858760",
+      "date": "2026-02-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 14.929594594594596,
+        "away": 13.544144144144145,
+        "baselineHome": 15.283783783783784,
+        "baselineAway": 11.817567567567568
+      },
+      "actual": {
+        "home": 17,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858760",
+      "date": "2026-02-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 5.631801801801802,
+        "away": 5.292207207207207,
+        "baselineHome": 5.662162162162162,
+        "baselineAway": 4.506756756756757
+      },
+      "actual": {
+        "home": 10,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858760",
+      "date": "2026-02-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-17",
+      "mean": {
+        "home": 4.39036036036036,
+        "away": 4.987657657657659,
+        "baselineHome": 5.3175675675675675,
+        "baselineAway": 4.02027027027027
+      },
+      "actual": {
+        "home": 4,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858764",
+      "date": "2026-02-24",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 15.434166666666666,
+        "away": 11.05706140350877,
+        "baselineHome": 15.18421052631579,
+        "baselineAway": 11.888157894736842
+      },
+      "actual": {
+        "home": 19,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858764",
+      "date": "2026-02-24",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 6.0397807017543865,
+        "away": 4.071710526315789,
+        "baselineHome": 5.6381578947368425,
+        "baselineAway": 4.565789473684211
+      },
+      "actual": {
+        "home": 8,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858764",
+      "date": "2026-02-24",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 5.814736842105264,
+        "away": 3.9217543859649124,
+        "baselineHome": 5.296052631578948,
+        "baselineAway": 4.032894736842105
+      },
+      "actual": {
+        "home": 9,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858766",
+      "date": "2026-02-24",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 17.082500000000003,
+        "away": 11.222061403508771,
+        "baselineHome": 15.18421052631579,
+        "baselineAway": 11.888157894736842
+      },
+      "actual": {
+        "home": 30,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858766",
+      "date": "2026-02-24",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 6.07311403508772,
+        "away": 4.6633771929824555,
+        "baselineHome": 5.6381578947368425,
+        "baselineAway": 4.565789473684211
+      },
+      "actual": {
+        "home": 7,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858766",
+      "date": "2026-02-24",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 5.894736842105264,
+        "away": 3.753421052631579,
+        "baselineHome": 5.296052631578948,
+        "baselineAway": 4.032894736842105
+      },
+      "actual": {
+        "home": 16,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858767",
+      "date": "2026-02-24",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 13.6575,
+        "away": 12.042061403508772,
+        "baselineHome": 15.18421052631579,
+        "baselineAway": 11.888157894736842
+      },
+      "actual": {
+        "home": 7,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858767",
+      "date": "2026-02-24",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 5.203114035087719,
+        "away": 4.328377192982456,
+        "baselineHome": 5.6381578947368425,
+        "baselineAway": 4.565789473684211
+      },
+      "actual": {
+        "home": 1,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858767",
+      "date": "2026-02-24",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 5.064736842105264,
+        "away": 4.126754385964912,
+        "baselineHome": 5.296052631578948,
+        "baselineAway": 4.032894736842105
+      },
+      "actual": {
+        "home": 4,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858768",
+      "date": "2026-02-24",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 16.20916666666667,
+        "away": 11.293728070175437,
+        "baselineHome": 15.18421052631579,
+        "baselineAway": 11.888157894736842
+      },
+      "actual": {
+        "home": 14,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858768",
+      "date": "2026-02-24",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 6.281447368421053,
+        "away": 4.30671052631579,
+        "baselineHome": 5.6381578947368425,
+        "baselineAway": 4.565789473684211
+      },
+      "actual": {
+        "home": 5,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858768",
+      "date": "2026-02-24",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-18",
+      "mean": {
+        "home": 5.954736842105263,
+        "away": 3.363421052631579,
+        "baselineHome": 5.296052631578948,
+        "baselineAway": 4.032894736842105
+      },
+      "actual": {
+        "home": 2,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858762",
+      "date": "2026-02-25",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 15.592606837606837,
+        "away": 11.089273504273505,
+        "baselineHome": 15.243589743589743,
+        "baselineAway": 11.826923076923077
+      },
+      "actual": {
+        "home": 15,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858762",
+      "date": "2026-02-25",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 5.222948717948718,
+        "away": 4.328846153846154,
+        "baselineHome": 5.628205128205129,
+        "baselineAway": 4.564102564102564
+      },
+      "actual": {
+        "home": 9,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858762",
+      "date": "2026-02-25",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 4.962649572649573,
+        "away": 3.9516239316239314,
+        "baselineHome": 5.358974358974359,
+        "baselineAway": 4.051282051282051
+      },
+      "actual": {
+        "home": 5,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858763",
+      "date": "2026-02-25",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 18.12594017094017,
+        "away": 12.244273504273503,
+        "baselineHome": 15.243589743589743,
+        "baselineAway": 11.826923076923077
+      },
+      "actual": {
+        "home": 21,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858763",
+      "date": "2026-02-25",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 6.387948717948718,
+        "away": 4.595512820512821,
+        "baselineHome": 5.628205128205129,
+        "baselineAway": 4.564102564102564
+      },
+      "actual": {
+        "home": 6,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858763",
+      "date": "2026-02-25",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 5.749316239316239,
+        "away": 4.014957264957265,
+        "baselineHome": 5.358974358974359,
+        "baselineAway": 4.051282051282051
+      },
+      "actual": {
+        "home": 8,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858769",
+      "date": "2026-02-25",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 16.594273504273502,
+        "away": 12.43094017094017,
+        "baselineHome": 15.243589743589743,
+        "baselineAway": 11.826923076923077
+      },
+      "actual": {
+        "home": 14,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858769",
+      "date": "2026-02-25",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 5.969615384615385,
+        "away": 4.508846153846154,
+        "baselineHome": 5.628205128205129,
+        "baselineAway": 4.564102564102564
+      },
+      "actual": {
+        "home": 4,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401858769",
+      "date": "2026-02-25",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-24",
+      "mean": {
+        "home": 6.370982905982906,
+        "away": 4.721623931623931,
+        "baselineHome": 5.358974358974359,
+        "baselineAway": 4.051282051282051
+      },
+      "actual": {
+        "home": 4,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862577",
+      "date": "2026-03-10",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 14.27612064036592,
+        "away": 13.496206403659235,
+        "baselineHome": 15.270440251572326,
+        "baselineAway": 11.786163522012579
+      },
+      "actual": {
+        "home": 16,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862577",
+      "date": "2026-03-10",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.885040975795693,
+        "away": 5.08477510958643,
+        "baselineHome": 5.6415094339622645,
+        "baselineAway": 4.553459119496855
+      },
+      "actual": {
+        "home": 4,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862577",
+      "date": "2026-03-10",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.324674099485421,
+        "away": 4.117632933104632,
+        "baselineHome": 5.364779874213837,
+        "baselineAway": 4.050314465408805
+      },
+      "actual": {
+        "home": 9,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862579",
+      "date": "2026-03-10",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 15.623544882790165,
+        "away": 11.712267009719842,
+        "baselineHome": 15.270440251572326,
+        "baselineAway": 11.786163522012579
+      },
+      "actual": {
+        "home": 11,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862579",
+      "date": "2026-03-10",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.821253097007814,
+        "away": 4.555532685344007,
+        "baselineHome": 5.6415094339622645,
+        "baselineAway": 4.553459119496855
+      },
+      "actual": {
+        "home": 7,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862579",
+      "date": "2026-03-10",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.545734705546026,
+        "away": 4.254905660377359,
+        "baselineHome": 5.364779874213837,
+        "baselineAway": 4.050314465408805
+      },
+      "actual": {
+        "home": 4,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862641",
+      "date": "2026-03-10",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 15.229150943396224,
+        "away": 12.750903373356204,
+        "baselineHome": 15.270440251572326,
+        "baselineAway": 11.786163522012579
+      },
+      "actual": {
+        "home": 11,
+        "away": 25
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862641",
+      "date": "2026-03-10",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.4586773394320565,
+        "away": 5.377956927768248,
+        "baselineHome": 5.6415094339622645,
+        "baselineAway": 4.553459119496855
+      },
+      "actual": {
+        "home": 3,
+        "away": 13
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862641",
+      "date": "2026-03-10",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.133310463121783,
+        "away": 3.809148084619783,
+        "baselineHome": 5.364779874213837,
+        "baselineAway": 4.050314465408805
+      },
+      "actual": {
+        "home": 2,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862667",
+      "date": "2026-03-10",
+      "family": "shots",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 14.04430245854774,
+        "away": 13.52196397941681,
+        "baselineHome": 15.270440251572326,
+        "baselineAway": 11.786163522012579
+      },
+      "actual": {
+        "home": 15,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862667",
+      "date": "2026-03-10",
+      "family": "sot",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 5.1973137030684216,
+        "away": 5.263108442919764,
+        "baselineHome": 5.6415094339622645,
+        "baselineAway": 4.553459119496855
+      },
+      "actual": {
+        "home": 4,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862667",
+      "date": "2026-03-10",
+      "family": "corners",
+      "latestInputEventDate": "2026-02-25",
+      "mean": {
+        "home": 4.861492281303602,
+        "away": 5.1515723270440255,
+        "baselineHome": 5.364779874213837,
+        "baselineAway": 4.050314465408805
+      },
+      "actual": {
+        "home": 7,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862578",
+      "date": "2026-03-11",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 13.608908719092769,
+        "away": 13.161563487637107,
+        "baselineHome": 15.220858895705522,
+        "baselineAway": 11.865030674846626
+      },
+      "actual": {
+        "home": 10,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862578",
+      "date": "2026-03-11",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 4.853850158021937,
+        "away": 5.4471472392638045,
+        "baselineHome": 5.613496932515337,
+        "baselineAway": 4.601226993865031
+      },
+      "actual": {
+        "home": 3,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862578",
+      "date": "2026-03-11",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 4.81524725785462,
+        "away": 4.49789273099089,
+        "baselineHome": 5.368098159509202,
+        "baselineAway": 4.0552147239263805
+      },
+      "actual": {
+        "home": 2,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862583",
+      "date": "2026-03-11",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 14.22799962818368,
+        "away": 11.23898773006135,
+        "baselineHome": 15.220858895705522,
+        "baselineAway": 11.865030674846626
+      },
+      "actual": {
+        "home": 10,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862583",
+      "date": "2026-03-11",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 5.358244097415876,
+        "away": 4.560783602900168,
+        "baselineHome": 5.613496932515337,
+        "baselineAway": 4.601226993865031
+      },
+      "actual": {
+        "home": 5,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862583",
+      "date": "2026-03-11",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 4.757974530581893,
+        "away": 4.1125897006878605,
+        "baselineHome": 5.368098159509202,
+        "baselineAway": 4.0552147239263805
+      },
+      "actual": {
+        "home": 4,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862645",
+      "date": "2026-03-11",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 16.181181446365496,
+        "away": 13.2824725785462,
+        "baselineHome": 15.220858895705522,
+        "baselineAway": 11.865030674846626
+      },
+      "actual": {
+        "home": 12,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862645",
+      "date": "2026-03-11",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 5.414001673173453,
+        "away": 5.440329057445623,
+        "baselineHome": 5.613496932515337,
+        "baselineAway": 4.601226993865031
+      },
+      "actual": {
+        "home": 7,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862645",
+      "date": "2026-03-11",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 5.6670654396728,
+        "away": 4.585620003718164,
+        "baselineHome": 5.368098159509202,
+        "baselineAway": 4.0552147239263805
+      },
+      "actual": {
+        "home": 1,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862646",
+      "date": "2026-03-11",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 16.998454173638223,
+        "away": 11.803684699758321,
+        "baselineHome": 15.220858895705522,
+        "baselineAway": 11.865030674846626
+      },
+      "actual": {
+        "home": 9,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862646",
+      "date": "2026-03-11",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 6.119456218627998,
+        "away": 4.579268451385016,
+        "baselineHome": 5.613496932515337,
+        "baselineAway": 4.601226993865031
+      },
+      "actual": {
+        "home": 8,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862646",
+      "date": "2026-03-11",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-10",
+      "mean": {
+        "home": 5.515701803309166,
+        "away": 4.10168060977877,
+        "baselineHome": 5.368098159509202,
+        "baselineAway": 4.0552147239263805
+      },
+      "actual": {
+        "home": 2,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862581",
+      "date": "2026-03-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 15.567121212121211,
+        "away": 11.088384140809291,
+        "baselineHome": 15.10179640718563,
+        "baselineAway": 11.77245508982036
+      },
+      "actual": {
+        "home": 21,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862581",
+      "date": "2026-03-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 6.083291598620939,
+        "away": 4.082351660315732,
+        "baselineHome": 5.616766467065868,
+        "baselineAway": 4.562874251497006
+      },
+      "actual": {
+        "home": 12,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862581",
+      "date": "2026-03-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 5.300993467610234,
+        "away": 3.8498475775721284,
+        "baselineHome": 5.293413173652695,
+        "baselineAway": 4.083832335329341
+      },
+      "actual": {
+        "home": 10,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862647",
+      "date": "2026-03-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 15.33818181818182,
+        "away": 12.199141716566865,
+        "baselineHome": 15.10179640718563,
+        "baselineAway": 11.77245508982036
+      },
+      "actual": {
+        "home": 22,
+        "away": 14
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862647",
+      "date": "2026-03-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 6.351927962257303,
+        "away": 4.843412266376339,
+        "baselineHome": 5.616766467065868,
+        "baselineAway": 4.562874251497006
+      },
+      "actual": {
+        "home": 8,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862647",
+      "date": "2026-03-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 5.276902558519326,
+        "away": 4.209393032117584,
+        "baselineHome": 5.293413173652695,
+        "baselineAway": 4.083832335329341
+      },
+      "actual": {
+        "home": 9,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862648",
+      "date": "2026-03-17",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 14.093030303030302,
+        "away": 14.55308111050626,
+        "baselineHome": 15.10179640718563,
+        "baselineAway": 11.77245508982036
+      },
+      "actual": {
+        "home": 18,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862648",
+      "date": "2026-03-17",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 5.308746144075485,
+        "away": 5.12023044819452,
+        "baselineHome": 5.616766467065868,
+        "baselineAway": 4.562874251497006
+      },
+      "actual": {
+        "home": 9,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862648",
+      "date": "2026-03-17",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-11",
+      "mean": {
+        "home": 5.516144982761749,
+        "away": 4.814544547269098,
+        "baselineHome": 5.293413173652695,
+        "baselineAway": 4.083832335329341
+      },
+      "actual": {
+        "home": 9,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862580",
+      "date": "2026-03-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 14.49432798573975,
+        "away": 12.333139037433154,
+        "baselineHome": 15.194117647058823,
+        "baselineAway": 11.74705882352941
+      },
+      "actual": {
+        "home": 18,
+        "away": 18
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862580",
+      "date": "2026-03-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 5.576251336898396,
+        "away": 4.545023172905526,
+        "baselineHome": 5.688235294117647,
+        "baselineAway": 4.564705882352941
+      },
+      "actual": {
+        "home": 11,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862580",
+      "date": "2026-03-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 5.0742816399286985,
+        "away": 4.690725490196078,
+        "baselineHome": 5.364705882352941,
+        "baselineAway": 4.1117647058823525
+      },
+      "actual": {
+        "home": 7,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862582",
+      "date": "2026-03-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 16.057358288770054,
+        "away": 12.577532976827094,
+        "baselineHome": 15.194117647058823,
+        "baselineAway": 11.74705882352941
+      },
+      "actual": {
+        "home": 18,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862582",
+      "date": "2026-03-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 6.102918003565062,
+        "away": 5.331992869875222,
+        "baselineHome": 5.688235294117647,
+        "baselineAway": 4.564705882352941
+      },
+      "actual": {
+        "home": 13,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862582",
+      "date": "2026-03-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 5.864584670231729,
+        "away": 4.232846702317291,
+        "baselineHome": 5.364705882352941,
+        "baselineAway": 4.1117647058823525
+      },
+      "actual": {
+        "home": 6,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862642",
+      "date": "2026-03-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 15.927358288770053,
+        "away": 11.060866310160428,
+        "baselineHome": 15.194117647058823,
+        "baselineAway": 11.74705882352941
+      },
+      "actual": {
+        "home": 25,
+        "away": 14
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862642",
+      "date": "2026-03-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 6.335796791443851,
+        "away": 3.9095686274509807,
+        "baselineHome": 5.688235294117647,
+        "baselineAway": 4.564705882352941
+      },
+      "actual": {
+        "home": 8,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862642",
+      "date": "2026-03-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 5.125039215686274,
+        "away": 3.6866345811051695,
+        "baselineHome": 5.364705882352941,
+        "baselineAway": 4.1117647058823525
+      },
+      "actual": {
+        "home": 6,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862668",
+      "date": "2026-03-18",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 17.027882352941177,
+        "away": 11.564960784313724,
+        "baselineHome": 15.194117647058823,
+        "baselineAway": 11.74705882352941
+      },
+      "actual": {
+        "home": 32,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862668",
+      "date": "2026-03-18",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 6.382117647058823,
+        "away": 4.559490196078431,
+        "baselineHome": 5.688235294117647,
+        "baselineAway": 4.564705882352941
+      },
+      "actual": {
+        "home": 16,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862668",
+      "date": "2026-03-18",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-17",
+      "mean": {
+        "home": 6.125941176470588,
+        "away": 3.884529411764706,
+        "baselineHome": 5.364705882352941,
+        "baselineAway": 4.1117647058823525
+      },
+      "actual": {
+        "home": 6,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862886",
+      "date": "2026-04-07",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-18",
+      "mean": {
+        "home": 16.209504528039012,
+        "away": 14.096129397422501,
+        "baselineHome": 15.379310344827585,
+        "baselineAway": 11.729885057471265
+      },
+      "actual": {
+        "home": 20,
+        "away": 20
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862886",
+      "date": "2026-04-07",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-18",
+      "mean": {
+        "home": 6.004131835597353,
+        "away": 5.9669845001741555,
+        "baselineHome": 5.833333333333333,
+        "baselineAway": 4.574712643678161
+      },
+      "actual": {
+        "home": 9,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862886",
+      "date": "2026-04-07",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-18",
+      "mean": {
+        "home": 5.523589341692791,
+        "away": 4.610579937304075,
+        "baselineHome": 5.385057471264368,
+        "baselineAway": 4.097701149425287
+      },
+      "actual": {
+        "home": 8,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862888",
+      "date": "2026-04-07",
+      "family": "shots",
+      "latestInputEventDate": "2026-03-18",
+      "mean": {
+        "home": 14.255437129919889,
+        "away": 13.202887495646117,
+        "baselineHome": 15.379310344827585,
+        "baselineAway": 11.729885057471265
+      },
+      "actual": {
+        "home": 11,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862888",
+      "date": "2026-04-07",
+      "family": "sot",
+      "latestInputEventDate": "2026-03-18",
+      "mean": {
+        "home": 5.386480320445838,
+        "away": 5.370508533611982,
+        "baselineHome": 5.833333333333333,
+        "baselineAway": 4.574712643678161
+      },
+      "actual": {
+        "home": 5,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862888",
+      "date": "2026-04-07",
+      "family": "corners",
+      "latestInputEventDate": "2026-03-18",
+      "mean": {
+        "home": 4.348416927899686,
+        "away": 4.695893416927899,
+        "baselineHome": 5.385057471264368,
+        "baselineAway": 4.097701149425287
+      },
+      "actual": {
+        "home": 3,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862885",
+      "date": "2026-04-08",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-07",
+      "mean": {
+        "home": 15.910222968319559,
+        "away": 13.259396522038568,
+        "baselineHome": 15.380681818181818,
+        "baselineAway": 11.755681818181818
+      },
+      "actual": {
+        "home": 18,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862885",
+      "date": "2026-04-08",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-07",
+      "mean": {
+        "home": 5.977673037190083,
+        "away": 5.537276170798898,
+        "baselineHome": 5.846590909090909,
+        "baselineAway": 4.590909090909091
+      },
+      "actual": {
+        "home": 6,
+        "away": 0
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862885",
+      "date": "2026-04-08",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-07",
+      "mean": {
+        "home": 5.448949724517906,
+        "away": 4.572865013774105,
+        "baselineHome": 5.386363636363637,
+        "baselineAway": 4.136363636363637
+      },
+      "actual": {
+        "home": 3,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862887",
+      "date": "2026-04-08",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-07",
+      "mean": {
+        "home": 16.10248364325069,
+        "away": 12.30671918044077,
+        "baselineHome": 15.380681818181818,
+        "baselineAway": 11.755681818181818
+      },
+      "actual": {
+        "home": 18,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862887",
+      "date": "2026-04-08",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-07",
+      "mean": {
+        "home": 6.765233298898071,
+        "away": 4.782696280991736,
+        "baselineHome": 5.846590909090909,
+        "baselineAway": 4.590909090909091
+      },
+      "actual": {
+        "home": 7,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862887",
+      "date": "2026-04-08",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-07",
+      "mean": {
+        "home": 5.54956955922865,
+        "away": 4.629063360881544,
+        "baselineHome": 5.386363636363637,
+        "baselineAway": 4.136363636363637
+      },
+      "actual": {
+        "home": 7,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862889",
+      "date": "2026-04-14",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-08",
+      "mean": {
+        "home": 17.255358358869596,
+        "away": 14.167794518215867,
+        "baselineHome": 15.410112359550562,
+        "baselineAway": 11.668539325842696
+      },
+      "actual": {
+        "home": 21,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862889",
+      "date": "2026-04-14",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-08",
+      "mean": {
+        "home": 6.69316479400749,
+        "away": 5.108248212461696,
+        "baselineHome": 5.853932584269663,
+        "baselineAway": 4.556179775280899
+      },
+      "actual": {
+        "home": 5,
+        "away": 6
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862889",
+      "date": "2026-04-14",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-08",
+      "mean": {
+        "home": 5.7513491658154585,
+        "away": 4.749072182499148,
+        "baselineHome": 5.382022471910112,
+        "baselineAway": 4.101123595505618
+      },
+      "actual": {
+        "home": 8,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862892",
+      "date": "2026-04-14",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-08",
+      "mean": {
+        "home": 14.995539666326184,
+        "away": 13.11780303030303,
+        "baselineHome": 15.410112359550562,
+        "baselineAway": 11.668539325842696
+      },
+      "actual": {
+        "home": 15,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862892",
+      "date": "2026-04-14",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-08",
+      "mean": {
+        "home": 5.97867722165475,
+        "away": 5.246382362955397,
+        "baselineHome": 5.853932584269663,
+        "baselineAway": 4.556179775280899
+      },
+      "actual": {
+        "home": 5,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862892",
+      "date": "2026-04-14",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-08",
+      "mean": {
+        "home": 5.514006639427987,
+        "away": 3.915819713993871,
+        "baselineHome": 5.382022471910112,
+        "baselineAway": 4.101123595505618
+      },
+      "actual": {
+        "home": 2,
+        "away": 4
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862890",
+      "date": "2026-04-15",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-14",
+      "mean": {
+        "home": 15.844259259259259,
+        "away": 10.06547138047138,
+        "baselineHome": 15.438888888888888,
+        "baselineAway": 11.688888888888888
+      },
+      "actual": {
+        "home": 15,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862890",
+      "date": "2026-04-15",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-14",
+      "mean": {
+        "home": 6.622138047138046,
+        "away": 3.764259259259259,
+        "baselineHome": 5.844444444444444,
+        "baselineAway": 4.583333333333333
+      },
+      "actual": {
+        "home": 1,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862890",
+      "date": "2026-04-15",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-14",
+      "mean": {
+        "home": 5.754646464646465,
+        "away": 3.8013131313131314,
+        "baselineHome": 5.377777777777778,
+        "baselineAway": 4.088888888888889
+      },
+      "actual": {
+        "home": 8,
+        "away": 3
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862891",
+      "date": "2026-04-15",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-14",
+      "mean": {
+        "home": 16.916822390572392,
+        "away": 12.497213804713803,
+        "baselineHome": 15.438888888888888,
+        "baselineAway": 11.688888888888888
+      },
+      "actual": {
+        "home": 21,
+        "away": 12
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862891",
+      "date": "2026-04-15",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-14",
+      "mean": {
+        "home": 6.633703703703704,
+        "away": 5.003463804713805,
+        "baselineHome": 5.844444444444444,
+        "baselineAway": 4.583333333333333
+      },
+      "actual": {
+        "home": 9,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862891",
+      "date": "2026-04-15",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-14",
+      "mean": {
+        "home": 5.246363636363636,
+        "away": 4.176010101010101,
+        "baselineHome": 5.377777777777778,
+        "baselineAway": 4.088888888888889
+      },
+      "actual": {
+        "home": 9,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862893",
+      "date": "2026-04-28",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-15",
+      "mean": {
+        "home": 16.58010355029586,
+        "away": 13.491571569456184,
+        "baselineHome": 15.467032967032967,
+        "baselineAway": 11.67032967032967
+      },
+      "actual": {
+        "home": 12,
+        "away": 10
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862893",
+      "date": "2026-04-28",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-15",
+      "mean": {
+        "home": 6.491955480417019,
+        "away": 5.686932938856017,
+        "baselineHome": 5.835164835164835,
+        "baselineAway": 4.565934065934066
+      },
+      "actual": {
+        "home": 5,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862893",
+      "date": "2026-04-28",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-15",
+      "mean": {
+        "home": 5.319332910679065,
+        "away": 4.320650183150184,
+        "baselineHome": 5.412087912087912,
+        "baselineAway": 4.071428571428571
+      },
+      "actual": {
+        "home": 2,
+        "away": 5
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862894",
+      "date": "2026-04-29",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-28",
+      "mean": {
+        "home": 14.974161062070898,
+        "away": 12.471402550091074,
+        "baselineHome": 15.448087431693988,
+        "baselineAway": 11.66120218579235
+      },
+      "actual": {
+        "home": 18,
+        "away": 11
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862894",
+      "date": "2026-04-29",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-28",
+      "mean": {
+        "home": 5.632990051842511,
+        "away": 5.4196598710942965,
+        "baselineHome": 5.830601092896175,
+        "baselineAway": 4.584699453551913
+      },
+      "actual": {
+        "home": 4,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862894",
+      "date": "2026-04-29",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-28",
+      "mean": {
+        "home": 4.948924618186913,
+        "away": 4.460620708981365,
+        "baselineHome": 5.39344262295082,
+        "baselineAway": 4.076502732240437
+      },
+      "actual": {
+        "home": 6,
+        "away": 1
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862896",
+      "date": "2026-05-05",
+      "family": "shots",
+      "latestInputEventDate": "2026-04-29",
+      "mean": {
+        "home": 16.033511008918616,
+        "away": 11.851801142697884,
+        "baselineHome": 15.46195652173913,
+        "baselineAway": 11.657608695652174
+      },
+      "actual": {
+        "home": 13,
+        "away": 9
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862896",
+      "date": "2026-05-05",
+      "family": "sot",
+      "latestInputEventDate": "2026-04-29",
+      "mean": {
+        "home": 6.365834030100334,
+        "away": 4.22405588071349,
+        "baselineHome": 5.820652173913044,
+        "baselineAway": 4.570652173913044
+      },
+      "actual": {
+        "home": 2,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862896",
+      "date": "2026-05-05",
+      "family": "corners",
+      "latestInputEventDate": "2026-04-29",
+      "mean": {
+        "home": 5.8592774526198435,
+        "away": 4.394185479375697,
+        "baselineHome": 5.396739130434782,
+        "baselineAway": 4.059782608695652
+      },
+      "actual": {
+        "home": 5,
+        "away": 2
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862895",
+      "date": "2026-05-06",
+      "family": "shots",
+      "latestInputEventDate": "2026-05-05",
+      "mean": {
+        "home": 16.38000866250866,
+        "away": 13.745701663201663,
+        "baselineHome": 15.448648648648648,
+        "baselineAway": 11.643243243243242
+      },
+      "actual": {
+        "home": 18,
+        "away": 15
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862895",
+      "date": "2026-05-06",
+      "family": "sot",
+      "latestInputEventDate": "2026-05-05",
+      "mean": {
+        "home": 6.284584199584199,
+        "away": 5.153484060984061,
+        "baselineHome": 5.8,
+        "baselineAway": 4.556756756756757
+      },
+      "actual": {
+        "home": 6,
+        "away": 7
+      },
+      "featureAvailabilityVerified": false
+    },
+    {
+      "fixtureId": "401862895",
+      "date": "2026-05-06",
+      "family": "corners",
+      "latestInputEventDate": "2026-05-05",
+      "mean": {
+        "home": 5.5262751212751215,
+        "away": 4.218007623007623,
+        "baselineHome": 5.394594594594595,
+        "baselineAway": 4.048648648648649
+      },
+      "actual": {
+        "home": 1,
+        "away": 8
+      },
+      "featureAvailabilityVerified": false
+    }
+  ]
+}

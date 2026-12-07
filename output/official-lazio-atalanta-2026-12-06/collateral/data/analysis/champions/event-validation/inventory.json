@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-04T15:57:28.798Z",
+  "inputs": {
+    "data/normalized/uefa-europe-history-2023-26.json": "0817482042ba8bf3a522185aee52c580f3f21be79cec4daf83a7a2bae79c1e0e",
+    "data/normalized/champions-pilot-volume-backtest.json": "0ea2e91fa180ee28e7395ac197fbb2af848e55d7e4a487b1e5db595dd9ef809b",
+    "data/generated/uefa-1x2-backtest.json": "cad68a9375ddca9090c4b7b5a9482e47915ce1a8fb72e66bbc64a753b58265f0",
+    "data/analysis/champions/model-calibration-audit-2026-10-11.json": "0d3469fbb9236201d868216c2a7aebdffc0b7adae37e8047e6e87e1702f63209"
+  },
+  "historicalResultMatches": 1469,
+  "championsHistoryMatches": 503,
+  "historicalUclTeamStatMatches": 189,
+  "historicalUclRegulationMatches": 186,
+  "historicalUclCompleteCounts": 186,
+  "finishedFixtures": 63,
+  "teamCountActuals": {
+    "shots": 126,
+    "sot": 126,
+    "corners": 124
+  },
+  "exactPlayerActuals": 62,
+  "priorStrictPlayerAuditObservations": 30,
+  "historicalSnapshots": [
+    {
+      "path": "data/normalized/champions-pilot-predictions-2026-27.json",
+      "versions": 14,
+      "fixtures": 18,
+      "prematchFixtures": 18,
+      "originalResultEventProbabilities": 90,
+      "scope": "LEGACY_MODEL_ONLY_NOT_MD3_VALIDATION",
+      "proof": "GIT_COMMITTER_TIMESTAMP_AND_SERIALIZED_GENERATION_TIME"
+    },
+    {
+      "path": "data/normalized/champions-pilot-predictions-md02-2026-27.json",
+      "versions": 1,
+      "fixtures": 18,
+      "prematchFixtures": 18,
+      "originalResultEventProbabilities": 90,
+      "scope": "LEGACY_MODEL_ONLY_NOT_MD3_VALIDATION",
+      "proof": "GIT_COMMITTER_TIMESTAMP_AND_SERIALIZED_GENERATION_TIME"
+    },
+    {
+      "path": "data/normalized/champions-player-markets-md01-2026-27.json",
+      "versions": 11,
+      "fixtures": 18,
+      "prematchFixtures": 18,
+      "originalResultEventProbabilities": 0,
+      "scope": "LEGACY_MODEL_ONLY_NOT_MD3_VALIDATION",
+      "proof": "GIT_COMMITTER_TIMESTAMP_AND_SERIALIZED_GENERATION_TIME"
+    }
+  ],
+  "historicalDiagnostics": {
+    "legacy:03876aead034930963817fee239491bb6517b22133f3c35d3b00732b2b51e6cb": {
+      "independentFixtures": 18,
+      "probabilityObservations": 90,
+      "brier": 0.13114402222222224,
+      "ece": 0.15433333333333338,
+      "logLoss": 0.42786952849009846,
+      "status": "DIAGNOSTIC_ONLY_NO_MD3_TRANSFER",
+      "events": {
+        "1": {
+          "n": 18,
+          "brier": 0.1507033333333333,
+          "ece": 0.2561111111111111
+        },
+        "2": {
+          "n": 18,
+          "brier": 0.1286142222222222,
+          "ece": 0.2011111111111111
+        },
+        "X": {
+          "n": 18,
+          "brier": 0.097085,
+          "ece": 0.0798888888888889
+        },
+        "1X": {
+          "n": 18,
+          "brier": 0.12861422222222224,
+          "ece": 0.20111111111111113
+        },
+        "X2": {
+          "n": 18,
+          "brier": 0.15070333333333333,
+          "ece": 0.25611111111111107
+        }
+      }
+    },
+    "legacy:257778275e87c7340394946fbb18dcd2ee2aa724dfbad30ffdc445b5cf2870b4": {
+      "independentFixtures": 18,
+      "probabilityObservations": 90,
+      "brier": 0.16982146666666664,
+      "ece": 0.12406666666666669,
+      "logLoss": 0.5162435780382053,
+      "status": "DIAGNOSTIC_ONLY_NO_MD3_TRANSFER",
+      "events": {
+        "1": {
+          "n": 18,
+          "brier": 0.19170322222222225,
+          "ece": 0.25022222222222223
+        },
+        "2": {
+          "n": 18,
+          "brier": 0.19635566666666668,
+          "ece": 0.12844444444444442
+        },
+        "X": {
+          "n": 18,
+          "brier": 0.07298955555555557,
+          "ece": 0.1312222222222222
+        },
+        "1X": {
+          "n": 18,
+          "brier": 0.19635566666666668,
+          "ece": 0.17288888888888887
+        },
+        "X2": {
+          "n": 18,
+          "brier": 0.19170322222222225,
+          "ece": 0.25022222222222223
+        }
+      }
+    }
+  },
+  "freeze": null,
+  "latestSnapshots": [
+    {
+      "fixtureId": "ucl-2026-27-md03-01",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T16:45:00.000Z",
+      "events": 101,
+      "players": 72
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-02",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T16:45:00.000Z",
+      "events": 5,
+      "players": 49
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-03",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 92,
+      "players": 48
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-04",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 206,
+      "players": 80
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-05",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 191,
+      "players": 74
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-06",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 193,
+      "players": 46
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-07",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 209,
+      "players": 48
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-08",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 202,
+      "players": 50
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-09",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-20T19:00:00.000Z",
+      "events": 205,
+      "players": 51
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-10",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T16:45:00.000Z",
+      "events": 97,
+      "players": 47
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-11",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T16:45:00.000Z",
+      "events": 147,
+      "players": 54
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-12",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 195,
+      "players": 87
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-13",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 120,
+      "players": 70
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-14",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 151,
+      "players": 76
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-15",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 144,
+      "players": 50
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-16",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 164,
+      "players": 60
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-17",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 197,
+      "players": 87
+    },
+    {
+      "fixtureId": "ucl-2026-27-md03-18",
+      "capturedAt": "2026-10-20T14:49:50.524Z",
+      "kickoffAt": "2026-10-21T19:00:00.000Z",
+      "events": 184,
+      "players": 54
+    }
+  ],
+  "eligibleTestObservations": 88,
+  "pendingObservations": 2338,
+  "quarantined": [
+    {
+      "eventId": "401858765",
+      "reason": "EXTRA_TIME_OR_PENALTIES_EXCLUDED_FROM_REGULATION_COUNTS",
+      "status": "STATUS_FINAL_AET"
+    },
+    {
+      "eventId": "401862584",
+      "reason": "EXTRA_TIME_OR_PENALTIES_EXCLUDED_FROM_REGULATION_COUNTS",
+      "status": "STATUS_FINAL_AET"
+    },
+    {
+      "eventId": "401862897",
+      "reason": "EXTRA_TIME_OR_PENALTIES_EXCLUDED_FROM_REGULATION_COUNTS",
+      "status": "STATUS_FINAL_PEN"
+    }
+  ],
+  "approvalCount": 0
+}
