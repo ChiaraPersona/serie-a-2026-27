@@ -39,8 +39,15 @@ export async function mountChampionsReading({fixture,prediction,probableFixture,
      context.groups.get('aspettativa').lastElementChild.replaceChildren(...draft.querySelector('.rd-section-content').childNodes);
    }
    if(fixture.matchday===6){
-     const [{playerStatisticsMarkup},data]=await Promise.all([import('./champions-player-statistics.mjs?v=20261208-player-stats'),readArtifact('data/generated/champions-player-statistics.json')]);
+     const [{playerStatisticsMarkup},data]=await Promise.all([import('./champions-player-statistics.mjs?v=20261208-official-tabs'),readArtifact('data/generated/champions-player-statistics.json')]);
      context.groups.get('giocatori').lastElementChild.innerHTML=playerStatisticsMarkup({fixture,prediction,lineups:prepared.evidence.lineups,data,history:playerMatchHistory,individuals:probableFixture});
+     const statistics=context.groups.get('giocatori').lastElementChild;
+     statistics.addEventListener('click',event=>{
+       const button=event.target.closest('[data-player-lineup-filter]');if(!button)return;
+       const active=button.dataset.playerLineupFilter;
+       statistics.querySelectorAll('[data-player-card]').forEach(row=>row.hidden=row.dataset.playerLineup!==active);
+       statistics.querySelectorAll('[data-player-lineup-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+     });
    }
    if(probableMarkup&&fixture.matchday!==6){
      const draft=document.createElement('div');draft.innerHTML=probableMarkup;

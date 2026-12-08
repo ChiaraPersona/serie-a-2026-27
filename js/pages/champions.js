@@ -516,7 +516,7 @@ export function createPage(deps){
       const shared=await load('../generated/champions-shared-scenarios.json');
       const prediction=shared.fixtures.find(f=>f.fixtureId===requestedMatchId);
       if(prediction){
-        const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-player-stats');
+        const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-official-tabs');
         const playerMatchHistory=loadGenerated?await loadGenerated('champions-player-match-history.json'):null;
         let probableFixture,probableMarkup;
         if([4,5,6].includes(requestedCalendarFixture.matchday)){
