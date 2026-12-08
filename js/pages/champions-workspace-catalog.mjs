@@ -27,7 +27,7 @@ export async function loadChampionsWorkspace(load,matchday){
   const calendar=await load('champions-league-2026-27.json');
   const fixtures=calendar.fixtures.filter(f=>f.matchday===matchday).map(f=>({...f,readingUrl:`champions-league.html?match=${f.id}`}));
   let source,all=[],teamForecasts=null;
-  if([4,5].includes(matchday)){
+  if([4,5,6].includes(matchday)){
     source=await load(`schedina-champions-md${String(matchday).padStart(2,'0')}.json`);
     const ids=new Set(source.scope);
     const covered=fixtures.filter(f=>ids.has(f.id));
