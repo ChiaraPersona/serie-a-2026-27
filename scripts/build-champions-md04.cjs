@@ -23,7 +23,11 @@ const write=(p,v)=>{
 };
 const dayIndex=process.argv.indexOf('--matchday');
 const matchday=dayIndex<0?4:Number(process.argv[dayIndex+1]);
-assert([4,5].includes(matchday),'Supported matchdays: 4, 5');
+assert([4,5,6].includes(matchday),'Supported matchdays: 4, 5, 6');
+const retrospective=process.argv.includes('--retrospective-prematch');
+const cutoffIndex=process.argv.indexOf('--as-of');
+assert(!retrospective||(matchday===6&&cutoffIndex>=0),'Retrospective reconstruction requires MD6 and explicit cutoff');
+assert(cutoffIndex<0||retrospective,'Historical cutoff requires explicit retrospective reconstruction');
 const md='md'+String(matchday).padStart(2,'0');
 const officialMode=process.argv.includes('--official');
 const lineupPath=officialMode?`data/sources/champions-official-formations-${md}-2026-27.json`:`data/sources/champions-probable-formations-${md}-2026-27.json`;
@@ -118,7 +122,13 @@ const {buildTeamCatalog:sharedTeamCatalog}=require('./champions/team-result-cata
 const buildTeamCatalog=(scenarios,odds)=>sharedTeamCatalog(scenarios,odds,matchday);
 
 async function build(){
- const asOf=new Date().toISOString(),calendar=read('data/normalized/champions-league-2026-27.json'),lineups=read(lineupPath),odds=read(oddsPath);
+ const reconstructedAt=new Date().toISOString(),asOf=retrospective?process.argv[cutoffIndex+1]:reconstructedAt,calendar=read('data/normalized/champions-league-2026-27.json'),lineups=read(lineupPath),odds=read(oddsPath);
+ if(retrospective){
+  assert.equal(asOf,'2026-12-08T00:00:00.000Z','Use the frozen pre-MD6 cutoff');
+  for(const p of ['data/normalized/champions-player-stats-2026-27.json','data/sources/champions-pilot-match-stats-2025-27.json']){const input=read(p);assert(input.asOf<asOf.slice(0,10),p+' after cutoff');}
+  for(const e of odds.events.filter(e=>e.canonicalMatchId?.includes('-md06-')))assert(e.retrievedAt<=asOf,'Odds after cutoff');
+  calendar.fixtures=calendar.fixtures.map(f=>f.matchday===6?{id:f.id,matchday:f.matchday,homeTeam:f.homeTeam,awayTeam:f.awayTeam,date:f.date,kickoff:f.kickoff,status:'scheduled',refereeAssignment:f.refereeAssignment}:f);
+ }
  const dateIndex=process.argv.indexOf('--date'),scopeDate=dateIndex<0?null:process.argv[dateIndex+1];
  const saved=(scopeDate||officialMode||process.argv.includes('--fixtures'))&&fs.existsSync(path.join(root,catalogPath))?{catalog:read(catalogPath),individuals:read(individualPath),database:read(databasePath),archive:read(`data/technical-archive/champions-${md}/excluded-player-quotes.json`)}:null;
  if(scopeDate)lineups.teams=lineups.teams.filter(t=>calendar.fixtures.some(f=>f.id===t.fixtureId&&f.date===scopeDate));
@@ -201,6 +211,11 @@ async function build(){
   const selected=out.marketCatalog.matches.flatMap(m=>m.selections).filter(l=>l.suggestionAnalysis?.suggested);
   out.summary={fixtures:out.scope.length,selections:selected.length,teamSelections:selected.filter(l=>l.marketScope!=='player').length,playerSelections:selected.filter(l=>l.marketScope==='player').length,approvedSelections:selected.filter(l=>l.qualifiedSelection).length};
  }
+ if(retrospective){
+  const reconstruction={status:'RETROSPECTIVE_PREMATCH_RECONSTRUCTION',reconstructedAt,evidenceCutoff:asOf,liveInformationUsed:false,originalPrematchPublication:false,lineupAssumptions:'DATED_PRIOR_XI_REFERENCE'};
+  out.reconstruction=reconstruction;out.generatedAt=reconstructedAt;individuals.reconstruction=reconstruction;
+  for(const f of scenarios.fixtures)f.reconstruction=reconstruction;
+ }
  write(databasePath,database);write(individualPath,individuals);out.individualInput.sha256=hash(individualPath);
  if(matchday===4)require('./champions/md04-user-publication-exceptions.cjs').applyUserPublicationExceptions(out,odds,read('data/normalized/official-starter-registry.json'),ids);
  await require('./champions/md04-team-volume-markets.cjs').addTeamVolumeMarkets(out,odds,{fixtureIds:ids,asOf});
@@ -212,5 +227,5 @@ async function build(){
  console.log(JSON.stringify({summary:out.summary,coverage:out.coverage,unquotedExcluded:excludedQuotes.length}));
  return out;
 }
-if(require.main===module)(process.argv.includes('--public-odds-only')||process.argv.includes('--result-policy-only')?refreshPublicOddsMinimum():build()).then(()=>require('./champions-market-prospective.cjs').run({capture:true,matchday})).catch(e=>{console.error(e);process.exitCode=1;});
+if(require.main===module)(process.argv.includes('--public-odds-only')||process.argv.includes('--result-policy-only')?refreshPublicOddsMinimum():build()).then(()=>{if(!retrospective)return require('./champions-market-prospective.cjs').run({capture:true,matchday});}).catch(e=>{console.error(e);process.exitCode=1;});
 module.exports={build,buildDatabase,buildIndividuals,buildTeamCatalog};

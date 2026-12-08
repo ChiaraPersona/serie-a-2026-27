@@ -13,10 +13,12 @@ const directories = ['assets/', 'css/', 'js/', 'statistiche-squadra/',
   'data/generated/', 'data/normalized/', 'data/sources/', 'data/teams/', 'data/derived/',
   'data/predictions/', 'data/players/', 'data/champions-2026-27/'];
 const rootFiles = new Set(['.nojekyll', 'sw.js', 'manifest.webmanifest', 'CNAME', 'robots.txt', 'sitemap.xml', 'data/team-objectives.json']);
-const requiredRuntimeProjections = ['personale.html','personal-panel.html','js/personal-page.js','js/personal/api.js','js/personal/panel.js','js/personal/app.js','js/personal/pitch.js','js/personal/analysis-view.js','css/personal-panel.css','css/personal-theme.css','data/generated/personal-fixtures.json','js/services/archive-json.js','js/services/reading-shared.js','js/pages/champions-team-data.mjs','data/generated/home-ui.json',...Array.from({length:38},(_,i)=>`data/generated/matches/md${String(i+1).padStart(2,'0')}.json`)];
+const requiredRuntimeProjections = ['js/pages/reading-detail/champions-player-statistics.mjs','data/generated/champions-player-statistics.json','data/normalized/champions-md06-probable-individuals-2026-27.json','personale.html','personal-panel.html','js/personal-page.js','js/personal/api.js','js/personal/panel.js','js/personal/app.js','js/personal/pitch.js','js/personal/analysis-view.js','css/personal-panel.css','css/personal-theme.css','data/generated/personal-fixtures.json','js/services/archive-json.js','js/services/reading-shared.js','js/pages/champions-team-data.mjs','data/generated/home-ui.json',...Array.from({length:38},(_,i)=>`data/generated/matches/md${String(i+1).padStart(2,'0')}.json`)];
 // Browser MD3 uses the compiled Schedina UI or fixture projections. These
 // originals remain compiler inputs; literal names also address embedded datasets.
 const projectionInternalFiles=new Set([
+ 'data/normalized/champions-md06-player-database-2026-27.json',
+ 'data/sources/champions-probable-formations-md06-2026-27.json',
  'data/normalized/champions-md03-player-database-2026-27.json',
  'data/normalized/champions-player-history-context-2025-26.json',
  'data/normalized/champions-md03-preliminary-2026-27.json',

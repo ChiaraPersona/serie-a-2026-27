@@ -516,12 +516,13 @@ export function createPage(deps){
       const shared=await load('../generated/champions-shared-scenarios.json');
       const prediction=shared.fixtures.find(f=>f.fixtureId===requestedMatchId);
       if(prediction){
-        const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-md6');
+        const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-player-stats');
         const playerMatchHistory=loadGenerated?await loadGenerated('champions-player-match-history.json'):null;
         let probableFixture,probableMarkup;
-        if([4,5].includes(requestedCalendarFixture.matchday)){
+        if([4,5,6].includes(requestedCalendarFixture.matchday)){
           const individuals=await load(`champions-md${String(requestedCalendarFixture.matchday).padStart(2,'0')}-probable-individuals-2026-27.json`);
           probableFixture=individuals.fixtures.find(f=>f.fixtureId===requestedMatchId);
+          if(probableFixture&&individuals.reconstruction)probableFixture={...probableFixture,reconstruction:individuals.reconstruction};
           if(probableFixture){
             const {md3ProbableMarkup}=await import('./champions-md3-probable.mjs?v=20261208-md6');
             probableMarkup=md3ProbableMarkup(probableFixture);
@@ -538,7 +539,7 @@ export function createPage(deps){
       const sevenOfficial=await loadDerived('champions-md03/official-individuals-seven-v2-2026-10-20.json');
       const todayOfficial=await loadDerived('champions-md03/official-individuals-2026-10-21.json');
       const probableFixture=todayOfficial.fixtures.find(f=>f.fixtureId===requestedMatchId)||sevenOfficial.fixtures.find(f=>f.fixtureId===requestedMatchId)||officialProbables.fixtures.find(f=>f.fixtureId===requestedMatchId)||probables.fixtures.find(f=>f.fixtureId===requestedMatchId);
-      const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-md6');
+      const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-player-stats');
       const playerMatchHistory=loadGenerated?await loadGenerated('champions-player-match-history.json'):null;
       await mountChampionsReading({fixture:requestedCalendarFixture,prediction:fixture.forecast,profile,probableFixture,playerMatchHistory,branding,analysis:{matches:data.fixtures,styles:styleProfiles,attackChannels,history:h2h.fixtures.find(f=>f.fixtureId===requestedMatchId),squads},refereeMarkup:md3RefereeMarkup(requestedCalendarFixture,profile,branding),probableMarkup:md3ProbableMarkup(probableFixture),extend:({shell})=>appendSharedSchedina(3,requestedMatchId,shell)});
       return;

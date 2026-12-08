@@ -38,7 +38,11 @@ export async function mountChampionsReading({fixture,prediction,probableFixture,
      const draft=document.createElement('div');draft.innerHTML=expectation;
      context.groups.get('aspettativa').lastElementChild.replaceChildren(...draft.querySelector('.rd-section-content').childNodes);
    }
-   if(probableMarkup){
+   if(fixture.matchday===6){
+     const [{playerStatisticsMarkup},data]=await Promise.all([import('./champions-player-statistics.mjs?v=20261208-player-stats'),readArtifact('data/generated/champions-player-statistics.json')]);
+     context.groups.get('giocatori').lastElementChild.innerHTML=playerStatisticsMarkup({fixture,prediction,lineups:prepared.evidence.lineups,data,history:playerMatchHistory,individuals:probableFixture});
+   }
+   if(probableMarkup&&fixture.matchday!==6){
      const draft=document.createElement('div');draft.innerHTML=probableMarkup;
      const content=context.groups.get('giocatori').lastElementChild;
      // Retain every MD3 projection, availability notice and expandable statistic.

@@ -31,7 +31,7 @@ export function createDataService(release,{deduplicate=false}={}){
       if(name==='matches.json'||name==='champions-league-2026-27.json'||name==='coppa-italia-2026-27.json')return data;
       // Descriptive lineup projections include official substitutes. Operational
       // contracts are loaded separately and continue through the starter policy.
-      if(/^champions-md0[45]-probable-individuals-2026-27\.json$/.test(name))return data;
+      if(/^champions-md0[456]-probable-individuals-2026-27\.json$/.test(name))return data;
       if(name==='schedina-champions-md03-ui.json')return {...globalThis.officialStarterPolicy.filter({...data,fixtures:[]}),fixtures:data.fixtures};
       // Cup fixture reports include the observed substitutes used to settle DUO.
       // Filter operational contracts, while retaining the complete match evidence.

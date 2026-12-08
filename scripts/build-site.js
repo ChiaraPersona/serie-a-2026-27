@@ -42,7 +42,7 @@ const leaderboardVersion = "20261013-md06-results-v1";
 const bettingVersion = "20261203-coppa-archive-performance-v1";
 const readingVersion = "20261204-hide-coppa-readings-v1";
 const cupVersion = "20261203-coppa-juventus-result-v1";
-const championsVersion = "20261130-champions-current-data";
+const championsVersion = "20261208-champions-player-statistics";
 const headToHeadPath = path.join(root, "data/generated/head-to-head/first-leg-2026-27.json");
 if (!teamPagesOnly && !presentationOnly && fs.existsSync(headToHeadPath)) {
   const headToHead = JSON.parse(fs.readFileSync(headToHeadPath, "utf8"));
@@ -76,10 +76,14 @@ if (renderedPages.some(([,id]) => id === 'readings')) {
 }
 if (renderedPages.some(([,id]) => id === 'champions')) {
   const bookingScopeIndex=process.argv.indexOf('--booking-fixtures');
-  require('./build-champions-booking-hypotheses.cjs').build({fixtureIds:bookingScopeIndex<0?null:process.argv[bookingScopeIndex+1].split(',')});
+  const retrospectivePrematch=process.argv.includes('--retrospective-prematch');
+  if(retrospectivePrematch&&(process.argv[process.argv.indexOf('--matchday')+1]!=='6'||process.env.MODEL_PROSPECTIVE_DISABLED!=='1'))throw Error('MD6 reconstruction requires matchday 6 and MODEL_PROSPECTIVE_DISABLED=1');
+  const bookings=require('./build-champions-booking-hypotheses.cjs').build({fixtureIds:bookingScopeIndex<0?null:process.argv[bookingScopeIndex+1].split(','),...(retrospectivePrematch?{matchday:6,asOf:'2026-12-08T00:00:00.000Z'}:{})});
+  if(retrospectivePrematch){bookings.generatedAt=new Date().toISOString();bookings.reconstruction=JSON.parse(fs.readFileSync(path.join(root,'data/normalized/schedina-champions-md06.json'),'utf8')).reconstruction;fs.writeFileSync(path.join(root,'data/generated/champions-booking-hypotheses.json'),JSON.stringify(bookings,null,2)+'\n');}
   require('./build-champions-team-history.cjs').build();
   require('./build-champions-md02-browser-data.cjs').build();
   require('./build-champions-player-match-history.cjs').build();
+  require('./build-champions-player-statistics.cjs').build();
   require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-champions-reading-data.mjs')],{cwd:root,stdio:'inherit'});
 }
 if (renderedPages.some(([,id]) => id === 'betting')) require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-schedina-browser-data.mjs'),...(process.argv.includes('--matchday')?['--matchday',process.argv[process.argv.indexOf('--matchday')+1]]:[])],{cwd:root,stdio:'inherit'});
