@@ -516,7 +516,7 @@ export function createPage(deps){
       const shared=await load('../generated/champions-shared-scenarios.json');
       const prediction=shared.fixtures.find(f=>f.fixtureId===requestedMatchId);
       if(prediction){
-        const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-official-tabs');
+        const {mountChampionsReading}=await import('./reading-detail/champions-layout.mjs?v=20261208-compact-details');
         const playerMatchHistory=loadGenerated?await loadGenerated('champions-player-match-history.json'):null;
         let probableFixture,probableMarkup;
         if([4,5,6].includes(requestedCalendarFixture.matchday)){
@@ -524,7 +524,7 @@ export function createPage(deps){
           probableFixture=individuals.fixtures.find(f=>f.fixtureId===requestedMatchId);
           if(probableFixture&&individuals.reconstruction)probableFixture={...probableFixture,reconstruction:individuals.reconstruction};
           if(probableFixture){
-            const {md3ProbableMarkup}=await import('./champions-md3-probable.mjs?v=20261208-md6');
+            const {md3ProbableMarkup}=await import('./champions-md3-probable.mjs?v=20261208-compact-details');
             probableMarkup=md3ProbableMarkup(probableFixture);
           }
         }
@@ -533,7 +533,7 @@ export function createPage(deps){
       }
     }
     if(requestedCalendarFixture?.matchday===3&&requestedCalendarFixture.refereeAssignment?.status==='assigned'){
-      const [profiles,{md3RefereeMarkup},catalog,{md3ForecastMarkup},probables,officialProbables,{md3ProbableMarkup}]=await Promise.all([load('champions-referee-profiles-md03-2026-27.json'),import('./reading-detail/champions-md3-referees.mjs?v=20261022-assets-v1'),load('champions-md03-preliminary-2026-27.json'),import('./champions-md3-ui.mjs?v=20261022-assets-v1'),load('../derived/champions-md03/probable-individuals-v2-2026-10-20.json'),loadDerived('champions-md03/official-individuals-two-v1-2026-10-20.json'),import('./champions-md3-probable.mjs?v=20261208-md6')]);
+      const [profiles,{md3RefereeMarkup},catalog,{md3ForecastMarkup},probables,officialProbables,{md3ProbableMarkup}]=await Promise.all([load('champions-referee-profiles-md03-2026-27.json'),import('./reading-detail/champions-md3-referees.mjs?v=20261022-assets-v1'),load('champions-md03-preliminary-2026-27.json'),import('./champions-md3-ui.mjs?v=20261022-assets-v1'),load('../derived/champions-md03/probable-individuals-v2-2026-10-20.json'),loadDerived('champions-md03/official-individuals-two-v1-2026-10-20.json'),import('./champions-md3-probable.mjs?v=20261208-compact-details')]);
       const profile=profiles.referees.find(p=>p.refereeId===requestedCalendarFixture.refereeAssignment.refereeId);
       const fixture=catalog.fixtures.find(f=>f.fixtureId===requestedMatchId);
       const sevenOfficial=await loadDerived('champions-md03/official-individuals-seven-v2-2026-10-20.json');
