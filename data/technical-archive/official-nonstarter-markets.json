@@ -37648,5 +37648,3632 @@
       ],
       "identity": "ucl-2026-27-md06-10:cucho-hernandez:sot"
     }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-12",
+    "fixture": "Arsenal - Real Madrid",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Vinícius Júnior e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Vinícius Júnior e suo eventuale sostituto 2+ tiri",
+    "odds": 1.33,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 63.34,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848099149",
+    "providerSelectionId": "5515075090",
+    "marketUpdatedAt": "2026-12-07T21:36:50.697Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-12:vinicius-junior:shots",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-12:vinicius-junior:shots"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-12:vinicius-junior:shots:2",
+    "playerId": "vinicius-junior",
+    "playerName": "Vinícius Júnior",
+    "teamId": "real-madrid",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "vinicius-junior",
+      "playerName": "Vinícius Júnior"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-12:vinicius-junior:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-12",
+        "provider": "sisal",
+        "providerMarketId": "848099149",
+        "providerSelectionId": "5515075090",
+        "canonicalPlayerIds": [
+          "vinicius-junior"
+        ]
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Vinícius Júnior e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "vinicius-junior",
+          "name": "Vinícius Júnior",
+          "teamId": "real-madrid"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "VINICIUS JUNIOR U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "304630",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.33,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.697Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              55,
+              56
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 3996,
+            "expectedMinutes": 79.1,
+            "startingProbability": null,
+            "role": "forward",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "away-for",
+                "weightPct": 45,
+                "mean": 16.37,
+                "matches": 30
+              },
+              {
+                "source": "home-opponent-against",
+                "weightPct": 35,
+                "mean": 7.57,
+                "matches": 27
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 18,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 63.34,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:vinicius-junior:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:vinicius-junior:shots:2+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"shots\\\",\\\"REGULATION\\\",true,false,true,true]\",1.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "shots",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:vinicius-junior:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · VINICIUS JUNIOR U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-12:vinicius-junior:shots",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-12:vinicius-junior:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "forward",
+      "detailedRole": null,
+      "expectedMinutes": 79.1,
+      "projectedShots": 2.1511,
+      "projectedShotsOnTarget": 0.7277,
+      "stability": "high",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 63.34,
+      "individualModelTarget": "player:vinicius-junior:shots:2+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 3,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:vinicius-junior:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "shots",
+        "familyLabel": "Tiri totali",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "shots:player:vinicius-junior:over:TIRI TOTALI DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-12:vinicius-junior:shots"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-12",
+    "fixture": "Arsenal - Real Madrid",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Vinícius Júnior e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Vinícius Júnior e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 1.57,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 51.7,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848098549",
+    "providerSelectionId": "5515092619",
+    "marketUpdatedAt": "2026-12-07T21:36:50.694Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-12:vinicius-junior:sot",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-12:vinicius-junior:sot"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-12:vinicius-junior:sot:1",
+    "playerId": "vinicius-junior",
+    "playerName": "Vinícius Júnior",
+    "teamId": "real-madrid",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "vinicius-junior",
+      "playerName": "Vinícius Júnior"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-12:vinicius-junior:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-12",
+        "provider": "sisal",
+        "providerMarketId": "848098549",
+        "providerSelectionId": "5515092619",
+        "canonicalPlayerIds": [
+          "vinicius-junior"
+        ]
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Vinícius Júnior e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "vinicius-junior",
+          "name": "Vinícius Júnior",
+          "teamId": "real-madrid"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "VINICIUS JUNIOR U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "304630",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.57,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.694Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              55,
+              56
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 3996,
+            "expectedMinutes": 79.1,
+            "startingProbability": null,
+            "role": "forward",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "away-for",
+                "weightPct": 45,
+                "mean": 16.37,
+                "matches": 30
+              },
+              {
+                "source": "home-opponent-against",
+                "weightPct": 35,
+                "mean": 7.57,
+                "matches": 27
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 18,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 51.7,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:vinicius-junior:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:vinicius-junior:sot:1+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"sot\\\",\\\"REGULATION\\\",true,true,true,true]\",0.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "sot",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:vinicius-junior:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · VINICIUS JUNIOR U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-12:vinicius-junior:sot",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-12:vinicius-junior:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "forward",
+      "detailedRole": null,
+      "expectedMinutes": 79.1,
+      "projectedShots": 2.1511,
+      "projectedShotsOnTarget": 0.7277,
+      "stability": "medium",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 51.7,
+      "individualModelTarget": "player:vinicius-junior:sot:1+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 8,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:vinicius-junior:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "sot",
+        "familyLabel": "Tiri in porta",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "sot:player:vinicius-junior:over:TIRI IN PORTA DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-12:vinicius-junior:sot"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-13",
+    "fixture": "Borussia Dortmund - Inter",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Maximilian Beier e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Maximilian Beier e suo eventuale sostituto 2+ tiri",
+    "odds": 1.25,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 61,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848114632",
+    "providerSelectionId": "5515190049",
+    "marketUpdatedAt": "2026-12-07T21:36:50.781Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-13:maximilian-beier:shots",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-13:maximilian-beier:shots"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-13:maximilian-beier:shots:2",
+    "playerId": "maximilian-beier",
+    "playerName": "Maximilian Beier",
+    "teamId": "borussia-dortmund",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "maximilian-beier",
+      "playerName": "Maximilian Beier"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-13:maximilian-beier:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-13",
+        "provider": "sisal",
+        "providerMarketId": "848114632",
+        "providerSelectionId": "5515190049",
+        "canonicalPlayerIds": [
+          "maximilian-beier"
+        ]
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Maximilian Beier e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "maximilian-beier",
+          "name": "Maximilian Beier",
+          "teamId": "borussia-dortmund"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "BEIER MAXIMILIAN U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "422306",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.25,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.781Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              48,
+              53
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 2567,
+            "expectedMinutes": 67.5,
+            "startingProbability": null,
+            "role": "forward",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "home-for",
+                "weightPct": 45,
+                "mean": 15.25,
+                "matches": 25
+              },
+              {
+                "source": "away-opponent-against",
+                "weightPct": 35,
+                "mean": 10.84,
+                "matches": 26
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 15.11,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 61,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:maximilian-beier:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:maximilian-beier:shots:2+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"shots\\\",\\\"REGULATION\\\",true,false,true,true]\",1.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "shots",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:maximilian-beier:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · BEIER MAXIMILIAN U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-13:maximilian-beier:shots",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-13:maximilian-beier:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots"
+      ],
+      "role": "forward",
+      "detailedRole": null,
+      "expectedMinutes": 67.5,
+      "projectedShots": 2.06,
+      "projectedShotsOnTarget": 0.47,
+      "stability": "high",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 61,
+      "individualModelTarget": "player:maximilian-beier:shots:2+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 2,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:maximilian-beier:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "shots",
+        "familyLabel": "Tiri totali",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "shots:player:maximilian-beier:over:TIRI TOTALI DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-13:maximilian-beier:shots"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-13",
+    "fixture": "Borussia Dortmund - Inter",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Henrikh Mkhitaryan e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Henrikh Mkhitaryan e suo eventuale sostituto 2+ tiri",
+    "odds": 1.65,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 59.67,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848119099",
+    "providerSelectionId": "5515208715",
+    "marketUpdatedAt": "2026-12-07T21:36:50.785Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-13:henrikh-mkhitaryan:shots",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-13:henrikh-mkhitaryan:shots"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-13:henrikh-mkhitaryan:shots:2",
+    "playerId": "henrikh-mkhitaryan",
+    "playerName": "Henrikh Mkhitaryan",
+    "teamId": "inter",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "henrikh-mkhitaryan",
+      "playerName": "Henrikh Mkhitaryan"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-13:henrikh-mkhitaryan:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-13",
+        "provider": "sisal",
+        "providerMarketId": "848119099",
+        "providerSelectionId": "5515208715",
+        "canonicalPlayerIds": [
+          "henrikh-mkhitaryan"
+        ]
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Henrikh Mkhitaryan e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "henrikh-mkhitaryan",
+          "name": "Henrikh Mkhitaryan",
+          "teamId": "inter"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "MKHITARYAN H. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "57182",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.65,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.785Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              48,
+              53
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 5,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 1556,
+            "expectedMinutes": 70.6,
+            "startingProbability": null,
+            "role": "midfielder",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "away-for",
+                "weightPct": 45,
+                "mean": 18.05,
+                "matches": 26
+              },
+              {
+                "source": "home-opponent-against",
+                "weightPct": 35,
+                "mean": 10.08,
+                "matches": 25
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 20.53,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 59.67,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:henrikh-mkhitaryan:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:henrikh-mkhitaryan:shots:2+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"shots\\\",\\\"REGULATION\\\",true,false,true,true]\",1.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "shots",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:henrikh-mkhitaryan:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · MKHITARYAN H. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-13:henrikh-mkhitaryan:shots",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-13:henrikh-mkhitaryan:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "midfielder",
+      "detailedRole": null,
+      "expectedMinutes": 70.6,
+      "projectedShots": 2.0102,
+      "projectedShotsOnTarget": 0.5914,
+      "stability": "medium",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 59.67,
+      "individualModelTarget": "player:henrikh-mkhitaryan:shots:2+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 3,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:henrikh-mkhitaryan:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "shots",
+        "familyLabel": "Tiri totali",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "shots:player:henrikh-mkhitaryan:over:TIRI TOTALI DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-13:henrikh-mkhitaryan:shots"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-13",
+    "fixture": "Borussia Dortmund - Inter",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Fábio Silva e suo eventuale sostituto 3+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 2.5,
+    "selection": "OVER",
+    "label": "Fábio Silva e suo eventuale sostituto 3+ tiri",
+    "odds": 1.57,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 51.37,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848123532",
+    "providerSelectionId": "5515217840",
+    "marketUpdatedAt": "2026-12-07T21:36:50.779Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-13:fabio-silva:shots",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-13:fabio-silva:shots"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-13:fabio-silva:shots:3",
+    "playerId": "fabio-silva",
+    "playerName": "Fábio Silva",
+    "teamId": "borussia-dortmund",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "fabio-silva",
+      "playerName": "Fábio Silva"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-13:fabio-silva:shots:3",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-13",
+        "provider": "sisal",
+        "providerMarketId": "848123532",
+        "providerSelectionId": "5515217840",
+        "canonicalPlayerIds": [
+          "fabio-silva"
+        ]
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Fábio Silva e suo eventuale sostituto 3+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 2.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "fabio-silva",
+          "name": "Fábio Silva",
+          "teamId": "borussia-dortmund"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "FABIO SILVA U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "593232",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.57,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.779Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              48,
+              53
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 6,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 1075,
+            "expectedMinutes": 70.5,
+            "startingProbability": null,
+            "role": "forward",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "home-for",
+                "weightPct": 45,
+                "mean": 15.25,
+                "matches": 25
+              },
+              {
+                "source": "away-opponent-against",
+                "weightPct": 35,
+                "mean": 10.84,
+                "matches": 26
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 15.11,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 51.37,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:fabio-silva:shots:3+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over25",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:fabio-silva:shots:3+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"shots\\\",\\\"REGULATION\\\",true,false,true,true]\",2.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "shots",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:fabio-silva:shots:3+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · FABIO SILVA U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-13:fabio-silva:shots",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-13:fabio-silva:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "forward",
+      "detailedRole": null,
+      "expectedMinutes": 70.5,
+      "projectedShots": 2.73,
+      "projectedShotsOnTarget": 1.06,
+      "stability": "medium",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 51.37,
+      "individualModelTarget": "player:fabio-silva:shots:3+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 5,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:fabio-silva:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "shots",
+        "familyLabel": "Tiri totali",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "shots:player:fabio-silva:over:TIRI TOTALI DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-13:fabio-silva:shots"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-13",
+    "fixture": "Borussia Dortmund - Inter",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Henrikh Mkhitaryan e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Henrikh Mkhitaryan e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 2,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 44.64,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848119364",
+    "providerSelectionId": "5515210487",
+    "marketUpdatedAt": "2026-12-07T21:36:50.782Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-13:henrikh-mkhitaryan:sot",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-13:henrikh-mkhitaryan:sot"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-13:henrikh-mkhitaryan:sot:1",
+    "playerId": "henrikh-mkhitaryan",
+    "playerName": "Henrikh Mkhitaryan",
+    "teamId": "inter",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "henrikh-mkhitaryan",
+      "playerName": "Henrikh Mkhitaryan"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-13:henrikh-mkhitaryan:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-13",
+        "provider": "sisal",
+        "providerMarketId": "848119364",
+        "providerSelectionId": "5515210487",
+        "canonicalPlayerIds": [
+          "henrikh-mkhitaryan"
+        ]
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Henrikh Mkhitaryan e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "henrikh-mkhitaryan",
+          "name": "Henrikh Mkhitaryan",
+          "teamId": "inter"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "MKHITARYAN H. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "57182",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 2,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.782Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              48,
+              53
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 5,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 1556,
+            "expectedMinutes": 70.6,
+            "startingProbability": null,
+            "role": "midfielder",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "away-for",
+                "weightPct": 45,
+                "mean": 18.05,
+                "matches": 26
+              },
+              {
+                "source": "home-opponent-against",
+                "weightPct": 35,
+                "mean": 10.08,
+                "matches": 25
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 20.53,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 44.64,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:henrikh-mkhitaryan:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:henrikh-mkhitaryan:sot:1+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"sot\\\",\\\"REGULATION\\\",true,true,true,true]\",0.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "sot",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:henrikh-mkhitaryan:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · MKHITARYAN H. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-13:henrikh-mkhitaryan:sot",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-13:henrikh-mkhitaryan:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "midfielder",
+      "detailedRole": null,
+      "expectedMinutes": 70.6,
+      "projectedShots": 2.0102,
+      "projectedShotsOnTarget": 0.5914,
+      "stability": "high",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 44.64,
+      "individualModelTarget": "player:henrikh-mkhitaryan:sot:1+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 7,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:henrikh-mkhitaryan:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "sot",
+        "familyLabel": "Tiri in porta",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "sot:player:henrikh-mkhitaryan:over:TIRI IN PORTA DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-13:henrikh-mkhitaryan:sot"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-13",
+    "fixture": "Borussia Dortmund - Inter",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Fábio Silva e suo eventuale sostituto 2+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Fábio Silva e suo eventuale sostituto 2+ tiri in porta (pali e traverse inclusi)",
+    "odds": 3.5,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 28.63,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848123477",
+    "providerSelectionId": "5515217612",
+    "marketUpdatedAt": "2026-12-07T21:36:50.782Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-13:fabio-silva:sot",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-13:fabio-silva:sot"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-13:fabio-silva:sot:2",
+    "playerId": "fabio-silva",
+    "playerName": "Fábio Silva",
+    "teamId": "borussia-dortmund",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "fabio-silva",
+      "playerName": "Fábio Silva"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-13:fabio-silva:sot:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-13",
+        "provider": "sisal",
+        "providerMarketId": "848123477",
+        "providerSelectionId": "5515217612",
+        "canonicalPlayerIds": [
+          "fabio-silva"
+        ]
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Fábio Silva e suo eventuale sostituto 2+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "fabio-silva",
+          "name": "Fábio Silva",
+          "teamId": "borussia-dortmund"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "FABIO SILVA U/O 1.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "593232",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 3.5,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.782Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              48,
+              53
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 6,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 1075,
+            "expectedMinutes": 70.5,
+            "startingProbability": null,
+            "role": "forward",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "home-for",
+                "weightPct": 45,
+                "mean": 15.25,
+                "matches": 25
+              },
+              {
+                "source": "away-opponent-against",
+                "weightPct": 35,
+                "mean": 10.84,
+                "matches": 26
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 15.11,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 28.63,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:fabio-silva:sot:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over15",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:fabio-silva:sot:2+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"sot\\\",\\\"REGULATION\\\",true,true,true,true]\",1.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "sot",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:fabio-silva:sot:2+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · FABIO SILVA U/O 1.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-13:fabio-silva:sot",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-13:fabio-silva:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "forward",
+      "detailedRole": null,
+      "expectedMinutes": 70.5,
+      "projectedShots": 2.73,
+      "projectedShotsOnTarget": 1.06,
+      "stability": "low",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 28.63,
+      "individualModelTarget": "player:fabio-silva:sot:2+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 8,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:fabio-silva:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "sot",
+        "familyLabel": "Tiri in porta",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "sot:player:fabio-silva:over:TIRI IN PORTA DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-13:fabio-silva:sot"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-14",
+    "fixture": "LASK - Fenerbahçe",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Kerem Aktürkoğlu e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Kerem Aktürkoğlu e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 1.5,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 51.81,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848077030",
+    "providerSelectionId": "5514960141",
+    "marketUpdatedAt": "2026-12-07T21:36:50.824Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-14:kerem-akturkoglu:sot",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-14:kerem-akturkoglu:sot"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-14:kerem-akturkoglu:sot:1",
+    "playerId": "kerem-akturkoglu",
+    "playerName": "Kerem Aktürkoğlu",
+    "teamId": "fenerbahce",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "kerem-akturkoglu",
+      "playerName": "Kerem Aktürkoğlu"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-14:kerem-akturkoglu:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-14",
+        "provider": "sisal",
+        "providerMarketId": "848077030",
+        "providerSelectionId": "5514960141",
+        "canonicalPlayerIds": [
+          "kerem-akturkoglu"
+        ]
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Kerem Aktürkoğlu e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "kerem-akturkoglu",
+          "name": "Kerem Aktürkoğlu",
+          "teamId": "fenerbahce"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "KEREM AKTURKOGLU M. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "333342",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.5,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.824Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              47,
+              16
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 2682,
+            "expectedMinutes": 73.3,
+            "startingProbability": null,
+            "role": "forward",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "away-for",
+                "weightPct": 45,
+                "mean": 14.09,
+                "matches": 9
+              },
+              {
+                "source": "home-opponent-against",
+                "weightPct": 35,
+                "mean": 10.83,
+                "matches": 23
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 17.25,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 51.81,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:kerem-akturkoglu:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:kerem-akturkoglu:sot:1+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"sot\\\",\\\"REGULATION\\\",true,true,true,true]\",0.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "sot",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:kerem-akturkoglu:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · KEREM AKTURKOGLU M. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-14:kerem-akturkoglu:sot",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-14:kerem-akturkoglu:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-sot"
+      ],
+      "role": "forward",
+      "detailedRole": null,
+      "expectedMinutes": 73.3,
+      "projectedShots": 1.76,
+      "projectedShotsOnTarget": 0.73,
+      "stability": "high",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 51.81,
+      "individualModelTarget": "player:kerem-akturkoglu:sot:1+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 5,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:kerem-akturkoglu:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "sot",
+        "familyLabel": "Tiri in porta",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "sot:player:kerem-akturkoglu:over:TIRI IN PORTA DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-14:kerem-akturkoglu:sot"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-15",
+    "fixture": "Liverpool - Porto",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Dominik Szoboszlai e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Dominik Szoboszlai e suo eventuale sostituto 2+ tiri",
+    "odds": 1.25,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 56.05,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848102389",
+    "providerSelectionId": "5515112190",
+    "marketUpdatedAt": "2026-12-07T21:36:50.794Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-15:dominik-szoboszlai:shots",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-15:dominik-szoboszlai:shots"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-15:dominik-szoboszlai:shots:2",
+    "playerId": "dominik-szoboszlai",
+    "playerName": "Dominik Szoboszlai",
+    "teamId": "liverpool",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "dominik-szoboszlai",
+      "playerName": "Dominik Szoboszlai"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-15:dominik-szoboszlai:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-15",
+        "provider": "sisal",
+        "providerMarketId": "848102389",
+        "providerSelectionId": "5515112190",
+        "canonicalPlayerIds": [
+          "dominik-szoboszlai"
+        ]
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Dominik Szoboszlai e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "dominik-szoboszlai",
+          "name": "Dominik Szoboszlai",
+          "teamId": "liverpool"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "SZOBOSZLAI D. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "287598",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.25,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.794Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              55,
+              50
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 4286,
+            "expectedMinutes": 84.8,
+            "startingProbability": null,
+            "role": "midfielder",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "home-for",
+                "weightPct": 45,
+                "mean": 16.53,
+                "matches": 28
+              },
+              {
+                "source": "away-opponent-against",
+                "weightPct": 35,
+                "mean": 12,
+                "matches": 26
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 19.09,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 56.05,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:dominik-szoboszlai:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:dominik-szoboszlai:shots:2+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"shots\\\",\\\"REGULATION\\\",true,false,true,true]\",1.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "shots",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:dominik-szoboszlai:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · SZOBOSZLAI D. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-15:dominik-szoboszlai:shots",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-15:dominik-szoboszlai:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "midfielder",
+      "detailedRole": null,
+      "expectedMinutes": 84.8,
+      "projectedShots": 1.88,
+      "projectedShotsOnTarget": 0.66,
+      "stability": "high",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 56.05,
+      "individualModelTarget": "player:dominik-szoboszlai:shots:2+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 3,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:dominik-szoboszlai:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "shots",
+        "familyLabel": "Tiri totali",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "shots:player:dominik-szoboszlai:over:TIRI TOTALI DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-15:dominik-szoboszlai:shots"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-15",
+    "fixture": "Liverpool - Porto",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Dominik Szoboszlai e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Dominik Szoboszlai e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 1.5,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 48.31,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848103528",
+    "providerSelectionId": "5515117160",
+    "marketUpdatedAt": "2026-12-07T21:36:50.793Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-15:dominik-szoboszlai:sot",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-15:dominik-szoboszlai:sot"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-15:dominik-szoboszlai:sot:1",
+    "playerId": "dominik-szoboszlai",
+    "playerName": "Dominik Szoboszlai",
+    "teamId": "liverpool",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "dominik-szoboszlai",
+      "playerName": "Dominik Szoboszlai"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-15:dominik-szoboszlai:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-15",
+        "provider": "sisal",
+        "providerMarketId": "848103528",
+        "providerSelectionId": "5515117160",
+        "canonicalPlayerIds": [
+          "dominik-szoboszlai"
+        ]
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Dominik Szoboszlai e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "dominik-szoboszlai",
+          "name": "Dominik Szoboszlai",
+          "teamId": "liverpool"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "SZOBOSZLAI D. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "287598",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.5,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.793Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              55,
+              50
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "uefa-only"
+            },
+            "historicalMinutes": 4286,
+            "expectedMinutes": 84.8,
+            "startingProbability": null,
+            "role": "midfielder",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "home-for",
+                "weightPct": 45,
+                "mean": 16.53,
+                "matches": 28
+              },
+              {
+                "source": "away-opponent-against",
+                "weightPct": 35,
+                "mean": 12,
+                "matches": 26
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 19.09,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 48.31,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:dominik-szoboszlai:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:dominik-szoboszlai:sot:1+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"sot\\\",\\\"REGULATION\\\",true,true,true,true]\",0.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "sot",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:dominik-szoboszlai:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · SZOBOSZLAI D. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-15:dominik-szoboszlai:sot",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-15:dominik-szoboszlai:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot"
+      ],
+      "role": "midfielder",
+      "detailedRole": null,
+      "expectedMinutes": 84.8,
+      "projectedShots": 1.88,
+      "projectedShotsOnTarget": 0.66,
+      "stability": "medium",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 48.31,
+      "individualModelTarget": "player:dominik-szoboszlai:sot:1+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 6,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:dominik-szoboszlai:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "sot",
+        "familyLabel": "Tiri in porta",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "sot:player:dominik-szoboszlai:over:TIRI IN PORTA DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-15:dominik-szoboszlai:sot"
+    }
+  },
+  {
+    "matchId": "ucl-2026-27-md06-15",
+    "fixture": "Liverpool - Porto",
+    "startsAt": "2026-12-09T20:00:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Víctor Muñoz e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Víctor Muñoz e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 1.33,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 44.57,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Stima preliminare condizionata alla partenza da titolare",
+    "providerMarketId": "848103534",
+    "providerSelectionId": "5515117178",
+    "marketUpdatedAt": "2026-12-07T21:36:50.797Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:ucl-2026-27-md06-15:victor-munoz:sot",
+    "semanticKeys": [
+      "prediction-v2-player:ucl-2026-27-md06-15:victor-munoz:sot"
+    ],
+    "selectionId": "forecast:v2:ucl-2026-27-md06-15:victor-munoz:sot:1",
+    "playerId": "victor-munoz",
+    "playerName": "Víctor Muñoz",
+    "teamId": "liverpool",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "internal-probable-lineup",
+      "sourceUpdatedAt": "2026-12-08T18:20:24.055Z",
+      "playerId": "victor-munoz",
+      "playerName": "Víctor Muñoz"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:ucl-2026-27-md06-15:victor-munoz:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "ucl-2026-27-md06-15",
+        "provider": "sisal",
+        "providerMarketId": "848103534",
+        "providerSelectionId": "5515117178",
+        "canonicalPlayerIds": [
+          "victor-munoz"
+        ]
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Víctor Muñoz e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "victor-munoz",
+          "name": "Víctor Muñoz",
+          "teamId": "liverpool"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "MUNOZ V. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "879959",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": true,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.33,
+        "verifiedAt": "2026-12-07T21:54:22.627Z",
+        "marketUpdatedAt": "2026-12-07T21:36:50.797Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/champions-league?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/champions-league/2026-12-07T21-54-22-627Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "WATCH",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Bassa",
+          "status": "LIMITED_EVIDENCE",
+          "reason": "Unvalidated competition-specific stability; no positive reliability inferred from coverage.",
+          "evidence": {
+            "teamSamples": [
+              55,
+              50
+            ],
+            "currentSeasonSamples": null,
+            "minuteSample": {
+              "exactStarterAppearances": 8,
+              "competitionScope": "cross-competition-fallback"
+            },
+            "historicalMinutes": 2669,
+            "expectedMinutes": 69.7,
+            "startingProbability": null,
+            "role": "midfielder",
+            "baselineStatus": "diagnostic-rate-only",
+            "opponentInputs": [
+              {
+                "source": "home-for",
+                "weightPct": 45,
+                "mean": 16.53,
+                "matches": 28
+              },
+              {
+                "source": "away-opponent-against",
+                "weightPct": 35,
+                "mean": 12,
+                "matches": 26
+              },
+              {
+                "source": "recent-8",
+                "weightPct": 20,
+                "mean": 19.09,
+                "matches": 8
+              }
+            ]
+          },
+          "missing": [
+            "STARTING_PROBABILITY_NOT_ESTIMATED",
+            "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+            "EVENT_PROBABILITY_MISSING",
+            "BASELINE_DIAGNOSTIC_ONLY"
+          ]
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 44.57,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:victor-munoz:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "existing-probable-lineup",
+          "playerMarketModelVersion": null,
+          "predictionGeneratedAt": null,
+          "modelTarget": "player:victor-munoz:sot:1+"
+        },
+        "uncertaintyDeductionPp": null,
+        "uncertainty": {
+          "status": "SENSITIVITY_ONLY_NOT_CALIBRATED",
+          "sensitivity": null,
+          "blocker": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates)."
+        },
+        "validation": {
+          "competition": "champions",
+          "modelId": "champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a",
+          "eventKey": "[\"[\\\"champions-md04:e2c24fe6470df74bec6a00e03e9bcd2114fab199084b12fbba2764f648a5e82a\\\",\\\"player\\\",\\\"sot\\\",\\\"REGULATION\\\",true,true,true,true]\",0.5,\"OVER\"]",
+          "status": "NOT_EVALUATED",
+          "approvable": false,
+          "required": "Temporal holdout for this Champions model and exact event: clusters>=180, deltaBrier<=0.005, ECE<=0.08, absolute bias<=2.5 shots / 1.25 SOT or corners; exact threshold >=30 positive and >=30 negative outcomes, deltaBrier<=0.015, ECE<=0.10 (existing V2 gates).",
+          "reasons": [
+            "MODEL_VERSION_MISMATCH"
+          ],
+          "family": "sot",
+          "evidence": null,
+          "evidenceScope": "NO_PLAYER_EVENT_TEMPORAL_HOLDOUT",
+          "modelCalibrationStatus": "PRELIMINARY_NOT_STATISTICALLY_VALIDATED",
+          "evidencePaths": [
+            "data/normalized/champions-pilot-volume-backtest.json",
+            "data/analysis/champions/model-calibration-audit-2026-10-11.json"
+          ],
+          "calibrationGate": "CHAMPIONS MODEL-CALIBRATION GATE = PARTIAL"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:victor-munoz:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · MUNOZ V. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:ucl-2026-27-md06-15:victor-munoz:sot",
+        "semanticKeys": [
+          "prediction-v2-player:ucl-2026-27-md06-15:victor-munoz:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-sot"
+      ],
+      "role": "midfielder",
+      "detailedRole": null,
+      "expectedMinutes": 69.7,
+      "projectedShots": 1.77,
+      "projectedShotsOnTarget": 0.59,
+      "stability": "high",
+      "matchupEvidence": [],
+      "individualModelProbabilityPct": 44.57,
+      "individualModelTarget": "player:victor-munoz:sot:1+",
+      "appliedToDuo": false,
+      "lineupInput": "data/sources/champions-probable-formations-md06-2026-27.json"
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 7,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:victor-munoz:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false,
+      "sharedAdmission": {
+        "version": 2,
+        "suggested": false,
+        "rank": null,
+        "family": "sot",
+        "familyLabel": "Tiri in porta",
+        "criteria": "SPORTS_COHERENCE_VALIDATED_MODEL_RELIABILITY_AND_BALANCED_CANONICAL_THRESHOLD_WITH_EV_INFORMATION_ONLY",
+        "reasons": [
+          "NOT_MODELLED",
+          "ROBUST_PROBABILITY_NOT_AVAILABLE",
+          "SETTLEMENT_NOT_SUPPORTED",
+          "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+          "NO_COMPARABLE_SCORE_EVENT",
+          "STATISTICAL_FAMILY_NOT_VALIDATED"
+        ],
+        "conservativeExpectedValuePct": null,
+        "canonicalThresholdIdentity": "sot:player:victor-munoz:over:TIRI IN PORTA DUO",
+        "resultThesisIdentity": null,
+        "rankingMode": "probability-first",
+        "resultChoice": "legacy",
+        "rankingTuple": null,
+        "heuristicDisclosure": "Operational portfolio rule applied to an existing probability model.",
+        "quoteAvailability": "AVAILABLE_AT_2026_10_09_SNAPSHOT_CURRENT_NOT_VERIFIED"
+      }
+    },
+    "context": {
+      "competition": "champions",
+      "season": "2026-27",
+      "matchday": 6,
+      "forecastPolicy": "SERIE_A_CURRENT"
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata.",
+      "status": "UNVERIFIABLE",
+      "checks": {
+        "contradictions": [],
+        "missing": [
+          "STARTING_PROBABILITY_NOT_ESTIMATED",
+          "PLAYER_TEAM_JOINT_ALLOCATION_NOT_VALIDATED",
+          "EVENT_PROBABILITY_MISSING"
+        ]
+      },
+      "conditionalOnProbableStart": true
+    },
+    "approvedPreliminary": false,
+    "selectionStatus": "PRELIMINARY",
+    "qualifiedSelection": false,
+    "publication": {
+      "status": "PRELIMINARY",
+      "approvalGate": "MD7_SHARED_SELECTOR_AND_CHAMPIONS_EVENT_VALIDATION",
+      "reasons": [
+        "NOT_MODELLED",
+        "ROBUST_PROBABILITY_NOT_AVAILABLE",
+        "SETTLEMENT_NOT_SUPPORTED",
+        "NOT_COHERENT_WITH_PREVALENT_SCENARIO",
+        "NO_COMPARABLE_SCORE_EVENT",
+        "STATISTICAL_FAMILY_NOT_VALIDATED",
+        "CHAMPIONS_EVENT_MODEL_NOT_VALIDATED"
+      ],
+      "identity": "ucl-2026-27-md06-15:victor-munoz:sot"
+    }
   }
 ]
