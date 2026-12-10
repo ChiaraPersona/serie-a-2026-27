@@ -45,6 +45,12 @@ export function scenarioMarkup(model){
 }
 export function installScenario(model,group){
  const original=[...group.children];const content=document.createElement('div');content.className='rd-scenario';content.innerHTML=scenarioMarkup(model);
+ const recent=model.prediction?.europeanRecentMatches||[];
+ if(recent.length){
+  const evidence=document.createElement('div');evidence.className='rd-european-recent';
+  evidence.innerHTML=recent.map(m=>`<details><summary>Impegno europeo: ${esc(m.team)} · ${esc(m.competition)} · ${esc(m.date)} · ${esc(m.opponent)} ${esc(m.score.team)}–${esc(m.score.opponent)}</summary><p>${esc(m.daysBetweenMatches)} giorni tra le date delle gare. Nessuna rotazione presunta. Statistiche separate dal campionato.</p><div class="prediction-v2-shooter-table"><table><thead><tr><th>Giocatore</th><th>Min</th><th>Tiri</th><th>SOT</th><th>Falli</th><th>Gialli</th></tr></thead><tbody>${m.players.map(p=>`<tr><th>${esc(p.name)}</th><td>${esc(p.minutesPlayed??'N/D')}</td><td>${esc(p.shots??'N/D')}</td><td>${esc(p.shotsOnTarget??'N/D')}</td><td>${esc(p.foulsCommitted??'N/D')}</td><td>${esc(p.yellowCards??'N/D')}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+  content.append(evidence);
+ }
  group.replaceChildren(content);
  import('../../components/xgot-statistics.mjs?v=20261106-xgot').then(async({loadXgotStatistics})=>{
   const data=await loadXgotStatistics();if(!group.contains(content))return;

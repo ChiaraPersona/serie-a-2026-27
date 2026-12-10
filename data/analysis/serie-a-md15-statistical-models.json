@@ -1,0 +1,4859 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T22:39:20.380Z",
+  "scope": "Serie A MD15; frozen MD6 validation",
+  "sources": {
+    "historicalVolumes": "data/normalized/team-volume-profiles-2025-26.json",
+    "historicalSchedule": "data/normalized/referee-matches/2025-26/serie-a.json",
+    "currentActuals": "data/sources/match-results-2026-27.json",
+    "odds": "data/normalized/odds/sisal/serie-a.json",
+    "sisalRules": "https://www.sisal.it/content/dam/new-dam/italy/canali/sisal-it/doc-pdf/scommesse/info-scommesse/calcio.pdf"
+  },
+  "dataCoverage": {
+    "historicalMatches": 380,
+    "currentMatches": 140,
+    "historicalTeamPerformances": 760
+  },
+  "methodology": "Modello gerarchico casa/trasferta con attacco squadra, concessioni avversarie e forma recente; distribuzioni discrete Poisson/negative-binomial scelte dalla dispersione del solo training; somme e differenziali ottenuti per convoluzione discreta.",
+  "validation": {
+    "design": "Walk-forward temporale: MD1-MD19 training iniziale; MD20-MD38 holdout, aggiornato solo con giornate precedenti.",
+    "trainingMatches": 190,
+    "holdoutMatches": 190,
+    "distribution": {
+      "shots": {
+        "family": "NEGATIVE_BINOMIAL",
+        "size": 11.5099
+      },
+      "sot": {
+        "family": "NEGATIVE_BINOMIAL",
+        "size": 14.5111
+      },
+      "corners": {
+        "family": "NEGATIVE_BINOMIAL",
+        "size": 7.3101
+      }
+    },
+    "subfamilies": {
+      "corners-match-over": {
+        "matchClusters": 190,
+        "probabilityObservations": 1710,
+        "brier": 0.1784,
+        "baselineBrier": 0.1775,
+        "deltaBrier": 0.0009,
+        "logLoss": 0.536,
+        "ece": 0.0245,
+        "meanBias": 0.1174,
+        "mae": 2.6424,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "5.5": {
+            "observations": 190,
+            "positives": 161,
+            "negatives": 29,
+            "brier": 0.1317,
+            "baselineBrier": 0.1308,
+            "deltaBrier": 0.0009,
+            "ece": 0.038,
+            "gate": "FAIL"
+          },
+          "6.5": {
+            "observations": 190,
+            "positives": 145,
+            "negatives": 45,
+            "brier": 0.1844,
+            "baselineBrier": 0.1834,
+            "deltaBrier": 0.001,
+            "ece": 0.073,
+            "gate": "PASS"
+          },
+          "7.5": {
+            "observations": 190,
+            "positives": 117,
+            "negatives": 73,
+            "brier": 0.2389,
+            "baselineBrier": 0.2369,
+            "deltaBrier": 0.002,
+            "ece": 0.0281,
+            "gate": "PASS"
+          },
+          "8.5": {
+            "observations": 190,
+            "positives": 92,
+            "negatives": 98,
+            "brier": 0.2538,
+            "baselineBrier": 0.2504,
+            "deltaBrier": 0.0034,
+            "ece": 0.0332,
+            "gate": "PASS"
+          },
+          "9.5": {
+            "observations": 190,
+            "positives": 72,
+            "negatives": 118,
+            "brier": 0.2367,
+            "baselineBrier": 0.2361,
+            "deltaBrier": 0.0006,
+            "ece": 0.0257,
+            "gate": "PASS"
+          },
+          "10.5": {
+            "observations": 190,
+            "positives": 57,
+            "negatives": 133,
+            "brier": 0.2098,
+            "baselineBrier": 0.2104,
+            "deltaBrier": -0.0006,
+            "ece": 0.0301,
+            "gate": "PASS"
+          },
+          "11.5": {
+            "observations": 190,
+            "positives": 39,
+            "negatives": 151,
+            "brier": 0.1628,
+            "baselineBrier": 0.1639,
+            "deltaBrier": -0.0011,
+            "ece": 0.0645,
+            "gate": "PASS"
+          },
+          "12.5": {
+            "observations": 190,
+            "positives": 25,
+            "negatives": 165,
+            "brier": 0.117,
+            "baselineBrier": 0.1156,
+            "deltaBrier": 0.0014,
+            "ece": 0.044,
+            "gate": "FAIL"
+          },
+          "13.5": {
+            "observations": 190,
+            "positives": 14,
+            "negatives": 176,
+            "brier": 0.0708,
+            "baselineBrier": 0.0702,
+            "deltaBrier": 0.0006,
+            "ece": 0.0439,
+            "gate": "FAIL"
+          }
+        }
+      },
+      "corners-1x2-fulltime": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1839,
+        "baselineBrier": 0.1925,
+        "deltaBrier": -0.0086,
+        "logLoss": 0.548,
+        "ece": 0.037,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "overall": {
+            "observations": 570,
+            "positives": 190,
+            "negatives": 380,
+            "brier": 0.1839,
+            "baselineBrier": 0.1925,
+            "deltaBrier": -0.0086,
+            "ece": 0.037,
+            "gate": "PASS"
+          }
+        }
+      },
+      "shots-1x2": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1559,
+        "baselineBrier": 0.1791,
+        "deltaBrier": -0.0232,
+        "logLoss": 0.4793,
+        "ece": 0.069,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "overall": {
+            "observations": 570,
+            "positives": 190,
+            "negatives": 380,
+            "brier": 0.1559,
+            "baselineBrier": 0.1791,
+            "deltaBrier": -0.0232,
+            "ece": 0.069,
+            "gate": "PASS"
+          }
+        }
+      },
+      "sot-1x2": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1721,
+        "baselineBrier": 0.188,
+        "deltaBrier": -0.016,
+        "logLoss": 0.5173,
+        "ece": 0.0459,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "overall": {
+            "observations": 570,
+            "positives": 190,
+            "negatives": 380,
+            "brier": 0.1721,
+            "baselineBrier": 0.188,
+            "deltaBrier": -0.016,
+            "ece": 0.0459,
+            "gate": "PASS"
+          }
+        }
+      },
+      "sot-match-over": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "3.5": {
+            "observations": 190,
+            "positives": 183,
+            "negatives": 7,
+            "brier": 0.0354,
+            "baselineBrier": 0.036,
+            "deltaBrier": -0.0006,
+            "ece": 0.0245,
+            "gate": "FAIL"
+          },
+          "4.5": {
+            "observations": 190,
+            "positives": 171,
+            "negatives": 19,
+            "brier": 0.09,
+            "baselineBrier": 0.0906,
+            "deltaBrier": -0.0007,
+            "ece": 0.0268,
+            "gate": "FAIL"
+          },
+          "5.5": {
+            "observations": 190,
+            "positives": 149,
+            "negatives": 41,
+            "brier": 0.1672,
+            "baselineBrier": 0.1696,
+            "deltaBrier": -0.0024,
+            "ece": 0.0127,
+            "gate": "PASS"
+          },
+          "6.5": {
+            "observations": 190,
+            "positives": 125,
+            "negatives": 65,
+            "brier": 0.2263,
+            "baselineBrier": 0.2256,
+            "deltaBrier": 0.0008,
+            "ece": 0.032,
+            "gate": "PASS"
+          },
+          "7.5": {
+            "observations": 190,
+            "positives": 105,
+            "negatives": 85,
+            "brier": 0.2457,
+            "baselineBrier": 0.2474,
+            "deltaBrier": -0.0017,
+            "ece": 0.0305,
+            "gate": "PASS"
+          },
+          "8.5": {
+            "observations": 190,
+            "positives": 84,
+            "negatives": 106,
+            "brier": 0.2459,
+            "baselineBrier": 0.2471,
+            "deltaBrier": -0.0012,
+            "ece": 0.0573,
+            "gate": "PASS"
+          },
+          "9.5": {
+            "observations": 190,
+            "positives": 50,
+            "negatives": 140,
+            "brier": 0.1939,
+            "baselineBrier": 0.1968,
+            "deltaBrier": -0.0029,
+            "ece": 0.0837,
+            "gate": "PASS"
+          },
+          "10.5": {
+            "observations": 190,
+            "positives": 32,
+            "negatives": 158,
+            "brier": 0.1418,
+            "baselineBrier": 0.1431,
+            "deltaBrier": -0.0013,
+            "ece": 0.0607,
+            "gate": "PASS"
+          },
+          "11.5": {
+            "observations": 190,
+            "positives": 18,
+            "negatives": 172,
+            "brier": 0.0865,
+            "baselineBrier": 0.0888,
+            "deltaBrier": -0.0022,
+            "ece": 0.055,
+            "gate": "FAIL"
+          },
+          "12.5": {
+            "observations": 190,
+            "positives": 13,
+            "negatives": 177,
+            "brier": 0.0629,
+            "baselineBrier": 0.0645,
+            "deltaBrier": -0.0017,
+            "ece": 0.0321,
+            "gate": "FAIL"
+          },
+          "13.5": {
+            "observations": 190,
+            "positives": 4,
+            "negatives": 186,
+            "brier": 0.0216,
+            "baselineBrier": 0.0221,
+            "deltaBrier": -0.0005,
+            "ece": 0.04,
+            "gate": "FAIL"
+          },
+          "14.5": {
+            "observations": 190,
+            "positives": 2,
+            "negatives": 188,
+            "brier": 0.0105,
+            "baselineBrier": 0.011,
+            "deltaBrier": -0.0005,
+            "ece": 0.0336,
+            "gate": "FAIL"
+          },
+          "15.5": {
+            "observations": 190,
+            "positives": 2,
+            "negatives": 188,
+            "brier": 0.01,
+            "baselineBrier": 0.0105,
+            "deltaBrier": -0.0005,
+            "ece": 0.0113,
+            "gate": "FAIL"
+          },
+          "16.5": {
+            "observations": 190,
+            "positives": 2,
+            "negatives": 188,
+            "brier": 0.0101,
+            "baselineBrier": 0.0104,
+            "deltaBrier": -0.0003,
+            "ece": 0.002,
+            "gate": "FAIL"
+          },
+          "17.5": {
+            "observations": 190,
+            "positives": 0,
+            "negatives": 190,
+            "brier": 0.0001,
+            "baselineBrier": 0,
+            "deltaBrier": 0,
+            "ece": 0.0069,
+            "gate": "FAIL"
+          },
+          "18.5": {
+            "observations": 190,
+            "positives": 0,
+            "negatives": 190,
+            "brier": 0,
+            "baselineBrier": 0,
+            "deltaBrier": 0,
+            "ece": 0.0038,
+            "gate": "FAIL"
+          }
+        }
+      },
+      "shots-match-over": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "16.5": {
+            "observations": 190,
+            "positives": 179,
+            "negatives": 11,
+            "brier": 0.0582,
+            "baselineBrier": 0.058,
+            "deltaBrier": 0.0002,
+            "ece": 0.061,
+            "gate": "FAIL"
+          },
+          "17.5": {
+            "observations": 190,
+            "positives": 171,
+            "negatives": 19,
+            "brier": 0.0923,
+            "baselineBrier": 0.0927,
+            "deltaBrier": -0.0004,
+            "ece": 0.0552,
+            "gate": "FAIL"
+          },
+          "18.5": {
+            "observations": 190,
+            "positives": 163,
+            "negatives": 27,
+            "brier": 0.1233,
+            "baselineBrier": 0.1245,
+            "deltaBrier": -0.0012,
+            "ece": 0.0547,
+            "gate": "FAIL"
+          },
+          "19.5": {
+            "observations": 190,
+            "positives": 154,
+            "negatives": 36,
+            "brier": 0.1536,
+            "baselineBrier": 0.1561,
+            "deltaBrier": -0.0025,
+            "ece": 0.0538,
+            "gate": "PASS"
+          },
+          "20.5": {
+            "observations": 190,
+            "positives": 140,
+            "negatives": 50,
+            "brier": 0.1949,
+            "baselineBrier": 0.195,
+            "deltaBrier": -0.0001,
+            "ece": 0.0305,
+            "gate": "PASS"
+          },
+          "21.5": {
+            "observations": 190,
+            "positives": 124,
+            "negatives": 66,
+            "brier": 0.2251,
+            "baselineBrier": 0.2271,
+            "deltaBrier": -0.0021,
+            "ece": 0.026,
+            "gate": "PASS"
+          },
+          "22.5": {
+            "observations": 190,
+            "positives": 110,
+            "negatives": 80,
+            "brier": 0.2411,
+            "baselineBrier": 0.2446,
+            "deltaBrier": -0.0035,
+            "ece": 0.0474,
+            "gate": "PASS"
+          },
+          "23.5": {
+            "observations": 190,
+            "positives": 96,
+            "negatives": 94,
+            "brier": 0.2469,
+            "baselineBrier": 0.2517,
+            "deltaBrier": -0.0047,
+            "ece": 0.0395,
+            "gate": "PASS"
+          },
+          "24.5": {
+            "observations": 190,
+            "positives": 80,
+            "negatives": 110,
+            "brier": 0.2404,
+            "baselineBrier": 0.2484,
+            "deltaBrier": -0.008,
+            "ece": 0.065,
+            "gate": "PASS"
+          },
+          "25.5": {
+            "observations": 190,
+            "positives": 69,
+            "negatives": 121,
+            "brier": 0.2296,
+            "baselineBrier": 0.2365,
+            "deltaBrier": -0.0069,
+            "ece": 0.0729,
+            "gate": "PASS"
+          },
+          "26.5": {
+            "observations": 190,
+            "positives": 59,
+            "negatives": 131,
+            "brier": 0.2083,
+            "baselineBrier": 0.2192,
+            "deltaBrier": -0.0109,
+            "ece": 0.0726,
+            "gate": "PASS"
+          },
+          "27.5": {
+            "observations": 190,
+            "positives": 52,
+            "negatives": 138,
+            "brier": 0.1914,
+            "baselineBrier": 0.2022,
+            "deltaBrier": -0.0107,
+            "ece": 0.0575,
+            "gate": "PASS"
+          },
+          "28.5": {
+            "observations": 190,
+            "positives": 45,
+            "negatives": 145,
+            "brier": 0.178,
+            "baselineBrier": 0.1829,
+            "deltaBrier": -0.0049,
+            "ece": 0.0491,
+            "gate": "PASS"
+          },
+          "29.5": {
+            "observations": 190,
+            "positives": 37,
+            "negatives": 153,
+            "brier": 0.1556,
+            "baselineBrier": 0.1588,
+            "deltaBrier": -0.0032,
+            "ece": 0.0499,
+            "gate": "PASS"
+          },
+          "30.5": {
+            "observations": 190,
+            "positives": 33,
+            "negatives": 157,
+            "brier": 0.1416,
+            "baselineBrier": 0.1444,
+            "deltaBrier": -0.0028,
+            "ece": 0.0339,
+            "gate": "PASS"
+          },
+          "31.5": {
+            "observations": 190,
+            "positives": 25,
+            "negatives": 165,
+            "brier": 0.114,
+            "baselineBrier": 0.1158,
+            "deltaBrier": -0.0017,
+            "ece": 0.0428,
+            "gate": "FAIL"
+          },
+          "32.5": {
+            "observations": 190,
+            "positives": 19,
+            "negatives": 171,
+            "brier": 0.0907,
+            "baselineBrier": 0.0916,
+            "deltaBrier": -0.001,
+            "ece": 0.0453,
+            "gate": "FAIL"
+          },
+          "33.5": {
+            "observations": 190,
+            "positives": 15,
+            "negatives": 175,
+            "brier": 0.074,
+            "baselineBrier": 0.0741,
+            "deltaBrier": -0.0001,
+            "ece": 0.0411,
+            "gate": "FAIL"
+          },
+          "34.5": {
+            "observations": 190,
+            "positives": 10,
+            "negatives": 180,
+            "brier": 0.0516,
+            "baselineBrier": 0.0517,
+            "deltaBrier": -0.0002,
+            "ece": 0.0458,
+            "gate": "FAIL"
+          }
+        }
+      },
+      "corners-team-over": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "2.5": {
+            "observations": 380,
+            "positives": 267,
+            "negatives": 113,
+            "brier": 0.2017,
+            "baselineBrier": 0.2054,
+            "deltaBrier": -0.0038,
+            "ece": 0.0735,
+            "gate": "PASS"
+          },
+          "3.5": {
+            "observations": 380,
+            "positives": 218,
+            "negatives": 162,
+            "brier": 0.2294,
+            "baselineBrier": 0.2367,
+            "deltaBrier": -0.0073,
+            "ece": 0.0643,
+            "gate": "PASS"
+          },
+          "4.5": {
+            "observations": 380,
+            "positives": 167,
+            "negatives": 213,
+            "brier": 0.2355,
+            "baselineBrier": 0.2403,
+            "deltaBrier": -0.0048,
+            "ece": 0.0344,
+            "gate": "PASS"
+          },
+          "5.5": {
+            "observations": 380,
+            "positives": 116,
+            "negatives": 264,
+            "brier": 0.2004,
+            "baselineBrier": 0.2071,
+            "deltaBrier": -0.0067,
+            "ece": 0.0291,
+            "gate": "PASS"
+          },
+          "6.5": {
+            "observations": 380,
+            "positives": 79,
+            "negatives": 301,
+            "brier": 0.1559,
+            "baselineBrier": 0.1594,
+            "deltaBrier": -0.0035,
+            "ece": 0.0344,
+            "gate": "PASS"
+          },
+          "7.5": {
+            "observations": 380,
+            "positives": 41,
+            "negatives": 339,
+            "brier": 0.0932,
+            "baselineBrier": 0.0959,
+            "deltaBrier": -0.0027,
+            "ece": 0.0282,
+            "gate": "PASS"
+          },
+          "8.5": {
+            "observations": 380,
+            "positives": 27,
+            "negatives": 353,
+            "brier": 0.0636,
+            "baselineBrier": 0.0654,
+            "deltaBrier": -0.0018,
+            "ece": 0.0142,
+            "gate": "FAIL"
+          },
+          "9.5": {
+            "observations": 380,
+            "positives": 17,
+            "negatives": 363,
+            "brier": 0.0405,
+            "baselineBrier": 0.042,
+            "deltaBrier": -0.0015,
+            "ece": 0.0242,
+            "gate": "FAIL"
+          },
+          "10.5": {
+            "observations": 380,
+            "positives": 11,
+            "negatives": 369,
+            "brier": 0.0272,
+            "baselineBrier": 0.0278,
+            "deltaBrier": -0.0005,
+            "ece": 0.0016,
+            "gate": "FAIL"
+          },
+          "11.5": {
+            "observations": 380,
+            "positives": 8,
+            "negatives": 372,
+            "brier": 0.0201,
+            "baselineBrier": 0.0204,
+            "deltaBrier": -0.0003,
+            "ece": 0.0033,
+            "gate": "FAIL"
+          },
+          "12.5": {
+            "observations": 380,
+            "positives": 5,
+            "negatives": 375,
+            "brier": 0.0128,
+            "baselineBrier": 0.0129,
+            "deltaBrier": -0.0002,
+            "ece": 0.0029,
+            "gate": "FAIL"
+          }
+        }
+      },
+      "sot-team-over": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "2.5": {
+            "observations": 380,
+            "positives": 267,
+            "negatives": 113,
+            "brier": 0.1961,
+            "baselineBrier": 0.2077,
+            "deltaBrier": -0.0116,
+            "ece": 0.0463,
+            "gate": "PASS"
+          },
+          "3.5": {
+            "observations": 380,
+            "positives": 200,
+            "negatives": 180,
+            "brier": 0.2311,
+            "baselineBrier": 0.2463,
+            "deltaBrier": -0.0152,
+            "ece": 0.0661,
+            "gate": "PASS"
+          },
+          "4.5": {
+            "observations": 380,
+            "positives": 145,
+            "negatives": 235,
+            "brier": 0.2138,
+            "baselineBrier": 0.2324,
+            "deltaBrier": -0.0186,
+            "ece": 0.0702,
+            "gate": "PASS"
+          },
+          "5.5": {
+            "observations": 380,
+            "positives": 93,
+            "negatives": 287,
+            "brier": 0.1698,
+            "baselineBrier": 0.1816,
+            "deltaBrier": -0.0118,
+            "ece": 0.0325,
+            "gate": "PASS"
+          },
+          "6.5": {
+            "observations": 380,
+            "positives": 58,
+            "negatives": 322,
+            "brier": 0.1185,
+            "baselineBrier": 0.1264,
+            "deltaBrier": -0.0079,
+            "ece": 0.0259,
+            "gate": "PASS"
+          },
+          "7.5": {
+            "observations": 380,
+            "positives": 26,
+            "negatives": 354,
+            "brier": 0.0585,
+            "baselineBrier": 0.0626,
+            "deltaBrier": -0.0041,
+            "ece": 0.0441,
+            "gate": "FAIL"
+          },
+          "8.5": {
+            "observations": 380,
+            "positives": 16,
+            "negatives": 364,
+            "brier": 0.0374,
+            "baselineBrier": 0.0397,
+            "deltaBrier": -0.0023,
+            "ece": 0.0223,
+            "gate": "FAIL"
+          },
+          "9.5": {
+            "observations": 380,
+            "positives": 4,
+            "negatives": 376,
+            "brier": 0.0103,
+            "baselineBrier": 0.0107,
+            "deltaBrier": -0.0004,
+            "ece": 0.0134,
+            "gate": "FAIL"
+          },
+          "10.5": {
+            "observations": 380,
+            "positives": 3,
+            "negatives": 377,
+            "brier": 0.0075,
+            "baselineBrier": 0.0078,
+            "deltaBrier": -0.0003,
+            "ece": 0.0042,
+            "gate": "FAIL"
+          },
+          "11.5": {
+            "observations": 380,
+            "positives": 1,
+            "negatives": 379,
+            "brier": 0.0026,
+            "baselineBrier": 0.0026,
+            "deltaBrier": -0.0001,
+            "ece": 0.0033,
+            "gate": "FAIL"
+          },
+          "12.5": {
+            "observations": 380,
+            "positives": 1,
+            "negatives": 379,
+            "brier": 0.0026,
+            "baselineBrier": 0.0026,
+            "deltaBrier": 0,
+            "ece": 0.0002,
+            "gate": "FAIL"
+          },
+          "13.5": {
+            "observations": 380,
+            "positives": 1,
+            "negatives": 379,
+            "brier": 0.0026,
+            "baselineBrier": 0.0026,
+            "deltaBrier": 0,
+            "ece": 0.0013,
+            "gate": "FAIL"
+          },
+          "14.5": {
+            "observations": 380,
+            "positives": 0,
+            "negatives": 380,
+            "brier": 0,
+            "baselineBrier": 0,
+            "deltaBrier": 0,
+            "ece": 0.0006,
+            "gate": "FAIL"
+          }
+        }
+      },
+      "shots-team-over": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "thresholds": {
+          "4.5": {
+            "observations": 380,
+            "positives": 365,
+            "negatives": 15,
+            "brier": 0.0366,
+            "baselineBrier": 0.0377,
+            "deltaBrier": -0.0011,
+            "ece": 0.0049,
+            "gate": "FAIL"
+          },
+          "5.5": {
+            "observations": 380,
+            "positives": 357,
+            "negatives": 23,
+            "brier": 0.0541,
+            "baselineBrier": 0.0562,
+            "deltaBrier": -0.0021,
+            "ece": 0.0279,
+            "gate": "FAIL"
+          },
+          "6.5": {
+            "observations": 380,
+            "positives": 343,
+            "negatives": 37,
+            "brier": 0.0826,
+            "baselineBrier": 0.0863,
+            "deltaBrier": -0.0037,
+            "ece": 0.0334,
+            "gate": "PASS"
+          },
+          "7.5": {
+            "observations": 380,
+            "positives": 307,
+            "negatives": 73,
+            "brier": 0.1423,
+            "baselineBrier": 0.1499,
+            "deltaBrier": -0.0076,
+            "ece": 0.0603,
+            "gate": "PASS"
+          },
+          "8.5": {
+            "observations": 380,
+            "positives": 276,
+            "negatives": 104,
+            "brier": 0.1817,
+            "baselineBrier": 0.1924,
+            "deltaBrier": -0.0108,
+            "ece": 0.0634,
+            "gate": "PASS"
+          },
+          "9.5": {
+            "observations": 380,
+            "positives": 252,
+            "negatives": 128,
+            "brier": 0.1968,
+            "baselineBrier": 0.2144,
+            "deltaBrier": -0.0176,
+            "ece": 0.0795,
+            "gate": "PASS"
+          },
+          "10.5": {
+            "observations": 380,
+            "positives": 218,
+            "negatives": 162,
+            "brier": 0.2112,
+            "baselineBrier": 0.2312,
+            "deltaBrier": -0.02,
+            "ece": 0.0929,
+            "gate": "PASS"
+          },
+          "11.5": {
+            "observations": 380,
+            "positives": 184,
+            "negatives": 196,
+            "brier": 0.2184,
+            "baselineBrier": 0.2389,
+            "deltaBrier": -0.0205,
+            "ece": 0.1005,
+            "gate": "FAIL"
+          },
+          "12.5": {
+            "observations": 380,
+            "positives": 157,
+            "negatives": 223,
+            "brier": 0.2099,
+            "baselineBrier": 0.2287,
+            "deltaBrier": -0.0188,
+            "ece": 0.0979,
+            "gate": "PASS"
+          },
+          "13.5": {
+            "observations": 380,
+            "positives": 134,
+            "negatives": 246,
+            "brier": 0.1961,
+            "baselineBrier": 0.2164,
+            "deltaBrier": -0.0203,
+            "ece": 0.0956,
+            "gate": "PASS"
+          },
+          "14.5": {
+            "observations": 380,
+            "positives": 107,
+            "negatives": 273,
+            "brier": 0.1757,
+            "baselineBrier": 0.1931,
+            "deltaBrier": -0.0175,
+            "ece": 0.0719,
+            "gate": "PASS"
+          },
+          "15.5": {
+            "observations": 380,
+            "positives": 83,
+            "negatives": 297,
+            "brier": 0.1489,
+            "baselineBrier": 0.1629,
+            "deltaBrier": -0.014,
+            "ece": 0.0683,
+            "gate": "PASS"
+          },
+          "16.5": {
+            "observations": 380,
+            "positives": 67,
+            "negatives": 313,
+            "brier": 0.1288,
+            "baselineBrier": 0.1404,
+            "deltaBrier": -0.0116,
+            "ece": 0.0587,
+            "gate": "PASS"
+          },
+          "17.5": {
+            "observations": 380,
+            "positives": 58,
+            "negatives": 322,
+            "brier": 0.1152,
+            "baselineBrier": 0.1249,
+            "deltaBrier": -0.0096,
+            "ece": 0.0426,
+            "gate": "PASS"
+          },
+          "18.5": {
+            "observations": 380,
+            "positives": 48,
+            "negatives": 332,
+            "brier": 0.1011,
+            "baselineBrier": 0.1082,
+            "deltaBrier": -0.0071,
+            "ece": 0.0332,
+            "gate": "PASS"
+          },
+          "19.5": {
+            "observations": 380,
+            "positives": 40,
+            "negatives": 340,
+            "brier": 0.0857,
+            "baselineBrier": 0.0925,
+            "deltaBrier": -0.0068,
+            "ece": 0.0218,
+            "gate": "PASS"
+          },
+          "20.5": {
+            "observations": 380,
+            "positives": 33,
+            "negatives": 347,
+            "brier": 0.0727,
+            "baselineBrier": 0.078,
+            "deltaBrier": -0.0053,
+            "ece": 0.0302,
+            "gate": "PASS"
+          },
+          "21.5": {
+            "observations": 380,
+            "positives": 24,
+            "negatives": 356,
+            "brier": 0.0542,
+            "baselineBrier": 0.0579,
+            "deltaBrier": -0.0037,
+            "ece": 0.0246,
+            "gate": "FAIL"
+          },
+          "22.5": {
+            "observations": 380,
+            "positives": 18,
+            "negatives": 362,
+            "brier": 0.0416,
+            "baselineBrier": 0.0445,
+            "deltaBrier": -0.0029,
+            "ece": 0.0165,
+            "gate": "FAIL"
+          },
+          "23.5": {
+            "observations": 380,
+            "positives": 15,
+            "negatives": 365,
+            "brier": 0.0356,
+            "baselineBrier": 0.0375,
+            "deltaBrier": -0.0018,
+            "ece": 0.0062,
+            "gate": "FAIL"
+          },
+          "24.5": {
+            "observations": 380,
+            "positives": 13,
+            "negatives": 367,
+            "brier": 0.0313,
+            "baselineBrier": 0.0327,
+            "deltaBrier": -0.0014,
+            "ece": 0.0093,
+            "gate": "FAIL"
+          }
+        }
+      }
+    }
+  },
+  "currentForecasts": {
+    "udinese-frosinone-2026-27-md-15": {
+      "shots": {
+        "mean": {
+          "home": 14.385330528846154,
+          "away": 15.175256410256413,
+          "baselineHome": 14.178846153846154,
+          "baselineAway": 11.676923076923076
+        },
+        "probabilities": {
+          "home": [
+            0.00018947147310916827,
+            0.0010441874641086834,
+            0.0031993650015981205,
+            0.007193077983904443,
+            0.01323840453338566,
+            0.021124904356402803,
+            0.030263333894754083,
+            0.03982844837541443,
+            0.048935906979198605,
+            0.056799553975022954,
+            0.0628381002752989,
+            0.06672281083110532,
+            0.06837380021915848,
+            0.06792056446582317,
+            0.06564388344330516,
+            0.06191365237146667,
+            0.057132829853141026,
+            0.05169316726992273,
+            0.04594464015422105,
+            0.04017789063549657,
+            0.03461749025071641,
+            0.02942322983150321,
+            0.024696661708157472,
+            0.02049050061241302,
+            0.01681902980157941,
+            0.013668218474821556,
+            0.011004753378661315,
+            0.00878358371547529,
+            0.006953866193509902,
+            0.005463386105915574,
+            0.004261638938936028,
+            0.0033018056279037807,
+            0.002541862182935715,
+            0.0019450467305579578,
+            0.0014798760289689743,
+            0.0011198676164542098,
+            0.0008430883534009166,
+            0.000631618317068962,
+            0.0004709922496294378,
+            0.0003496593927530298,
+            0.0002584862538856821,
+            0.00019031498273885573,
+            0.00013958180245286097,
+            0.00010199455139171576,
+            0.00007426513815627582,
+            0.000053890994244552615,
+            0.00003897894452667973,
+            0.0000281049355641621,
+            0.000020203492895654887,
+            0.000014481427335489832,
+            0.000010351046019697957,
+            0.000007378862291185506,
+            0.00000524648952736161,
+            0.0000037210214518594102,
+            0.0000026327349958608813,
+            0.000001858401089234855,
+            0.0000013088594529849023,
+            9.198141376454056e-7,
+            6.450469515356675e-7,
+            4.5143576259723134e-7,
+            3.153129525367801e-7,
+            2.1981403405760274e-7,
+            1.529544448477208e-7,
+            1.0623950854904597e-7,
+            7.366316626737812e-8,
+            5.098908193122625e-8,
+            3.523608384850209e-8,
+            2.4310951791776795e-8,
+            1.6747098697356517e-8,
+            1.1519114415006604e-8,
+            7.911491127004252e-9
+          ],
+          "away": [
+            0.00014069984251989927,
+            0.0007911820091350913,
+            0.0024734883336985525,
+            0.005674256893161182,
+            0.010655602758851801,
+            0.01734943249806639,
+            0.025360361512736473,
+            0.03405494685194468,
+            0.04269358356743336,
+            0.05056244209597175,
+            0.057076102825293816,
+            0.06183775962806061,
+            0.06465725761685295,
+            0.06553555727984835,
+            0.06462761430303014,
+            0.06219542383211629,
+            0.05856065039092839,
+            0.05406316249791044,
+            0.049028804896760654,
+            0.043747348274060634,
+            0.03845991573639653,
+            0.03335425482974508,
+            0.028565859756635736,
+            0.024182977083229248,
+            0.0202537891249966,
+            0.016794435252433328,
+            0.013796913933888339,
+            0.011236253643290492,
+            0.009076622379934077,
+            0.007276256164981211,
+            0.005791230980217498,
+            0.0045781907847836385,
+            0.003596189194706313,
+            0.002807816490357845,
+            0.0021797774953107047,
+            0.001683068003036587,
+            0.0012928740419472875,
+            0.0009882936174245328,
+            0.0007519573066713613,
+            0.0005696036590607637,
+            0.00042964837402077917,
+            0.0003227727395964087,
+            0.0002415465390605108,
+            0.00018009312647733721,
+            0.00013379913548593932,
+            0.00009906783190588553,
+            0.00007311301376128888,
+            0.000053789233237827905,
+            0.00003945366633069365,
+            0.000028854956636866374,
+            0.000021044637267497907,
+            0.000015307164835886203,
+            0.00001110509587615984,
+            0.000008036442178912804,
+            0.000005801722407852645,
+            0.000004178663493647879,
+            0.000003002887831665126,
+            0.0000021532493514843774,
+            0.0000015407554771980442,
+            0.0000011002376501600605,
+            7.841163350961969e-7,
+            5.577534370771549e-7,
+            3.9600173551382087e-7,
+            2.8065267677167664e-7,
+            1.9855538335863026e-7,
+            1.4023506663248536e-7,
+            9.888153872742835e-8,
+            6.961097101640876e-8,
+            4.892867532846892e-8,
+            3.433927476299263e-8,
+            2.4064592981530926e-8
+          ],
+          "total": [
+            2.6658606428473305e-8,
+            2.968234325296419e-7,
+            0.0000017449479659599236,
+            0.000007201240292503812,
+            0.000023411187998486356,
+            0.00006380594095962096,
+            0.00015154438960381445,
+            0.00032200513564767743,
+            0.000623765982321185,
+            0.001117256934142452,
+            0.001870692436889242,
+            0.002953468998302382,
+            0.004427796508699047,
+            0.006339763697895258,
+            0.008711219583493947,
+            0.011533755027084598,
+            0.014765731999752155,
+            0.01833282110385884,
+            0.022131977769728705,
+            0.026038314053153554,
+            0.02991397890293399,
+            0.033617982129557855,
+            0.03701588783162282,
+            0.03998843559682566,
+            0.042438379155593446,
+            0.04429511309925778,
+            0.045516942819227725,
+            0.04609110454839447,
+            0.046031837435627124,
+            0.04537693693350462,
+            0.04418327848494794,
+            0.042521800818081934,
+            0.04047239234355454,
+            0.03811904743112869,
+            0.03554556655900078,
+            0.032831978268946,
+            0.030051771356293947,
+            0.027269949373998445,
+            0.024541859885980455,
+            0.02191270895610886,
+            0.019417646162142047,
+            0.01708229475339262,
+            0.014923602510587648,
+            0.012950898291794114,
+            0.01116705418179407,
+            0.00956967100404623,
+            0.008152223604036219,
+            0.006905120205401053,
+            0.005816646220202944,
+            0.004873776551398401,
+            0.004062851408510365,
+            0.003370118987124422,
+            0.002782154245616799,
+            0.002286166767730915,
+            0.0018702126998995912,
+            0.0015233263789774445,
+            0.001235586878539104,
+            0.000998133617998906,
+            0.0008031436653175458,
+            0.0006437816340453969,
+            0.0005141312904979606,
+            0.00040911626241074315,
+            0.0003244156527286958,
+            0.0002563789557818109,
+            0.0002019434680526618,
+            0.00015855638421954061,
+            0.00012410296103968255,
+            0.00009684149909688134,
+            0.00007534541352256141,
+            0.00005845231607980901,
+            0.000045219789436305364,
+            0.000034887374657800206,
+            0.000026844210723981683,
+            0.000020601727651130842,
+            0.000015770788718085393,
+            0.00001204269596427549,
+            0.000009173510382486054,
+            0.000006971187221639989,
+            0.000005285081261290454,
+            0.0000039974320351067205,
+            0.0000030164916760555583,
+            0.000002271006646483081,
+            0.0000017058083809459727,
+            0.0000012783066608517299,
+            9.557135121683176e-7,
+            7.128548677542505e-7,
+            5.304525227990776e-7,
+            3.937804184879894e-7,
+            2.916174062308875e-7,
+            2.154337619617044e-7,
+            1.587612169229584e-7,
+            1.1670651052050144e-7,
+            8.557679040663145e-8,
+            6.259189311063024e-8,
+            4.566390997517763e-8,
+            3.3228717693475084e-8,
+            2.411753585485827e-8,
+            1.7459238740450908e-8,
+            1.2606238948123392e-8,
+            9.078394174819167e-9,
+            6.5206613018133665e-9,
+            4.671210726115859e-9,
+            3.337480038129522e-9,
+            2.378238346308632e-9,
+            1.6901892173908527e-9,
+            1.197991538505263e-9,
+            8.468472775839695e-10,
+            5.970116086373007e-10,
+            4.1973858886161384e-10,
+            2.9429573339465986e-10,
+            2.0577213067080996e-10,
+            1.4347391591248425e-10,
+            9.97531816556475e-11,
+            6.915577012229331e-11,
+            4.7802954064924894e-11,
+            3.2944142831859144e-11,
+            2.2634264517505636e-11,
+            1.5501758713291185e-11,
+            1.0582221630227245e-11,
+            7.199475552253386e-12,
+            4.880791848930006e-12,
+            3.296636203055394e-12,
+            2.217967893074096e-12,
+            1.4860674304279984e-12,
+            9.912790406232945e-13,
+            6.580778433487018e-13,
+            4.346108124988937e-13,
+            2.8539287634948156e-13,
+            1.8622157603143686e-13,
+            1.2064707314624849e-13,
+            7.752929369498876e-14,
+            4.9352655466779203e-14,
+            3.106712203265152e-14,
+            1.9293794648274167e-14,
+            1.1782197894944295e-14,
+            7.040793780689892e-15,
+            4.08633298020607e-15,
+            2.2744579723360225e-15,
+            1.185668929413926e-15,
+            5.488776674999968e-16,
+            1.9038681384835072e-16
+          ],
+          "oneXTwo": {
+            "1": 0.44153361940262886,
+            "2": 0.5114963256303681,
+            "X": 0.04697005496700458
+          }
+        },
+        "limitedHistoryTeams": [
+          "frosinone"
+        ]
+      },
+      "sot": {
+        "mean": {
+          "home": 4.609290865384615,
+          "away": 5.0270172275641025,
+          "baselineHome": 4.657692307692308,
+          "baselineAway": 3.9096153846153845
+        },
+        "probabilities": {
+          "home": [
+            0.02040294271133423,
+            0.06766137912387213,
+            0.12168167817687378,
+            0.15726593636802907,
+            0.1634716416019556,
+            0.14510945214706908,
+            0.11412606167880032,
+            0.08150921904161951,
+            0.053795591674594696,
+            0.03323658769045034,
+            0.01941351594562158,
+            0.01080368428563376,
+            0.005763822705111348,
+            0.002962867091746248,
+            0.001473628377701222,
+            0.0007116296193064785,
+            0.00033465162563983794,
+            0.0001536386256810867,
+            0.0000690113230232812,
+            0.000030385900516127522,
+            0.000013136261059855688,
+            0.0000055840463683922126,
+            0.000002337010483807662,
+            9.64054524880634e-7,
+            3.9238621876139397e-7,
+            1.577224180013715e-7,
+            6.26610232979822e-8,
+            2.4623421634354188e-8,
+            9.577201432903087e-9,
+            3.6892168540430322e-9,
+            1.4082437694980024e-9,
+            5.329564286831076e-10,
+            2.0006889005262888e-10,
+            7.45296061683478e-11,
+            2.756209747359981e-11,
+            1.0122539832961353e-11
+          ],
+          "away": [
+            0.01516353556039681,
+            0.0534837114853681,
+            0.10230077178307498,
+            0.14062463633426298,
+            0.1554684250020339,
+            0.1467805481497951,
+            0.1227808572305025,
+            0.09326648089479522,
+            0.06546943222386997,
+            0.04302108343833628,
+            0.026726503042612544,
+            0.01581913942312232,
+            0.008976243197441162,
+            0.004907600423249973,
+            0.002596079745374596,
+            0.0013333897009902215,
+            0.0006669127913179746,
+            0.0003256488506091866,
+            0.0001555759698844955,
+            0.00007285633208442392,
+            0.000033499628428893666,
+            0.00001514573182912122,
+            0.000006741785573863177,
+            0.0000029579368641360936,
+            0.0000012804837640364085,
+            5.474277195943413e-7,
+            2.3131503865367333e-7,
+            9.667803514014653e-8,
+            3.9993651990821236e-8,
+            1.638549829696077e-8,
+            6.652369065908226e-9,
+            2.677708084806686e-9,
+            1.0691142426239173e-9,
+            4.2359069025331306e-10,
+            1.666106935623232e-10,
+            6.508083706683915e-11
+          ],
+          "total": [
+            0.0003093807473400555,
+            0.0021172108298358194,
+            0.007551142919862428,
+            0.01868366309043257,
+            0.03602497380899263,
+            0.05765727402195571,
+            0.07968441084737435,
+            0.09769362604913973,
+            0.10834104260104487,
+            0.11028853632724027,
+            0.10424119669541276,
+            0.09231602473085769,
+            0.07717270801511883,
+            0.06127223936254136,
+            0.04644217684334841,
+            0.03375266531590933,
+            0.023609031205382627,
+            0.01594526340620411,
+            0.010427917481257782,
+            0.0066199593097061695,
+            0.004088453724309007,
+            0.0024612576574997154,
+            0.0014467954654227208,
+            0.0008317437058795416,
+            0.00046829277853140285,
+            0.0002585508177384631,
+            0.00014014542884156937,
+            0.00007465791504521792,
+            0.00003912519898233563,
+            0.000020188589149491417,
+            0.000010265448354438546,
+            0.000005147525273308079,
+            0.000002547234121621454,
+            0.0000012447091795387672,
+            6.009720293859097e-7,
+            2.8685896448766235e-7,
+            1.354354955389052e-7,
+            6.327706333039545e-8,
+            2.9267126966293208e-8,
+            1.3404979733040907e-8,
+            6.0812497987139345e-9,
+            2.7327677484021265e-9,
+            1.2164549261237685e-9,
+            5.363375320021848e-10,
+            2.341908933120257e-10,
+            1.0125539480165667e-10,
+            4.334158684465495e-11,
+            1.836346825388504e-11,
+            7.700163835908711e-12,
+            3.1950814774360047e-12,
+            1.3117493878771869e-12,
+            5.327992285544479e-13,
+            2.1408174605544343e-13,
+            8.508562503828816e-14,
+            3.3445817959372364e-14,
+            1.3000770456461422e-14,
+            4.996267888295342e-15,
+            1.897770535675672e-15,
+            7.121729851066929e-16,
+            2.63891663500781e-16,
+            9.647738588913268e-17,
+            3.476293814929625e-17,
+            1.232664321358109e-17,
+            4.292246091272543e-18,
+            1.4631623062984082e-18,
+            4.860160283143257e-19,
+            1.561611520670331e-19,
+            4.7935279610911877e-20,
+            1.373040296676751e-20,
+            3.480287757081622e-21,
+            6.58783365571547e-22
+          ],
+          "oneXTwo": {
+            "1": 0.3994785131927445,
+            "2": 0.4879882918706167,
+            "X": 0.11253319493663821
+          }
+        },
+        "limitedHistoryTeams": [
+          "frosinone"
+        ]
+      },
+      "corners": {
+        "mean": {
+          "home": 4.983970352564102,
+          "away": 5.737502003205129,
+          "baselineHome": 5.0346153846153845,
+          "baselineAway": 4.105769230769231
+        },
+        "probabilities": {
+          "home": [
+            0.026657447494708685,
+            0.0724520228395017,
+            0.11492934361618086,
+            0.13895868396276817,
+            0.14180425763790575,
+            0.12866141319980448,
+            0.10703039774501032,
+            0.08326861333069588,
+            0.061416908488132006,
+            0.04336906874198995,
+            0.029534132467386964,
+            0.019504949855752702,
+            0.012547047209769912,
+            0.007889172118132084,
+            0.0048623490129010485,
+            0.002944418537823243,
+            0.0017552405560692938,
+            0.0010317374705720468,
+            0.0005988285738944295,
+            0.00034360202840779324,
+            0.00019510907514563606,
+            0.0001097382909486398,
+            0.00006118426796892946,
+            0.000033839449755508605,
+            0.000018576989187182604,
+            0.000010128217228928708,
+            0.00000548666216960671,
+            0.000002954548222012648,
+            0.000001582168842733714,
+            8.428460024354607e-7,
+            4.4680462373285105e-7,
+            2.3577014129217306e-7,
+            1.238734323816049e-7,
+            6.481751110508339e-8,
+            3.3785403472593596e-8,
+            1.7546008878056577e-8
+          ],
+          "away": [
+            0.01791532153916031,
+            0.05244823146146978,
+            0.08961599848300597,
+            0.11671175576029956,
+            0.1282899007499036,
+            0.12537928945791352,
+            0.11234633642306097,
+            0.09414719739508007,
+            0.0747977104137817,
+            0.0568924632327643,
+            0.04173237946889754,
+            0.029687119173546304,
+            0.02057022481879275,
+            0.013931671509569657,
+            0.009248945318154945,
+            0.0060328137123335755,
+            0.0038737474650444963,
+            0.0024526645387577574,
+            0.0015333657274759366,
+            0.0009477051580662322,
+            0.0005796545966236329,
+            0.00035117556884244766,
+            0.0002109017382073206,
+            0.00012564290576156203,
+            0.00007429580556975601,
+            0.00004363111018073698,
+            0.00002545925932710568,
+            0.00001476736181583701,
+            0.000008518025764042037,
+            0.000004887746138802664,
+            0.0000027909519345161776,
+            0.000001586345535392257,
+            8.977624713616263e-7,
+            5.059992982985125e-7,
+            2.840932806862078e-7,
+            1.589221696382622e-7
+          ],
+          "total": [
+            0.00047757674328098956,
+            0.0026961372617067183,
+            0.008247910383153027,
+            0.018121428189618746,
+            0.032003998061751554,
+            0.04824607445186085,
+            0.06441471348412411,
+            0.07807188246779699,
+            0.08741708739840054,
+            0.09160498953638227,
+            0.09073316775172871,
+            0.08560750028194199,
+            0.07742096076566397,
+            0.06745400849530472,
+            0.05685640097418652,
+            0.04652612302942708,
+            0.03707230441540606,
+            0.028836273430581635,
+            0.02194394768166949,
+            0.016368187533869014,
+            0.011987180059778267,
+            0.00863172618390194,
+            0.006119315185674951,
+            0.004275930555175206,
+            0.002947989769319445,
+            0.0020071868985421324,
+            0.0013507515386056686,
+            0.0008991117825437347,
+            0.0005923753585120446,
+            0.00038653899528992536,
+            0.0002499465774221626,
+            0.00016024422318837195,
+            0.00010190703604461915,
+            0.00006431338653516735,
+            0.00004029471423261847,
+            0.00002507293098865885,
+            0.000015497106643014858,
+            0.0000095138578816942,
+            0.000005799751730379683,
+            0.0000035095248806130037,
+            0.000002107194205772355,
+            0.0000012549572957880952,
+            7.411527000518031e-7,
+            4.339780161220546e-7,
+            2.519271005860922e-7,
+            1.4498665821826464e-7,
+            8.272778638585318e-8,
+            4.6804380450336834e-8,
+            2.6259383927060455e-8,
+            1.4611658319626207e-8,
+            8.064587342102878e-9,
+            4.415444677428694e-9,
+            2.398306118426277e-9,
+            1.2923559742755352e-9,
+            6.908641706916832e-10,
+            3.6634646014718095e-10,
+            1.9266335398951822e-10,
+            1.0045858478612393e-10,
+            5.19123630383374e-11,
+            2.656993562674085e-11,
+            1.3458216991619372e-11,
+            6.738589827465343e-12,
+            3.330073105042264e-12,
+            1.620637457443526e-12,
+            7.742663952866995e-13,
+            3.6142386333713086e-13,
+            1.6362362748701452e-13,
+            7.094799275314266e-14,
+            2.877741378744442e-14,
+            1.0353952847085073e-14,
+            2.788449799392962e-15
+          ],
+          "oneXTwo": {
+            "1": 0.38824916883992017,
+            "2": 0.5174538668533949,
+            "X": 0.0942969643066847
+          }
+        },
+        "limitedHistoryTeams": [
+          "frosinone"
+        ]
+      }
+    }
+  },
+  "evaluations": {
+    "5521379655": {
+      "family": "corners",
+      "subfamily": "corners-1x2-fulltime",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 38.82,
+      "prudentProbabilityPct": 33.82,
+      "fairOdds": 2.58,
+      "expectedValuePct": -18.47,
+      "conservativeExpectedValuePct": -28.97,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1839,
+        "baselineBrier": 0.1925,
+        "deltaBrier": -0.0086,
+        "logLoss": 0.548,
+        "ece": 0.037,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1839,
+          "baselineBrier": 0.1925,
+          "deltaBrier": -0.0086,
+          "ece": 0.037,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379656": {
+      "family": "corners",
+      "subfamily": "corners-1x2-fulltime",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 9.43,
+      "prudentProbabilityPct": 4.43,
+      "fairOdds": 10.6,
+      "expectedValuePct": -24.56,
+      "conservativeExpectedValuePct": -64.56,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1839,
+        "baselineBrier": 0.1925,
+        "deltaBrier": -0.0086,
+        "logLoss": 0.548,
+        "ece": 0.037,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1839,
+          "baselineBrier": 0.1925,
+          "deltaBrier": -0.0086,
+          "ece": 0.037,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379657": {
+      "family": "corners",
+      "subfamily": "corners-1x2-fulltime",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 51.75,
+      "prudentProbabilityPct": 46.75,
+      "fairOdds": 1.93,
+      "expectedValuePct": 3.49,
+      "conservativeExpectedValuePct": -6.51,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1839,
+        "baselineBrier": 0.1925,
+        "deltaBrier": -0.0086,
+        "logLoss": 0.548,
+        "ece": 0.037,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1839,
+          "baselineBrier": 0.1925,
+          "deltaBrier": -0.0086,
+          "ece": 0.037,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510952475": {
+      "family": "sot",
+      "subfamily": "sot-1x2",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 39.95,
+      "prudentProbabilityPct": 34.95,
+      "fairOdds": 2.5,
+      "expectedValuePct": 3.86,
+      "conservativeExpectedValuePct": -9.14,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1721,
+        "baselineBrier": 0.188,
+        "deltaBrier": -0.016,
+        "logLoss": 0.5173,
+        "ece": 0.0459,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1721,
+          "baselineBrier": 0.188,
+          "deltaBrier": -0.016,
+          "ece": 0.0459,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510952476": {
+      "family": "sot",
+      "subfamily": "sot-1x2",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 11.25,
+      "prudentProbabilityPct": 6.25,
+      "fairOdds": 8.89,
+      "expectedValuePct": -21.23,
+      "conservativeExpectedValuePct": -56.23,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1721,
+        "baselineBrier": 0.188,
+        "deltaBrier": -0.016,
+        "logLoss": 0.5173,
+        "ece": 0.0459,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1721,
+          "baselineBrier": 0.188,
+          "deltaBrier": -0.016,
+          "ece": 0.0459,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510952477": {
+      "family": "sot",
+      "subfamily": "sot-1x2",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 48.8,
+      "prudentProbabilityPct": 43.8,
+      "fairOdds": 2.05,
+      "expectedValuePct": -17.04,
+      "conservativeExpectedValuePct": -25.54,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1721,
+        "baselineBrier": 0.188,
+        "deltaBrier": -0.016,
+        "logLoss": 0.5173,
+        "ece": 0.0459,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1721,
+          "baselineBrier": 0.188,
+          "deltaBrier": -0.016,
+          "ece": 0.0459,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945794": {
+      "family": "shots",
+      "subfamily": "shots-1x2",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 44.15,
+      "prudentProbabilityPct": 39.15,
+      "fairOdds": 2.26,
+      "expectedValuePct": 14.8,
+      "conservativeExpectedValuePct": 1.8,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1559,
+        "baselineBrier": 0.1791,
+        "deltaBrier": -0.0232,
+        "logLoss": 0.4793,
+        "ece": 0.069,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1559,
+          "baselineBrier": 0.1791,
+          "deltaBrier": -0.0232,
+          "ece": 0.069,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945795": {
+      "family": "shots",
+      "subfamily": "shots-1x2",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 4.7,
+      "prudentProbabilityPct": 0,
+      "fairOdds": 21.29,
+      "expectedValuePct": 17.43,
+      "conservativeExpectedValuePct": -100,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1559,
+        "baselineBrier": 0.1791,
+        "deltaBrier": -0.0232,
+        "logLoss": 0.4793,
+        "ece": 0.069,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1559,
+          "baselineBrier": 0.1791,
+          "deltaBrier": -0.0232,
+          "ece": 0.069,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945796": {
+      "family": "shots",
+      "subfamily": "shots-1x2",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 51.15,
+      "prudentProbabilityPct": 46.15,
+      "fairOdds": 1.96,
+      "expectedValuePct": -24.3,
+      "conservativeExpectedValuePct": -31.7,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 570,
+        "brier": 0.1559,
+        "baselineBrier": 0.1791,
+        "deltaBrier": -0.0232,
+        "logLoss": 0.4793,
+        "ece": 0.069,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 570,
+          "positives": 190,
+          "negatives": 380,
+          "brier": 0.1559,
+          "baselineBrier": 0.1791,
+          "deltaBrier": -0.0232,
+          "ece": 0.069,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521368162": {
+      "family": "corners",
+      "subfamily": "corners-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 47.8,
+      "prudentProbabilityPct": 42.8,
+      "fairOdds": 2.09,
+      "expectedValuePct": -16.36,
+      "conservativeExpectedValuePct": -25.11,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 1710,
+        "brier": 0.1784,
+        "baselineBrier": 0.1775,
+        "deltaBrier": 0.0009,
+        "logLoss": 0.536,
+        "ece": 0.0245,
+        "meanBias": 0.1174,
+        "mae": 2.6424,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 57,
+          "negatives": 133,
+          "brier": 0.2098,
+          "baselineBrier": 0.2104,
+          "deltaBrier": -0.0006,
+          "ece": 0.0301,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379654": {
+      "family": "corners",
+      "subfamily": "corners-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 39.24,
+      "prudentProbabilityPct": 34.24,
+      "fairOdds": 2.55,
+      "expectedValuePct": -13.68,
+      "conservativeExpectedValuePct": -24.68,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 1710,
+        "brier": 0.1784,
+        "baselineBrier": 0.1775,
+        "deltaBrier": 0.0009,
+        "logLoss": 0.536,
+        "ece": 0.0245,
+        "meanBias": 0.1174,
+        "mae": 2.6424,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 39,
+          "negatives": 151,
+          "brier": 0.1628,
+          "baselineBrier": 0.1639,
+          "deltaBrier": -0.0011,
+          "ece": 0.0645,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521346746": {
+      "family": "corners",
+      "subfamily": "corners-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 74.77,
+      "prudentProbabilityPct": 69.77,
+      "fairOdds": 1.34,
+      "expectedValuePct": -16.26,
+      "conservativeExpectedValuePct": -21.86,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 1710,
+        "brier": 0.1784,
+        "baselineBrier": 0.1775,
+        "deltaBrier": 0.0009,
+        "logLoss": 0.536,
+        "ece": 0.0245,
+        "meanBias": 0.1174,
+        "mae": 2.6424,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 117,
+          "negatives": 73,
+          "brier": 0.2389,
+          "baselineBrier": 0.2369,
+          "deltaBrier": 0.002,
+          "ece": 0.0281,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521346698": {
+      "family": "corners",
+      "subfamily": "corners-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 66.03,
+      "prudentProbabilityPct": 61.03,
+      "fairOdds": 1.51,
+      "expectedValuePct": -16.14,
+      "conservativeExpectedValuePct": -22.49,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 1710,
+        "brier": 0.1784,
+        "baselineBrier": 0.1775,
+        "deltaBrier": 0.0009,
+        "logLoss": 0.536,
+        "ece": 0.0245,
+        "meanBias": 0.1174,
+        "mae": 2.6424,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 92,
+          "negatives": 98,
+          "brier": 0.2538,
+          "baselineBrier": 0.2504,
+          "deltaBrier": 0.0034,
+          "ece": 0.0332,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521346694": {
+      "family": "corners",
+      "subfamily": "corners-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 56.87,
+      "prudentProbabilityPct": 51.87,
+      "fairOdds": 1.76,
+      "expectedValuePct": -17.54,
+      "conservativeExpectedValuePct": -24.79,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 1710,
+        "brier": 0.1784,
+        "baselineBrier": 0.1775,
+        "deltaBrier": 0.0009,
+        "logLoss": 0.536,
+        "ece": 0.0245,
+        "meanBias": 0.1174,
+        "mae": 2.6424,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 72,
+          "negatives": 118,
+          "brier": 0.2367,
+          "baselineBrier": 0.2361,
+          "deltaBrier": 0.0006,
+          "ece": 0.0257,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379640": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 78.6,
+      "prudentProbabilityPct": 73.6,
+      "fairOdds": 1.27,
+      "expectedValuePct": -15.12,
+      "conservativeExpectedValuePct": -20.52,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 267,
+          "negatives": 113,
+          "brier": 0.2017,
+          "baselineBrier": 0.2054,
+          "deltaBrier": -0.0038,
+          "ece": 0.0735,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521368202": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 84,
+      "prudentProbabilityPct": 79,
+      "fairOdds": 1.19,
+      "expectedValuePct": -9.28,
+      "conservativeExpectedValuePct": -14.68,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 267,
+          "negatives": 113,
+          "brier": 0.2017,
+          "baselineBrier": 0.2054,
+          "deltaBrier": -0.0038,
+          "ece": 0.0735,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521368200": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 64.7,
+      "prudentProbabilityPct": 59.7,
+      "fairOdds": 1.55,
+      "expectedValuePct": -17.83,
+      "conservativeExpectedValuePct": -24.18,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 218,
+          "negatives": 162,
+          "brier": 0.2294,
+          "baselineBrier": 0.2367,
+          "deltaBrier": -0.0073,
+          "ece": 0.0643,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379632": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 72.33,
+      "prudentProbabilityPct": 67.33,
+      "fairOdds": 1.38,
+      "expectedValuePct": -9.59,
+      "conservativeExpectedValuePct": -15.84,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 218,
+          "negatives": 162,
+          "brier": 0.2294,
+          "baselineBrier": 0.2367,
+          "deltaBrier": -0.0073,
+          "ece": 0.0643,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379711": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 50.52,
+      "prudentProbabilityPct": 45.52,
+      "fairOdds": 1.98,
+      "expectedValuePct": -20.68,
+      "conservativeExpectedValuePct": -28.53,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 167,
+          "negatives": 213,
+          "brier": 0.2355,
+          "baselineBrier": 0.2403,
+          "deltaBrier": -0.0048,
+          "ece": 0.0344,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521346752": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 59.5,
+      "prudentProbabilityPct": 54.5,
+      "fairOdds": 1.68,
+      "expectedValuePct": -9.56,
+      "conservativeExpectedValuePct": -17.16,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 167,
+          "negatives": 213,
+          "brier": 0.2355,
+          "baselineBrier": 0.2403,
+          "deltaBrier": -0.0048,
+          "ece": 0.0344,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521368154": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 37.65,
+      "prudentProbabilityPct": 32.65,
+      "fairOdds": 2.66,
+      "expectedValuePct": -20.93,
+      "conservativeExpectedValuePct": -31.43,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 116,
+          "negatives": 264,
+          "brier": 0.2004,
+          "baselineBrier": 0.2071,
+          "deltaBrier": -0.0067,
+          "ece": 0.0291,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521346692": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 46.96,
+      "prudentProbabilityPct": 41.96,
+      "fairOdds": 2.13,
+      "expectedValuePct": -8.42,
+      "conservativeExpectedValuePct": -18.17,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 116,
+          "negatives": 264,
+          "brier": 0.2004,
+          "baselineBrier": 0.2071,
+          "deltaBrier": -0.0067,
+          "ece": 0.0291,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379777": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 26.95,
+      "prudentProbabilityPct": 21.95,
+      "fairOdds": 3.71,
+      "expectedValuePct": -21.84,
+      "conservativeExpectedValuePct": -36.34,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 79,
+          "negatives": 301,
+          "brier": 0.1559,
+          "baselineBrier": 0.1594,
+          "deltaBrier": -0.0035,
+          "ece": 0.0344,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521346728": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 35.73,
+      "prudentProbabilityPct": 30.73,
+      "fairOdds": 2.8,
+      "expectedValuePct": -1.74,
+      "conservativeExpectedValuePct": -15.49,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 79,
+          "negatives": 301,
+          "brier": 0.1559,
+          "baselineBrier": 0.1594,
+          "deltaBrier": -0.0035,
+          "ece": 0.0344,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379636": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 18.62,
+      "prudentProbabilityPct": 13.62,
+      "fairOdds": 5.37,
+      "expectedValuePct": -25.5,
+      "conservativeExpectedValuePct": -45.5,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 41,
+          "negatives": 339,
+          "brier": 0.0932,
+          "baselineBrier": 0.0959,
+          "deltaBrier": -0.0027,
+          "ece": 0.0282,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521379683": {
+      "family": "corners",
+      "subfamily": "corners-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.984,
+        "away": 5.738
+      },
+      "modelProbabilityPct": 26.31,
+      "prudentProbabilityPct": 21.31,
+      "fairOdds": 3.8,
+      "expectedValuePct": -1.32,
+      "conservativeExpectedValuePct": -20.07,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4180,
+        "brier": 0.1164,
+        "baselineBrier": 0.1194,
+        "deltaBrier": -0.003,
+        "logLoss": 0.3625,
+        "ece": 0.0107,
+        "meanBias": 0.0587,
+        "mae": 2.0907,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 41,
+          "negatives": 339,
+          "brier": 0.0932,
+          "baselineBrier": 0.0959,
+          "deltaBrier": -0.0027,
+          "ece": 0.0282,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945881": {
+      "family": "sot",
+      "subfamily": "sot-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 37.74,
+      "prudentProbabilityPct": 32.74,
+      "fairOdds": 2.65,
+      "expectedValuePct": -35.84,
+      "conservativeExpectedValuePct": -44.34,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 32,
+          "negatives": 158,
+          "brier": 0.1418,
+          "baselineBrier": 0.1431,
+          "deltaBrier": -0.0013,
+          "ece": 0.0607,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945870": {
+      "family": "sot",
+      "subfamily": "sot-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 87.77,
+      "prudentProbabilityPct": 82.77,
+      "fairOdds": 1.14,
+      "expectedValuePct": -10.48,
+      "conservativeExpectedValuePct": -15.58,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 149,
+          "negatives": 41,
+          "brier": 0.1672,
+          "baselineBrier": 0.1696,
+          "deltaBrier": -0.0024,
+          "ece": 0.0127,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945837": {
+      "family": "sot",
+      "subfamily": "sot-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 79.8,
+      "prudentProbabilityPct": 74.8,
+      "fairOdds": 1.25,
+      "expectedValuePct": -15.41,
+      "conservativeExpectedValuePct": -20.71,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 125,
+          "negatives": 65,
+          "brier": 0.2263,
+          "baselineBrier": 0.2256,
+          "deltaBrier": 0.0008,
+          "ece": 0.032,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945851": {
+      "family": "sot",
+      "subfamily": "sot-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 70.03,
+      "prudentProbabilityPct": 65.03,
+      "fairOdds": 1.43,
+      "expectedValuePct": -20.87,
+      "conservativeExpectedValuePct": -26.52,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 105,
+          "negatives": 85,
+          "brier": 0.2457,
+          "baselineBrier": 0.2474,
+          "deltaBrier": -0.0017,
+          "ece": 0.0305,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945875": {
+      "family": "sot",
+      "subfamily": "sot-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 59.19,
+      "prudentProbabilityPct": 54.19,
+      "fairOdds": 1.69,
+      "expectedValuePct": -26.01,
+      "conservativeExpectedValuePct": -32.26,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 84,
+          "negatives": 106,
+          "brier": 0.2459,
+          "baselineBrier": 0.2471,
+          "deltaBrier": -0.0012,
+          "ece": 0.0573,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945805": {
+      "family": "sot",
+      "subfamily": "sot-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 48.16,
+      "prudentProbabilityPct": 43.16,
+      "fairOdds": 2.08,
+      "expectedValuePct": -31.61,
+      "conservativeExpectedValuePct": -38.71,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3040,
+        "brier": 0.0967,
+        "baselineBrier": 0.0977,
+        "deltaBrier": -0.001,
+        "logLoss": 0.3061,
+        "ece": 0.0246,
+        "meanBias": 0.1745,
+        "mae": 2.2573,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 50,
+          "negatives": 140,
+          "brier": 0.1939,
+          "baselineBrier": 0.1968,
+          "deltaBrier": -0.0029,
+          "ece": 0.0837,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412596": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 79.03,
+      "prudentProbabilityPct": 74.03,
+      "fairOdds": 1.27,
+      "expectedValuePct": -11.49,
+      "conservativeExpectedValuePct": -17.09,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 267,
+          "negatives": 113,
+          "brier": 0.1961,
+          "baselineBrier": 0.2077,
+          "deltaBrier": -0.0116,
+          "ece": 0.0463,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521360822": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 63.3,
+      "prudentProbabilityPct": 58.3,
+      "fairOdds": 1.58,
+      "expectedValuePct": -17.71,
+      "conservativeExpectedValuePct": -24.21,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 200,
+          "negatives": 180,
+          "brier": 0.2311,
+          "baselineBrier": 0.2463,
+          "deltaBrier": -0.0152,
+          "ece": 0.0661,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521361576": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 46.95,
+      "prudentProbabilityPct": 41.95,
+      "fairOdds": 2.13,
+      "expectedValuePct": -22.53,
+      "conservativeExpectedValuePct": -30.78,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 145,
+          "negatives": 235,
+          "brier": 0.2138,
+          "baselineBrier": 0.2324,
+          "deltaBrier": -0.0186,
+          "ece": 0.0702,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521360820": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 32.44,
+      "prudentProbabilityPct": 27.44,
+      "fairOdds": 3.08,
+      "expectedValuePct": -27.01,
+      "conservativeExpectedValuePct": -38.26,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 93,
+          "negatives": 287,
+          "brier": 0.1698,
+          "baselineBrier": 0.1816,
+          "deltaBrier": -0.0118,
+          "ece": 0.0325,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521404263": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 21.03,
+      "prudentProbabilityPct": 16.03,
+      "fairOdds": 4.76,
+      "expectedValuePct": -31.66,
+      "conservativeExpectedValuePct": -47.91,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 58,
+          "negatives": 322,
+          "brier": 0.1185,
+          "baselineBrier": 0.1264,
+          "deltaBrier": -0.0079,
+          "ece": 0.0259,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412594": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 82.91,
+      "prudentProbabilityPct": 77.91,
+      "fairOdds": 1.21,
+      "expectedValuePct": -14.61,
+      "conservativeExpectedValuePct": -19.76,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 267,
+          "negatives": 113,
+          "brier": 0.1961,
+          "baselineBrier": 0.2077,
+          "deltaBrier": -0.0116,
+          "ece": 0.0463,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412621": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 68.84,
+      "prudentProbabilityPct": 63.84,
+      "fairOdds": 1.45,
+      "expectedValuePct": -21.52,
+      "conservativeExpectedValuePct": -27.22,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 200,
+          "negatives": 180,
+          "brier": 0.2311,
+          "baselineBrier": 0.2463,
+          "deltaBrier": -0.0152,
+          "ece": 0.0661,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521404325": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 53.3,
+      "prudentProbabilityPct": 48.3,
+      "fairOdds": 1.88,
+      "expectedValuePct": -29.12,
+      "conservativeExpectedValuePct": -35.77,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 145,
+          "negatives": 235,
+          "brier": 0.2138,
+          "baselineBrier": 0.2324,
+          "deltaBrier": -0.0186,
+          "ece": 0.0702,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521360818": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 38.62,
+      "prudentProbabilityPct": 33.62,
+      "fairOdds": 2.59,
+      "expectedValuePct": -35.51,
+      "conservativeExpectedValuePct": -43.86,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 93,
+          "negatives": 287,
+          "brier": 0.1698,
+          "baselineBrier": 0.1816,
+          "deltaBrier": -0.0118,
+          "ece": 0.0325,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521404271": {
+      "family": "sot",
+      "subfamily": "sot-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 4.609,
+        "away": 5.027
+      },
+      "modelProbabilityPct": 26.34,
+      "prudentProbabilityPct": 21.34,
+      "fairOdds": 3.8,
+      "expectedValuePct": -39.42,
+      "conservativeExpectedValuePct": -50.92,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 4940,
+        "brier": 0.0808,
+        "baselineBrier": 0.0864,
+        "deltaBrier": -0.0056,
+        "logLoss": 0.2507,
+        "ece": 0.0138,
+        "meanBias": 0.0872,
+        "mae": 1.7584,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 58,
+          "negatives": 322,
+          "brier": 0.1185,
+          "baselineBrier": 0.1264,
+          "deltaBrier": -0.0079,
+          "ece": 0.0259,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945907": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 69.76,
+      "prudentProbabilityPct": 64.76,
+      "fairOdds": 1.43,
+      "expectedValuePct": -28.84,
+      "conservativeExpectedValuePct": -33.94,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 80,
+          "negatives": 110,
+          "brier": 0.2404,
+          "baselineBrier": 0.2484,
+          "deltaBrier": -0.008,
+          "ece": 0.065,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945977": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 65.33,
+      "prudentProbabilityPct": 60.33,
+      "fairOdds": 1.53,
+      "expectedValuePct": -32.06,
+      "conservativeExpectedValuePct": -37.26,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 69,
+          "negatives": 121,
+          "brier": 0.2296,
+          "baselineBrier": 0.2365,
+          "deltaBrier": -0.0069,
+          "ece": 0.0729,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945925": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 60.78,
+      "prudentProbabilityPct": 55.78,
+      "fairOdds": 1.65,
+      "expectedValuePct": -35.57,
+      "conservativeExpectedValuePct": -40.87,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 59,
+          "negatives": 131,
+          "brier": 0.2083,
+          "baselineBrier": 0.2192,
+          "deltaBrier": -0.0109,
+          "ece": 0.0726,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945913": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 56.17,
+      "prudentProbabilityPct": 51.17,
+      "fairOdds": 1.78,
+      "expectedValuePct": -38.77,
+      "conservativeExpectedValuePct": -44.22,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 52,
+          "negatives": 138,
+          "brier": 0.1914,
+          "baselineBrier": 0.2022,
+          "deltaBrier": -0.0107,
+          "ece": 0.0575,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945933": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 51.57,
+      "prudentProbabilityPct": 46.57,
+      "fairOdds": 1.94,
+      "expectedValuePct": -42.24,
+      "conservativeExpectedValuePct": -47.84,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 45,
+          "negatives": 145,
+          "brier": 0.178,
+          "baselineBrier": 0.1829,
+          "deltaBrier": -0.0049,
+          "ece": 0.0491,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945892": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 47.03,
+      "prudentProbabilityPct": 42.03,
+      "fairOdds": 2.13,
+      "expectedValuePct": -44.98,
+      "conservativeExpectedValuePct": -50.83,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 37,
+          "negatives": 153,
+          "brier": 0.1556,
+          "baselineBrier": 0.1588,
+          "deltaBrier": -0.0032,
+          "ece": 0.0499,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5510945951": {
+      "family": "shots",
+      "subfamily": "shots-match-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 42.61,
+      "prudentProbabilityPct": 37.61,
+      "fairOdds": 2.35,
+      "expectedValuePct": -48.01,
+      "conservativeExpectedValuePct": -54.11,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 3610,
+        "brier": 0.1584,
+        "baselineBrier": 0.1619,
+        "deltaBrier": -0.0034,
+        "logLoss": 0.4868,
+        "ece": 0.0444,
+        "meanBias": 0.3962,
+        "mae": 4.6363,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 190,
+          "positives": 33,
+          "negatives": 157,
+          "brier": 0.1416,
+          "baselineBrier": 0.1444,
+          "deltaBrier": -0.0028,
+          "ece": 0.0339,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412264": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 71.53,
+      "prudentProbabilityPct": 66.53,
+      "fairOdds": 1.4,
+      "expectedValuePct": -23.46,
+      "conservativeExpectedValuePct": -28.81,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 218,
+          "negatives": 162,
+          "brier": 0.2112,
+          "baselineBrier": 0.2312,
+          "deltaBrier": -0.02,
+          "ece": 0.0929,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521361476": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 58.02,
+      "prudentProbabilityPct": 53.02,
+      "fairOdds": 1.72,
+      "expectedValuePct": -30.37,
+      "conservativeExpectedValuePct": -36.37,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 157,
+          "negatives": 223,
+          "brier": 0.2099,
+          "baselineBrier": 0.2287,
+          "deltaBrier": -0.0188,
+          "ece": 0.0979,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521403849": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 51.23,
+      "prudentProbabilityPct": 46.23,
+      "fairOdds": 1.95,
+      "expectedValuePct": -33.4,
+      "conservativeExpectedValuePct": -39.9,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 134,
+          "negatives": 246,
+          "brier": 0.1961,
+          "baselineBrier": 0.2164,
+          "deltaBrier": -0.0203,
+          "ece": 0.0956,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412592": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 44.67,
+      "prudentProbabilityPct": 39.67,
+      "fairOdds": 2.24,
+      "expectedValuePct": -35.23,
+      "conservativeExpectedValuePct": -42.48,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 107,
+          "negatives": 273,
+          "brier": 0.1757,
+          "baselineBrier": 0.1931,
+          "deltaBrier": -0.0175,
+          "ece": 0.0719,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521403713": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 38.48,
+      "prudentProbabilityPct": 33.48,
+      "fairOdds": 2.6,
+      "expectedValuePct": -36.51,
+      "conservativeExpectedValuePct": -44.76,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 83,
+          "negatives": 297,
+          "brier": 0.1489,
+          "baselineBrier": 0.1629,
+          "deltaBrier": -0.014,
+          "ece": 0.0683,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521361395": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 32.76,
+      "prudentProbabilityPct": 27.76,
+      "fairOdds": 3.05,
+      "expectedValuePct": -37.75,
+      "conservativeExpectedValuePct": -47.25,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 67,
+          "negatives": 313,
+          "brier": 0.1288,
+          "baselineBrier": 0.1404,
+          "deltaBrier": -0.0116,
+          "ece": 0.0587,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521360552": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 27.59,
+      "prudentProbabilityPct": 22.59,
+      "fairOdds": 3.62,
+      "expectedValuePct": -39.29,
+      "conservativeExpectedValuePct": -50.29,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 58,
+          "negatives": 322,
+          "brier": 0.1152,
+          "baselineBrier": 0.1249,
+          "deltaBrier": -0.0096,
+          "ece": 0.0426,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412589": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 23,
+      "prudentProbabilityPct": 18,
+      "fairOdds": 4.35,
+      "expectedValuePct": -40.2,
+      "conservativeExpectedValuePct": -53.2,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 48,
+          "negatives": 332,
+          "brier": 0.1011,
+          "baselineBrier": 0.1082,
+          "deltaBrier": -0.0071,
+          "ece": 0.0332,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521403997": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 18.98,
+      "prudentProbabilityPct": 13.98,
+      "fairOdds": 5.27,
+      "expectedValuePct": -38.31,
+      "conservativeExpectedValuePct": -54.56,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 40,
+          "negatives": 340,
+          "brier": 0.0857,
+          "baselineBrier": 0.0925,
+          "deltaBrier": -0.0068,
+          "ece": 0.0218,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521413464": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 15.52,
+      "prudentProbabilityPct": 10.52,
+      "fairOdds": 6.44,
+      "expectedValuePct": -41.8,
+      "conservativeExpectedValuePct": -60.55,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 33,
+          "negatives": 347,
+          "brier": 0.0727,
+          "baselineBrier": 0.078,
+          "deltaBrier": -0.0053,
+          "ece": 0.0302,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412706": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 77.82,
+      "prudentProbabilityPct": 72.82,
+      "fairOdds": 1.29,
+      "expectedValuePct": -19.85,
+      "conservativeExpectedValuePct": -25,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 252,
+          "negatives": 128,
+          "brier": 0.1968,
+          "baselineBrier": 0.2144,
+          "deltaBrier": -0.0176,
+          "ece": 0.0795,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521413426": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 62.67,
+      "prudentProbabilityPct": 57.67,
+      "fairOdds": 1.6,
+      "expectedValuePct": -34.83,
+      "conservativeExpectedValuePct": -40.03,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 157,
+          "negatives": 223,
+          "brier": 0.2099,
+          "baselineBrier": 0.2287,
+          "deltaBrier": -0.0188,
+          "ece": 0.0979,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521403848": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 56.11,
+      "prudentProbabilityPct": 51.11,
+      "fairOdds": 1.78,
+      "expectedValuePct": -39.4,
+      "conservativeExpectedValuePct": -44.8,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 134,
+          "negatives": 246,
+          "brier": 0.1961,
+          "baselineBrier": 0.2164,
+          "deltaBrier": -0.0203,
+          "ece": 0.0956,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412586": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 49.65,
+      "prudentProbabilityPct": 44.65,
+      "fairOdds": 2.01,
+      "expectedValuePct": -42.9,
+      "conservativeExpectedValuePct": -48.65,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 107,
+          "negatives": 273,
+          "brier": 0.1757,
+          "baselineBrier": 0.1931,
+          "deltaBrier": -0.0175,
+          "ece": 0.0719,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521360936": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 43.43,
+      "prudentProbabilityPct": 38.43,
+      "fairOdds": 2.3,
+      "expectedValuePct": -47.01,
+      "conservativeExpectedValuePct": -53.11,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 83,
+          "negatives": 297,
+          "brier": 0.1489,
+          "baselineBrier": 0.1629,
+          "deltaBrier": -0.014,
+          "ece": 0.0683,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521413340": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 37.58,
+      "prudentProbabilityPct": 32.58,
+      "fairOdds": 2.66,
+      "expectedValuePct": -50.02,
+      "conservativeExpectedValuePct": -56.67,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 67,
+          "negatives": 313,
+          "brier": 0.1288,
+          "baselineBrier": 0.1404,
+          "deltaBrier": -0.0116,
+          "ece": 0.0587,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521360526": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 32.17,
+      "prudentProbabilityPct": 27.17,
+      "fairOdds": 3.11,
+      "expectedValuePct": -53.35,
+      "conservativeExpectedValuePct": -60.6,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 58,
+          "negatives": 322,
+          "brier": 0.1152,
+          "baselineBrier": 0.1249,
+          "deltaBrier": -0.0096,
+          "ece": 0.0426,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521412590": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 27.27,
+      "prudentProbabilityPct": 22.27,
+      "fairOdds": 3.67,
+      "expectedValuePct": -56.37,
+      "conservativeExpectedValuePct": -64.37,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 48,
+          "negatives": 332,
+          "brier": 0.1011,
+          "baselineBrier": 0.1082,
+          "deltaBrier": -0.0071,
+          "ece": 0.0332,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521361204": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 22.89,
+      "prudentProbabilityPct": 17.89,
+      "fairOdds": 4.37,
+      "expectedValuePct": -57.65,
+      "conservativeExpectedValuePct": -66.9,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 40,
+          "negatives": 340,
+          "brier": 0.0857,
+          "baselineBrier": 0.0925,
+          "deltaBrier": -0.0068,
+          "ece": 0.0218,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    },
+    "5521404323": {
+      "family": "shots",
+      "subfamily": "shots-team-over",
+      "distribution": "NEGATIVE_BINOMIAL",
+      "mean": {
+        "home": 14.385,
+        "away": 15.175
+      },
+      "modelProbabilityPct": 19.05,
+      "prudentProbabilityPct": 14.05,
+      "fairOdds": 5.25,
+      "expectedValuePct": -60,
+      "conservativeExpectedValuePct": -70.5,
+      "uncertaintyDeductionPp": 5,
+      "reliability": "Bassa",
+      "limitedHistoryTeams": [
+        "frosinone"
+      ],
+      "validation": {
+        "matchClusters": 190,
+        "probabilityObservations": 7980,
+        "brier": 0.12,
+        "baselineBrier": 0.1297,
+        "deltaBrier": -0.0097,
+        "logLoss": 0.3793,
+        "ece": 0.0201,
+        "meanBias": 0.1981,
+        "mae": 3.7504,
+        "gate": "PASS",
+        "gateCriteria": "clusters>=180; deltaBrier<=0.005; ECE<=0.08; absolute bias within family limit; exact threshold must have >=30 positive and >=30 negative holdout outcomes",
+        "exactThreshold": {
+          "observations": 380,
+          "positives": 33,
+          "negatives": 347,
+          "brier": 0.0727,
+          "baselineBrier": 0.078,
+          "deltaBrier": -0.0053,
+          "ece": 0.0302,
+          "gate": "PASS"
+        }
+      },
+      "sourcePath": "data/analysis/serie-a-md15-statistical-models.json"
+    }
+  },
+  "blocked": {
+    "playerShotsAndSot": "I mercati individuali totali sono DUO; i soli mercati standard disponibili richiedono successo in entrambi i tempi e non sono equivalenti alle probabilita V2 full-match.",
+    "duo": "Identita del sostituto, minuti e dipendenza non disponibili; SOT DUO include inoltre pali/traverse.",
+    "cards": "Regole Sisal verificate, ma gli actuals storici aggregati non certificano l'esclusione di panchina, staff, post-partita e giocatori gia sostituiti."
+  },
+  "dataCutoff": {
+    "matchdayExclusive": 15,
+    "completedOnly": true,
+    "currentMatchIds": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}
