@@ -22,12 +22,12 @@ async function main(){
  assert(minuteCompatible({minute:'90+3'},{clock:{minute:90,extraMinute:3}}));
  assert(!minuteCompatible({minute:67},{clock:{minute:65,second:48}}));
  assert.equal(dataset.matches.length,fixtures.filter(f=>f.status==='finished').length);
- assert.equal(dataset.summary.goals,318);
- assert.equal(dataset.summary.excluded,9);
+ assert.equal(dataset.summary.goals,fixtures.filter(f=>f.status==='finished').reduce((n,f)=>n+f.score.home+f.score.away,0));
+ assert.equal(dataset.summary.excluded,12);
  const ignored=dataset.matches.flatMap(m=>m.excluded);
  assert.equal(ignored.filter(e=>e.reason==='empty-duplicate').length,1);
- assert.equal(ignored.filter(e=>e.reason==='keeper-save-not-attempt').length,8);
- assert.equal(dataset.matches.flatMap(m=>m.events).filter(e=>e.isGoal&&!e.usable).length,7);
+ assert.equal(ignored.filter(e=>e.reason==='keeper-save-not-attempt').length,11);
+ assert.equal(dataset.matches.flatMap(m=>m.events).filter(e=>e.isGoal&&!e.usable).length,9);
  for(const m of dataset.matches){
   assert(m.scoreMatches&&m.dateMatches&&m.seasonMatches,m.fixtureId);
   for(const e of m.events){
@@ -42,8 +42,10 @@ async function main(){
  for(const fixture of fixtures){
   const technical=read('data/normalized/serie-a-technical-context-2026-27.json');
   const data=spatialMatchup(fixture,history,dataset,technical);
-  const projection=read(`data/generated/readings/matches/${fixture.id}.json`).artifacts['data/generated/reading-spatial-matchup.json'];
-  assert.deepEqual(projection,data,'stale projection '+fixture.id);
+  if(!require('./retire-finished-readings.cjs').isArchived(fixture,fixtures)){
+   const projection=read(`data/generated/readings/matches/${fixture.id}.json`).artifacts['data/generated/reading-spatial-matchup.json'];
+   assert.deepEqual(projection,data,'stale projection '+fixture.id);
+  }
   const serialized=JSON.stringify(data);assert(!/provider|sourceUrl|StatMuse|originalCoordinates|sha256/.test(serialized));
   assert.equal(data.xg,null);
   for(const team of data.teams){
@@ -73,7 +75,7 @@ async function main(){
  const model={home:{id:chosen.homeTeam,name:'<img src=x onerror=alert(1)>'},away:{id:chosen.awayTeam,name:'Lecce'}};
  const html=spatialMarkup(model,data);
  assert(!html.includes('<img src=x'));assert(html.includes('&lt;img'));
- assert(html.includes('tiri localizzati'));assert(!html.includes('Copertura e limiti'));
+ assert(html.includes('Tiri e gol')&&html.includes('Solo gol'));assert(!html.includes('Copertura e limiti'));
  assert(spatialNarrative(model,data,data.directions[0]).length>0);
  console.log(`OK: ${fixtures.length} cutoff/projection checks; shot totals, quarantine, goalkeeper saves, duplicate, own goals, penalties, null xG, escaping.`);
 }
