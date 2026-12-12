@@ -1,9 +1,9 @@
 {
   "studyId": "operational-opta-xgot-prospective-v1",
-  "evaluatedAt": "2026-12-10T22:46:10.369Z",
+  "evaluatedAt": "2026-12-12T13:26:15.470Z",
   "protocolHash": "722c8d2ed9e4e93534c5f0ad73473eaa3ecb56c883ca7b2b259ddfd9fc04e234",
-  "evaluatedFixtures": 28,
-  "revisionsExcluded": 56,
+  "evaluatedFixtures": 29,
+  "revisionsExcluded": 65,
   "pending": [
     {
       "fixtureId": "atalanta-genoa-2026-27-md-15",
@@ -47,11 +47,6 @@
     },
     {
       "fixtureId": "parma-fiorentina-2026-27-md-15",
-      "competition": "serie-a",
-      "reason": "RESULT_PENDING"
-    },
-    {
-      "fixtureId": "udinese-frosinone-2026-27-md-15",
       "competition": "serie-a",
       "reason": "RESULT_PENDING"
     }
@@ -6811,15 +6806,15 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "1X2",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
-        "logLoss": 1.2743374856780245,
-        "brier": 0.775547,
+        "n": 11,
+        "logLoss": 1.21552129970929,
+        "brier": 0.7347350909090907,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.18373333333333328,
+        "ece10": 0.13878787878787874,
         "calibrationBins": [
           {
             "bin": 0,
@@ -6835,9 +6830,9 @@
           },
           {
             "bin": 2,
-            "n": 9,
-            "predicted": 0.2255555555555556,
-            "observed": 0.3333333333333333
+            "n": 11,
+            "predicted": 0.22690909090909095,
+            "observed": 0.2727272727272727
           },
           {
             "bin": 3,
@@ -6853,9 +6848,9 @@
           },
           {
             "bin": 5,
-            "n": 3,
-            "predicted": 0.585,
-            "observed": 0.3333333333333333
+            "n": 4,
+            "predicted": 0.5722499999999999,
+            "observed": 0.5
           },
           {
             "bin": 6,
@@ -6885,12 +6880,12 @@
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
-        "logLoss": 1.2708520433801938,
-        "brier": 0.7731383236508658,
+        "n": 11,
+        "logLoss": 1.2131596619085363,
+        "brier": 0.7331598030057598,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.18413461573689588,
+        "ece10": 0.13886667937025862,
         "calibrationBins": [
           {
             "bin": 0,
@@ -6906,9 +6901,9 @@
           },
           {
             "bin": 2,
-            "n": 8,
-            "predicted": 0.22810354934490543,
-            "observed": 0.375
+            "n": 10,
+            "predicted": 0.22955474212034138,
+            "observed": 0.3
           },
           {
             "bin": 3,
@@ -6924,9 +6919,9 @@
           },
           {
             "bin": 5,
-            "n": 3,
-            "predicted": 0.587526731789413,
-            "observed": 0.3333333333333333
+            "n": 4,
+            "predicted": 0.572965292231017,
+            "observed": 0.5
           },
           {
             "bin": 6,
@@ -6956,9 +6951,9 @@
         "outsideGrid": 0
       },
       "pairedLogLossCI": {
-        "meanDelta": 0.0034854422978306933,
-        "lower95": 0.0034441745260584064,
-        "upper95": 0.00365051338491984,
+        "meanDelta": 0.002361637800753254,
+        "lower95": -0.0005251268000604862,
+        "upper95": 0.0034441745260584064,
         "blocks": 2,
         "replicates": 2000
       },
@@ -7189,6 +7184,30 @@
           }
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "p": [
+              0.254,
+              0.212,
+              0.534
+            ],
+            "y": 2,
+            "logLoss": 0.6273594400219422,
+            "brier": 0.32661599999999996
+          },
+          "baseline": {
+            "p": [
+              0.25783164896702687,
+              0.21288737747714373,
+              0.529280973555829
+            ],
+            "y": 2,
+            "logLoss": 0.6362358471919634,
+            "brier": 0.33337459655470014
+          }
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "date": "2026-12-07",
           "candidate": {
@@ -7219,15 +7238,15 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "over1.5",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
-        "logLoss": 0.6154705795974766,
-        "brier": 0.4285912645098346,
+        "n": 11,
+        "logLoss": 0.5733858319375664,
+        "brier": 0.39326749551538903,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.13352884856455915,
+        "ece10": 0.1085285863560486,
         "calibrationBins": [
           {
             "bin": 0,
@@ -7237,9 +7256,9 @@
           },
           {
             "bin": 1,
-            "n": 4,
-            "predicted": 0.16500944776046328,
-            "observed": 0.25
+            "n": 5,
+            "predicted": 0.160302365354182,
+            "observed": 0.2
           },
           {
             "bin": 2,
@@ -7279,9 +7298,9 @@
           },
           {
             "bin": 8,
-            "n": 4,
-            "predicted": 0.8349905522395368,
-            "observed": 0.75
+            "n": 5,
+            "predicted": 0.839697634645818,
+            "observed": 0.8
           },
           {
             "bin": 9,
@@ -7293,12 +7312,12 @@
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
-        "logLoss": 0.6137611031169479,
-        "brier": 0.4275108482857963,
+        "n": 11,
+        "logLoss": 0.5718312307858394,
+        "brier": 0.3922850406695616,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.13381203705576644,
+        "ece10": 0.10878648685328347,
         "calibrationBins": [
           {
             "bin": 0,
@@ -7308,9 +7327,9 @@
           },
           {
             "bin": 1,
-            "n": 4,
-            "predicted": 0.16550804927740348,
-            "observed": 0.25
+            "n": 5,
+            "predicted": 0.160700242456232,
+            "observed": 0.2
           },
           {
             "bin": 2,
@@ -7350,9 +7369,9 @@
           },
           {
             "bin": 8,
-            "n": 4,
-            "predicted": 0.8344919507225965,
-            "observed": 0.75
+            "n": 5,
+            "predicted": 0.839299757543768,
+            "observed": 0.8
           },
           {
             "bin": 9,
@@ -7364,8 +7383,8 @@
         "outsideGrid": 0
       },
       "pairedLogLossCI": {
-        "meanDelta": 0.0017094764805285726,
-        "lower95": 0.0010103417844891105,
+        "meanDelta": 0.0015546011517269267,
+        "lower95": 0.0006755104775628962,
         "upper95": 0.001884260154538438,
         "blocks": 2,
         "replicates": 2000
@@ -7573,6 +7592,28 @@
           }
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "p": [
+              0.1414740357290568,
+              0.8585259642709432
+            ],
+            "y": 1,
+            "logLoss": 0.15253835533846533,
+            "brier": 0.040029805570932886
+          },
+          "baseline": {
+            "p": [
+              0.1414690151715461,
+              0.8585309848284539
+            ],
+            "y": 1,
+            "logLoss": 0.15253250747475486,
+            "brier": 0.040026964507214276
+          }
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "date": "2026-12-07",
           "candidate": {
@@ -7601,15 +7642,15 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "over2.5",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
-        "logLoss": 0.6531044413274939,
-        "brier": 0.4653830980353894,
+        "n": 11,
+        "logLoss": 0.6302300890127648,
+        "brier": 0.4429567093066831,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.05678885763480224,
+        "ece10": 0.021564807980017253,
         "calibrationBins": [
           {
             "bin": 0,
@@ -7631,9 +7672,9 @@
           },
           {
             "bin": 3,
-            "n": 2,
-            "predicted": 0.33306254769001004,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.33226692798261753,
+            "observed": 0.3333333333333333
           },
           {
             "bin": 4,
@@ -7649,9 +7690,9 @@
           },
           {
             "bin": 6,
-            "n": 2,
-            "predicted": 0.66693745230999,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.6677330720173824,
+            "observed": 0.6666666666666666
           },
           {
             "bin": 7,
@@ -7675,12 +7716,12 @@
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
-        "logLoss": 0.6488570897311492,
-        "brier": 0.46142483700344156,
+        "n": 11,
+        "logLoss": 0.6263672664500763,
+        "brier": 0.43935687914669225,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.05471275930312101,
+        "ece10": 0.020136788912871226,
         "calibrationBins": [
           {
             "bin": 0,
@@ -7702,9 +7743,9 @@
           },
           {
             "bin": 3,
-            "n": 2,
-            "predicted": 0.3359282828226472,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.33417350645502636,
+            "observed": 0.3333333333333333
           },
           {
             "bin": 4,
@@ -7720,9 +7761,9 @@
           },
           {
             "bin": 6,
-            "n": 2,
-            "predicted": 0.6640717171773528,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.6658264935449737,
+            "observed": 0.6666666666666666
           },
           {
             "bin": 7,
@@ -7746,8 +7787,8 @@
         "outsideGrid": 0
       },
       "pairedLogLossCI": {
-        "meanDelta": 0.004247351596344648,
-        "lower95": 0.0020771280010080106,
+        "meanDelta": 0.003862822562688366,
+        "lower95": 0.0013905960760471903,
         "upper95": 0.004789907495178807,
         "blocks": 2,
         "replicates": 2000
@@ -7955,6 +7996,28 @@
           }
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "p": [
+              0.3306756885678326,
+              0.6693243114321674
+            ],
+            "y": 1,
+            "logLoss": 0.40148656586547343,
+            "brier": 0.2186928220196204
+          },
+          "baseline": {
+            "p": [
+              0.3306639537197845,
+              0.6693360462802155
+            ],
+            "y": 1,
+            "logLoss": 0.4014690336393479,
+            "brier": 0.2186773005791996
+          }
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "date": "2026-12-07",
           "candidate": {
@@ -7983,15 +8046,15 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "over3.5",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
-        "logLoss": 0.6740690802918851,
-        "brier": 0.4797696128595704,
+        "n": 11,
+        "logLoss": 0.6850303593109258,
+        "brier": 0.49080626337426436,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.033911077102267484,
+        "ece10": 0.08066985094137272,
         "calibrationBins": [
           {
             "bin": 0,
@@ -8019,15 +8082,15 @@
           },
           {
             "bin": 4,
-            "n": 2,
-            "predicted": 0.44927609269413804,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.45009819868528367,
+            "observed": 0.6666666666666666
           },
           {
             "bin": 5,
-            "n": 2,
-            "predicted": 0.550723907305862,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.5499018013147163,
+            "observed": 0.3333333333333333
           },
           {
             "bin": 6,
@@ -8057,12 +8120,12 @@
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
-        "logLoss": 0.6696640980412116,
-        "brier": 0.4757623291184682,
+        "n": 11,
+        "logLoss": 0.6810219146749201,
+        "brier": 0.4871593992950498,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.033962379878403004,
+        "ece10": 0.08071472107584442,
         "calibrationBins": [
           {
             "bin": 0,
@@ -8090,15 +8153,15 @@
           },
           {
             "bin": 4,
-            "n": 2,
-            "predicted": 0.4460510795744218,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.447954675366195,
+            "observed": 0.6666666666666666
           },
           {
             "bin": 5,
-            "n": 2,
-            "predicted": 0.5539489204255782,
-            "observed": 0.5
+            "n": 3,
+            "predicted": 0.552045324633805,
+            "observed": 0.3333333333333333
           },
           {
             "bin": 6,
@@ -8128,8 +8191,8 @@
         "outsideGrid": 0
       },
       "pairedLogLossCI": {
-        "meanDelta": 0.004404982250673467,
-        "lower95": -0.0016737634765915943,
+        "meanDelta": 0.004008444636005768,
+        "lower95": -0.0011014861546181365,
         "upper95": 0.005924668682489732,
         "blocks": 2,
         "replicates": 2000
@@ -8337,6 +8400,28 @@
           }
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "p": [
+              0.5482575893324251,
+              0.4517424106675749
+            ],
+            "y": 1,
+            "logLoss": 0.7946431495013335,
+            "brier": 0.6011727685212042
+          },
+          "baseline": {
+            "p": [
+              0.5482381330502586,
+              0.4517618669497414
+            ],
+            "y": 1,
+            "logLoss": 0.7946000810120047,
+            "brier": 0.6011301010608661
+          }
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "date": "2026-12-07",
           "candidate": {
@@ -8365,15 +8450,15 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "BTTS",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
-        "logLoss": 0.6292374015678639,
-        "brier": 0.4403476014054202,
+        "n": 11,
+        "logLoss": 0.6106617815920857,
+        "brier": 0.42210375027068553,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.10707447643588786,
+        "ece10": 0.12881029532463006,
         "calibrationBins": [
           {
             "bin": 0,
@@ -8395,8 +8480,8 @@
           },
           {
             "bin": 3,
-            "n": 1,
-            "predicted": 0.31934428075149934,
+            "n": 2,
+            "predicted": 0.33275638248177575,
             "observed": 0
           },
           {
@@ -8413,8 +8498,8 @@
           },
           {
             "bin": 6,
-            "n": 1,
-            "predicted": 0.6806557192485007,
+            "n": 2,
+            "predicted": 0.6672436175182243,
             "observed": 1
           },
           {
@@ -8439,12 +8524,12 @@
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
-        "logLoss": 0.6277850763419378,
-        "brier": 0.43894989687946423,
+        "n": 11,
+        "logLoss": 0.6091697403316296,
+        "brier": 0.42067775200606666,
         "mae": null,
         "meanBias": null,
-        "ece10": 0.10588290039761683,
+        "ece10": 0.12761464555583701,
         "calibrationBins": [
           {
             "bin": 0,
@@ -8466,8 +8551,8 @@
           },
           {
             "bin": 3,
-            "n": 1,
-            "predicted": 0.32043781454057785,
+            "n": 2,
+            "predicted": 0.33268495583930835,
             "observed": 0
           },
           {
@@ -8484,8 +8569,8 @@
           },
           {
             "bin": 6,
-            "n": 1,
-            "predicted": 0.6795621854594222,
+            "n": 2,
+            "predicted": 0.6673150441606917,
             "observed": 1
           },
           {
@@ -8510,8 +8595,8 @@
         "outsideGrid": 0
       },
       "pairedLogLossCI": {
-        "meanDelta": 0.00145232522592601,
-        "lower95": 0.0011292251724903668,
+        "meanDelta": 0.0014920412604561056,
+        "lower95": 0.0013825506502459322,
         "upper95": 0.0015331002392849208,
         "blocks": 2,
         "replicates": 2000
@@ -8719,6 +8804,28 @@
           }
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "p": [
+              0.34616848421205215,
+              0.6538315157879478
+            ],
+            "y": 1,
+            "logLoss": 0.42490558183430516,
+            "brier": 0.2396652389233396
+          },
+          "baseline": {
+            "p": [
+              0.34493209713803885,
+              0.6550679028619611
+            ],
+            "y": 1,
+            "logLoss": 0.4230163802285481,
+            "brier": 0.23795630327209094
+          }
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "date": "2026-12-07",
           "candidate": {
@@ -8747,12 +8854,12 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "exact-score",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
-        "logLoss": 3.143070944359112,
-        "brier": 0.9548497751618011,
+        "n": 11,
+        "logLoss": 3.139758767382167,
+        "brier": 0.9555394830382596,
         "mae": null,
         "meanBias": null,
         "ece10": null,
@@ -8760,9 +8867,9 @@
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
-        "logLoss": 3.1323131328553524,
-        "brier": 0.9540580745473504,
+        "n": 11,
+        "logLoss": 3.1299901083418047,
+        "brier": 0.9548131644168911,
         "mae": null,
         "meanBias": null,
         "ece10": null,
@@ -8770,8 +8877,8 @@
         "outsideGrid": 0
       },
       "pairedLogLossCI": {
-        "meanDelta": 0.01075781150375903,
-        "lower95": 0.004578765512153415,
+        "meanDelta": 0.009768659040362221,
+        "lower95": 0.0030115551435669907,
         "upper95": 0.012302573001660433,
         "blocks": 2,
         "replicates": 2000
@@ -8907,6 +9014,20 @@
           }
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "logLoss": 3.1066369976127173,
+            "brier": 0.9624365618028441,
+            "outsideGrid": false
+          },
+          "baseline": {
+            "logLoss": 3.106759863206323,
+            "brier": 0.9623640631122984,
+            "outsideGrid": false
+          }
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "date": "2026-12-07",
           "candidate": {
@@ -8927,24 +9048,24 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "comparison": "without-xgot",
       "market": "goals",
-      "fixtures": 10,
+      "fixtures": 11,
       "weeks": 2,
       "candidate": {
-        "n": 10,
+        "n": 11,
         "logLoss": null,
         "brier": null,
-        "mae": 1.033870381377209,
-        "meanBias": -0.009931275670578676,
+        "mae": 1.010750715673111,
+        "meanBias": -0.07989698321253802,
         "ece10": null,
         "calibrationBins": null,
         "outsideGrid": 0
       },
       "baseline": {
-        "n": 10,
+        "n": 11,
         "logLoss": null,
         "brier": null,
-        "mae": 1.027549341379712,
-        "meanBias": -0.007520353341779062,
+        "mae": 1.0049948769462673,
+        "meanBias": -0.07769579691178262,
         "ece10": null,
         "calibrationBins": null,
         "outsideGrid": 0
@@ -9060,6 +9181,18 @@
           "baseline": {
             "mae": 1.1401433535939796,
             "meanBias": 0.9701238672238796
+          }
+        },
+        {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "date": "2026-12-11",
+          "candidate": {
+            "mae": 0.7795540586321315,
+            "meanBias": -0.7795540586321315
+          },
+          "baseline": {
+            "mae": 0.7794502326118181,
+            "meanBias": -0.7794502326118181
           }
         },
         {
@@ -10832,9 +10965,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "home",
       "metric": "shotsTotal",
-      "fixtures": 10,
-      "mae": 4.7700000000000005,
-      "meanBias": -3.63,
+      "fixtures": 11,
+      "mae": 4.745454545454546,
+      "meanBias": -3.709090909090909,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -10921,6 +11054,15 @@
           "meanBias": -8.2
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "home",
+          "metric": "shotsTotal",
+          "mean": 14.5,
+          "actual": 19,
+          "mae": 4.5,
+          "meanBias": -4.5
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "home",
           "metric": "shotsTotal",
@@ -10936,9 +11078,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "home",
       "metric": "shotsOnTarget",
-      "fixtures": 10,
-      "mae": 2.03,
-      "meanBias": -0.9299999999999999,
+      "fixtures": 11,
+      "mae": 1.8909090909090907,
+      "meanBias": -0.8909090909090908,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11025,6 +11167,15 @@
           "meanBias": 1.5
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "home",
+          "metric": "shotsOnTarget",
+          "mean": 4.5,
+          "actual": 5,
+          "mae": 0.5,
+          "meanBias": -0.5
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "home",
           "metric": "shotsOnTarget",
@@ -11040,9 +11191,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "home",
       "metric": "corners",
-      "fixtures": 10,
-      "mae": 3.18,
-      "meanBias": -1.8399999999999999,
+      "fixtures": 11,
+      "mae": 2.972727272727272,
+      "meanBias": -1.7545454545454546,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11129,6 +11280,15 @@
           "meanBias": -6
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "home",
+          "metric": "corners",
+          "mean": 5.1,
+          "actual": 6,
+          "mae": 0.9000000000000004,
+          "meanBias": -0.9000000000000004
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "home",
           "metric": "corners",
@@ -11144,9 +11304,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "home",
       "metric": "fouls",
-      "fixtures": 10,
-      "mae": 2.2,
-      "meanBias": -1.44,
+      "fixtures": 11,
+      "mae": 2.036363636363636,
+      "meanBias": -1.2727272727272725,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11233,6 +11393,15 @@
           "meanBias": 0.40000000000000036
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "home",
+          "metric": "fouls",
+          "mean": 11.4,
+          "actual": 11,
+          "mae": 0.40000000000000036,
+          "meanBias": 0.40000000000000036
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "home",
           "metric": "fouls",
@@ -11248,9 +11417,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "home",
       "metric": "cards",
-      "fixtures": 10,
-      "mae": 1.1199999999999999,
-      "meanBias": 0.42000000000000004,
+      "fixtures": 11,
+      "mae": 1.0363636363636362,
+      "meanBias": 0.36363636363636365,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11337,6 +11506,15 @@
           "meanBias": 1.2
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "home",
+          "metric": "cards",
+          "mean": 1.8,
+          "actual": 2,
+          "mae": 0.19999999999999996,
+          "meanBias": -0.19999999999999996
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "home",
           "metric": "cards",
@@ -11352,9 +11530,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "away",
       "metric": "shotsTotal",
-      "fixtures": 10,
-      "mae": 5.7299999999999995,
-      "meanBias": 1.3699999999999999,
+      "fixtures": 11,
+      "mae": 5.4363636363636365,
+      "meanBias": 1.018181818181818,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11441,6 +11619,15 @@
           "meanBias": 7.9
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "away",
+          "metric": "shotsTotal",
+          "mean": 16.5,
+          "actual": 19,
+          "mae": 2.5,
+          "meanBias": -2.5
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "away",
           "metric": "shotsTotal",
@@ -11456,9 +11643,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "away",
       "metric": "shotsOnTarget",
-      "fixtures": 10,
-      "mae": 2.1900000000000004,
-      "meanBias": 0.73,
+      "fixtures": 11,
+      "mae": 2.4272727272727277,
+      "meanBias": 0.22727272727272727,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11545,6 +11732,15 @@
           "meanBias": 1.4000000000000004
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "away",
+          "metric": "shotsOnTarget",
+          "mean": 6.2,
+          "actual": 11,
+          "mae": 4.8,
+          "meanBias": -4.8
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "away",
           "metric": "shotsOnTarget",
@@ -11560,9 +11756,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "away",
       "metric": "corners",
-      "fixtures": 10,
-      "mae": 2.2600000000000002,
-      "meanBias": 0.8800000000000001,
+      "fixtures": 11,
+      "mae": 2.1,
+      "meanBias": 0.8454545454545456,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11649,6 +11845,15 @@
           "meanBias": 1.5999999999999996
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "away",
+          "metric": "corners",
+          "mean": 6.5,
+          "actual": 6,
+          "mae": 0.5,
+          "meanBias": 0.5
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "away",
           "metric": "corners",
@@ -11664,9 +11869,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "away",
       "metric": "fouls",
-      "fixtures": 10,
-      "mae": 2.4099999999999993,
-      "meanBias": 0.7300000000000001,
+      "fixtures": 11,
+      "mae": 2.563636363636363,
+      "meanBias": 0.290909090909091,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11753,6 +11958,15 @@
           "meanBias": 4.800000000000001
         },
         {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "away",
+          "metric": "fouls",
+          "mean": 13.9,
+          "actual": 18,
+          "mae": 4.1,
+          "meanBias": -4.1
+        },
+        {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",
           "side": "away",
           "metric": "fouls",
@@ -11768,9 +11982,9 @@
       "modelKey": "2f2e8bf3f91b1c1e7e3f4cf27938f76c27602b5a8804b023616455824f1ea3d5",
       "side": "away",
       "metric": "cards",
-      "fixtures": 10,
-      "mae": 1.0500000000000003,
-      "meanBias": -0.36999999999999994,
+      "fixtures": 11,
+      "mae": 1.2272727272727275,
+      "meanBias": -0.609090909090909,
       "baseline": null,
       "status": "diagnostic-only-no-comparative-baseline",
       "predictiveUseApproved": false,
@@ -11855,6 +12069,15 @@
           "actual": 1,
           "mae": 0.8,
           "meanBias": 0.8
+        },
+        {
+          "fixtureId": "udinese-frosinone-2026-27-md-15",
+          "side": "away",
+          "metric": "cards",
+          "mean": 2,
+          "actual": 5,
+          "mae": 3,
+          "meanBias": -3
         },
         {
           "fixtureId": "venezia-sassuolo-2026-27-md-14",

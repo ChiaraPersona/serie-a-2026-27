@@ -8,8 +8,11 @@ const { readJsonFile, writeSisalDataset } = require('./sisal/dataset-store.cjs')
 const root = path.resolve(__dirname, '..');
 async function main() {
   const competitionKey = 'serie-a';
+  const matchdayIndex = process.argv.indexOf('--matchday');
+  const matchday = matchdayIndex >= 0 ? Number(process.argv[matchdayIndex + 1]) : 14;
+  assert(Number.isInteger(matchday) && matchday > 0 && matchday <= 38, '--matchday non valido');
   const competition = readJsonFile(path.join(root, 'data/sources/sisal-odds.json')).competitions[competitionKey];
-  const fixtures = readJsonFile(path.join(root, competition.matchSource)).filter(f => f.competition === 'serie-a' && f.matchday === 14);
+  const fixtures = readJsonFile(path.join(root, competition.matchSource)).filter(f => f.competition === 'serie-a' && f.matchday === matchday);
   assert.equal(fixtures.length, 10);
   const dateIndex = process.argv.indexOf('--date');
   const date = dateIndex >= 0 ? process.argv[dateIndex + 1] : null;
@@ -28,13 +31,13 @@ async function main() {
   assert(capture.responses.length, 'Nessuna risposta Sisal');
   assert(capture.detailRequests.every(r => r.status === 200), 'Dettagli Sisal incompleti');
   const rawFile = `data/raw/odds/sisal/${competitionKey}/${retrievedAt.replace(/[:.]/g, '-')}.json.gz`;
-  const artifact = { provider: 'sisal', competition: competitionKey, retrievedAt, sourceUrl: competition.url, requestedMatchday: 14, requestedFixtures: requestedFixtures.map(f => f.id), acquisition: 'public-page-browser-cdp', ...capture };
+  const artifact = { provider: 'sisal', competition: competitionKey, retrievedAt, sourceUrl: competition.url, requestedMatchday: matchday, requestedFixtures: requestedFixtures.map(f => f.id), acquisition: 'public-page-browser-cdp', ...capture };
   fs.mkdirSync(path.dirname(path.join(root, rawFile)), { recursive: true });
   fs.writeFileSync(path.join(root, rawFile), zlib.gzipSync(JSON.stringify(artifact) + '\n', { level: 9 }));
   const normalized = normalizeSisalCapture({ capture: artifact, competitionKey, competition, rawFile, root });
   const updated = normalized.events.filter(e => ids.has(e.canonicalMatchId)).map(e => ({ ...e, retrievedAt, rawFile }));
   const updatedIds = new Set(updated.map(e => e.canonicalMatchId));
-  assert.equal(updatedIds.size, ids.size, `Copertura MD14 incompleta: ${updatedIds.size}/${ids.size}; raw conservato, dataset invariato`);
+  assert.equal(updatedIds.size, ids.size, `Copertura MD${matchday} incompleta: ${updatedIds.size}/${ids.size}; raw conservato, dataset invariato`);
   assert(updated.every(e => e.markets.length), 'Evento senza mercati');
   const retained = previous.events.filter(e => !updatedIds.has(e.canonicalMatchId)).map(e => ({ ...e, retrievedAt: e.retrievedAt || previous.retrievedAt, rawFile: e.rawFile || previous.rawFile }));
   const events = [...retained, ...updated];
