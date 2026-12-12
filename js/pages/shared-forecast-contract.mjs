@@ -110,8 +110,16 @@ function teamShotEventKey(leg,fixture){
 
 export function sharedForecastsForMatch(marketCatalog,matchId,match=null){
   const fixture=(marketCatalog?.matches||[]).find(match=>match.matchId===matchId);
+  // MD15: expose existing unquoted projections for consultation without approving a bet.
+  const consultation=leg=>/-2026-27-md-15$/.test(matchId)
+    && isUnquotedIndividualForecast(leg)
+    && leg.lineupEligibility?.eligible!==false
+    && leg.forecastStatus!=='withdrawn'
+    && (!globalThis.officialStarterPolicy||globalThis.officialStarterPolicy.eligible(leg))
+    && leg.suggestionAnalysis?.reasons?.length===1
+    && leg.suggestionAnalysis.reasons[0]==='QUOTE_UNAVAILABLE';
   const published=uniqueForecastContracts((fixture?.selections||[])
-    .filter(leg=>isPublishedForecast(leg,{archived:match?.id===matchId&&match?.status==='finished'}))
+    .filter(leg=>isPublishedForecast(leg,{archived:match?.id===matchId&&match?.status==='finished'})||consultation(leg))
     .sort((left,right)=>Number(left.suggestionAnalysis?.rank??Number.MAX_SAFE_INTEGER)-Number(right.suggestionAnalysis?.rank??Number.MAX_SAFE_INTEGER)||String(left.selectionId).localeCompare(String(right.selectionId),"it")));
   const teams={homeTeam:match?.homeTeam||fixture?.homeTeam,awayTeam:match?.awayTeam||fixture?.awayTeam};
   const quotedEvents=new Set(published.filter(hasVerifiedPlayableQuote).map(leg=>teamShotEventKey(leg,teams)).filter(Boolean));

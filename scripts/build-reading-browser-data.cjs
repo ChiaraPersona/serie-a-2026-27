@@ -29,8 +29,8 @@ function build({matchday=null,refreshArchived=false}={}){
   const id=match.id,ids=[match.homeTeam,match.awayTeam],day=match.matchday,code=String(day).padStart(2,'0'),forecastFile=day===1?'schedina.json':`schedina-md${code}.json`;
   if(!catalogs.has(day))catalogs.set(day,artifact(`data/normalized/reading-md${code}-market-catalog.json`)||artifact('data/normalized/'+forecastFile));
   const source=catalogs.get(day),catalog=source?.marketCatalog;
-  // Only suggested contracts can reach sharedForecastsForMatch/reconciliation.
-  const forecastDataset=source?{matchday:day,marketCatalog:{matches:(catalog?.matches||[]).filter(m=>m.matchId===id).map(m=>({matchId:m.matchId,selections:m.selections.filter(l=>l.suggestionAnalysis?.suggested===true)}))}}:null;
+  // MD15 also carries unquoted individual projections; the shared view keeps them consultation-only.
+  const forecastDataset=source?{matchday:day,marketCatalog:{matches:(catalog?.matches||[]).filter(m=>m.matchId===id).map(m=>({matchId:m.matchId,selections:m.selections.filter(l=>l.suggestionAnalysis?.suggested===true||(day===15&&l.catalogOrigin==='prediction-v2-player-forecast'&&l.betSelection?.quote?.availability==='UNAVAILABLE'))}))}}:null;
   const previousFile=`data/generated/readings/matches/${id}.json`;
   if(!refreshArchived&&matchday===null&&match.status==='finished'&&fs.existsSync(path.join(root,previousFile))&&fs.existsSync(path.join(root,`data/generated/readings/catalogs/${id}.json`))){
    const officialFixtures=artifact('data/sources/official-lineups-2026-27.json')?.fixtures.filter(f=>f.matchId===id);
