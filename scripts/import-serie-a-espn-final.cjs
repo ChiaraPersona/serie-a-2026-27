@@ -31,7 +31,7 @@ exports.importFinal=({config,resolve,teamsBefore})=>{
  for(const side of ['home','away']){
   const team=config[side].slug,r=d.rosters.find(r=>r.homeAway===side),s=map(d.boxscore.teams.find(t=>t.homeAway===side).statistics);
   formations[side]=r.formation;teamStats[side]=Object.fromEntries(Object.entries({shots:'totalShots',shotsOnTarget:'shotsOnTarget',fouls:'foulsCommitted',corners:'wonCorners',possessionPct:'possessionPct',yellowCards:'yellowCards',redCards:'redCards',offsides:'offsides',saves:'saves',passes:'totalPasses',accuratePasses:'accuratePasses',hitWoodwork:'hitWoodwork',expectedGoals:'expectedGoals'}).map(([k,v])=>[k,s[v]??null]));
-  rows[side]=r.roster.filter(p=>map(p.stats).appearances===1).map(p=>{const stats=map(p.stats),ref=refs.get(p.athlete.id),out=substitutions.find(e=>e.playerOutId&&e.playerOutId===ref.playerId),ins=substitutions.find(e=>e.playerInId&&e.playerInId===ref.playerId);const end=out?Math.min(90,out.minute):90,start=p.starter?0:ins?Math.min(90,ins.minute):null;return {...ref,starter:!!p.starter,minutes:start===null?null:end-start,minutesStatus:'estimated-regulation-time',rating:null,goals:stats.totalGoals??null,assists:stats.goalAssists??null,shots:stats.totalShots??null,shotsOnTarget:stats.shotsOnTarget??null,foulsCommitted:stats.foulsCommitted??null,foulsWon:stats.foulsSuffered??null,expectedGoals:null,hitWoodwork:null};});
+  rows[side]=r.roster.filter(p=>map(p.stats).appearances===1).map(p=>{const stats=map(p.stats),ref=refs.get(p.athlete.id),out=substitutions.find(e=>ref.playerId?e.playerOutId===ref.playerId:e.team===team&&e.playerOut===ref.player),ins=substitutions.find(e=>ref.playerId?e.playerInId===ref.playerId:e.team===team&&e.playerIn===ref.player);const end=out?Math.min(90,out.minute):90,start=p.starter?0:ins?Math.min(90,ins.minute):null;return {...ref,starter:!!p.starter,minutes:start===null?null:end-start,minutesStatus:'estimated-regulation-time',rating:null,goals:stats.totalGoals??null,assists:stats.goalAssists??null,shots:stats.totalShots??null,shotsOnTarget:stats.shotsOnTarget??null,foulsCommitted:stats.foulsCommitted??null,foulsWon:stats.foulsSuffered??null,expectedGoals:null,hitWoodwork:null};});
   assert.equal(rows[side].filter(p=>p.starter).length,11);
   for(const [pf,tf]of [['shots','shots'],['shotsOnTarget','shotsOnTarget'],['foulsCommitted','fouls']]){assert(rows[side].every(p=>Number.isFinite(p[pf])));assert.equal(rows[side].reduce((n,p)=>n+p[pf],0),teamStats[side][tf],team+' '+pf);}
   didNotPlay[side]=r.roster.filter(p=>map(p.stats).appearances===0).map(p=>refs.get(p.athlete.id));
@@ -40,8 +40,22 @@ exports.importFinal=({config,resolve,teamsBefore})=>{
  const result={matchId:config.matchId,status:'finished',score:{home:score('home'),away:score('away')},halfTimeScore:{home:half('home'),away:half('away')},formations,scorers,bookings,substitutions,didNotPlay,teamStats,playerStats:rows,sourceUrl:config.url,attendance:d.gameInfo?.attendance??null,mvp:null,coverage:{teamStats:'partial',playerStats:'partial',participation:'available',bookings:'complete',substitutions:'complete',teamMarketSubjects:'canonical',note:'Referto finale disponibile. Minuti stimati sui 90 regolamentari; xG, valutazioni e pali/traverse non disponibili. Nessuna liquidazione certificata.'}};
  const context={...result,homeTeam:config.home.slug,awayTeam:config.away.slug};for(let i=0;i<bookings.length;i++)bookings[i]=normalizeEvent(bookings[i],context);
  for(const side of ['home','away']){const counts=eventCounts(context,config[side].slug);Object.assign(teamStats[side],counts.value,{disciplinaryAggregation:counts});}
- const woodworkVerification=verifyNoWoodwork(d);
+ const woodworkEvents=(d.commentary||[]).filter(e=>e.play?.type?.type==='shot-hit-woodwork');
+ let woodworkVerification;
+ if(!woodworkEvents.length)woodworkVerification=verifyNoWoodwork(d);
+ else {
+  const check=structuredClone(d);
+  // Count each recorded woodwork shot exactly once in the complete shot ledger.
+  for(const e of check.commentary)if(e.play?.type?.type==='shot-hit-woodwork')e.text='Attempt missed.';
+  woodworkVerification={...verifyNoWoodwork(check),status:'verified-attributed',woodworkEvents:woodworkEvents.length};
+ }
  for(const side of ['home','away']){teamStats[side].hitWoodwork=0;for(const p of rows[side])p.hitWoodwork=0;}
+ for(const e of woodworkEvents){
+  const providerTeam=d.boxscore.teams.find(t=>t.team.displayName===e.play.team?.displayName);assert(providerTeam,'Unknown woodwork team');
+  const side=providerTeam.homeAway,team=config[side].slug,name=e.play.participants?.[0]?.athlete?.displayName;
+  const id=resolve(team,name),player=rows[side].find(p=>id&&p.playerId===id);assert(player,'Unresolved woodwork player: '+name);
+  player.hitWoodwork++;teamStats[side].hitWoodwork++;
+ }
  result.coverage.woodworkVerification=woodworkVerification;
  result.coverage.note='Referto finale disponibile, inclusi pali/traverse verificati con cronaca completa e totale dei tiri riconciliato. Minuti stimati sui 90 regolamentari; xG e valutazioni non disponibili. Nessuna liquidazione certificata.';
  return {result,overlay:[config.url,config.home.abbr,rows.home.map(p=>[p.player,p.shots,p.shotsOnTarget,p.foulsCommitted,p.foulsWon]),config.away.abbr,rows.away.map(p=>[p.player,p.shots,p.shotsOnTarget,p.foulsCommitted,p.foulsWon])],unresolved};

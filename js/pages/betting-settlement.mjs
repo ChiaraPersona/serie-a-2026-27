@@ -343,6 +343,13 @@ export function settleLeg(leg,match){
     return period&&side?settleThreshold(selection,period[side],threshold):unavailable();
   }
   if(market==="U/O SQUADRA X")return settleThreshold(selection,teamScoreFromLabel(leg,match),threshold);
+  if(market==="ENTRAMBE LE SQUADRE ALMENO X TIRI IN PORTA"){
+    const minimum=Number(normalized(leg?.variant).match(/ALMENO\s+(\d+(?:\.\d+)?)/)?.[1]);
+    const h=match?.teamStats?.home?.shotsOnTarget,a=match?.teamStats?.away?.shotsOnTarget;
+    if(!finite(minimum)||!finite(h)||!finite(a)||!["SI","NO"].includes(selection))return unavailable();
+    const both=Number(h)>=minimum&&Number(a)>=minimum;
+    return resultStatus(selection==="SI"?both:!both);
+  }
   if(market==="ENTRAMBE ALMENO X CORNER"){
     const minimum=Number(normalized(`${leg?.variant||""} ${leg?.label||""}`).match(/ALMENO\s+(\d+(?:\.\d+)?)/)?.[1]);
     const homeCorners=match?.teamStats?.home?.corners,awayCorners=match?.teamStats?.away?.corners;

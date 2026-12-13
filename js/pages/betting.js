@@ -1,7 +1,7 @@
 import {icon} from '../components/icon.mjs';
 const release=new URL(import.meta.url).searchParams.get("v")||"development";
 const [{settleLeg:settleStrictLeg,settleArchivedLeg},{createPersonalBetslipStore},{hasVerifiedPlayableQuote,isUnquotedIndividualForecast,sharedForecastsForMatch,isCanonicalModelForecast,uniqueForecastContracts,publicForecastLabel,meetsMinimumPublicOdds,isExcludedStraightDraw},{loadChampionsWorkspaceMd3Derived},{championsAuditDisplay},{settleMd3Leg},{archiveContractStats}]=await Promise.all([
- import('./betting-settlement.mjs?v=20261109-md11-results'),
+ import('./betting-settlement.mjs?v=20261213-md15-results'),
  import('./personal-betslip-store.mjs?v=20261102-champions-no-draw'),
  import('./shared-forecast-contract.mjs?v=20261102-champions-no-draw'),
  import('./champions-workspace-catalog.mjs?v=20261208-md6'),
