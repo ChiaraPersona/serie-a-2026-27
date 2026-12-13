@@ -1,4 +1,5 @@
 // Editorial MD12 snapshot. No operational model inputs.
+import {matchNarrativeMarkup} from './match-narrative.mjs?v=20261213-joint-budget';
 const expectations = {
   "atalanta-inter-2026-27-md-12": {
     "date": "2026-11-22",
@@ -92,9 +93,9 @@ const expectations = {
   }
 };
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function serieAMatchExpectationMarkup(fixture){
+export function serieAMatchExpectationMarkup(fixture,model){
  const entry=expectations[fixture.id];
- if(!entry||fixture.status!=='scheduled'||fixture.date!==entry.date)return '';
+ if(!entry||fixture.status!=='scheduled'||fixture.date!==entry.date)return matchNarrativeMarkup(model);
  return entry.paragraphs.map((text,index)=>{
   let html=escape(text);
   if(index===0||index===3)html=html.replace(/^(.+?\.)(?= |$)/,'<strong>$1</strong>');

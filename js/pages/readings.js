@@ -238,11 +238,11 @@ function renderTacticalBaselines(match,dataset,teams){
     let finishReading=null;
   if(isReadingPilot('serie-a',activeReadingMatch?.id,location.search)&&typeof document.createElement==='function'){
     try{
-      const [{adaptSerieAReading},{mountReadingShell,prepareReadingShell},{serieAMatchExpectationMarkup}]=await Promise.all([import('./reading-detail/serie-a-adapter.mjs?v=20261022-assets-v1'),import('./reading-detail/shell.mjs?v=20261210-european-md15'),import('./reading-detail/serie-a-expectation.mjs?v=20261120-md12-expectation-v1')]);
+      const [{adaptSerieAReading},{mountReadingShell,prepareReadingShell},{serieAMatchExpectationMarkup}]=await Promise.all([import('./reading-detail/serie-a-adapter.mjs?v=20261022-assets-v1'),import('./reading-detail/shell.mjs?v=20261210-european-md15'),import('./reading-detail/serie-a-expectation.mjs?v=20261213-every-match-narrative')]);
       const analysis={match:activeReadingMatch,matches,teamDirectory,styles:teamStyleProfiles,referees:refereeProfiles,reading:activeReading,history:headToHeadData?.fixtures?.find(f=>f.fixtureId===activeReadingMatch.id),lineups:[activeReadingMatch.homeTeam,activeReadingMatch.awayTeam].map(id=>{const team=teamDirectory.teams.find(t=>t.id===id);return {team,lineup:fixtureLineupForMatch(activeReadingMatch,team,teamDirectory)}})};
       const model=adaptSerieAReading({match:activeReadingMatch,teams,teamDirectory,prediction:activePrediction,marketCatalog:forecastDataset?.marketCatalog,formation:formationPresentation(activeReadingMatch,teamDirectory),analysis});
       const prepared=await prepareReadingShell(model);
-      const expectation=serieAMatchExpectationMarkup(activeReadingMatch);
+      const expectation=serieAMatchExpectationMarkup(activeReadingMatch,model);
       finishReading=store=>mountReadingShell(model,undefined,{store,prepared,matchExpectation:!!expectation,extend:expectation?({groups})=>{groups.get('aspettativa').lastElementChild.innerHTML=expectation;}:undefined});
     }catch(error){delete document.body.dataset.readingDetailTheme;console.warn('Lettura: vista precedente mantenuta.',error)}
   }

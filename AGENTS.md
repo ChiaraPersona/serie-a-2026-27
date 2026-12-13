@@ -1,5 +1,9 @@
 # Formazioni ufficiali e mercati individuali
 
+## Modello individuale per le prossime previsioni
+
+Dal 12 dicembre 2026 usare il modello `starter-substitute-joint-budget-v1` per i tiri individuali delle prossime fixture Serie A, tramite la policy canonica `data/sources/serie-a-starter-substitute-budget-policy.json`. Non limitarlo alla lista storica MD13. In caso di dati insufficienti mantenere N/D e non ripiegare sulle precedenti proiezioni dei tiri. Non ricalcolare retroattivamente le gare iniziate o concluse. Il modello non e ancora validato statisticamente; non modificare soglie di approvazione o attribuire probabilita individuali ai DUO. Dal 13 dicembre 2026 applicare lo stesso budget condiviso anche ai SOT, usando baseline SOT, minuti condizionati alla partenza da titolare e subentranti. Budget incompleti o SOT incompatibili con i tiri restano N/D, senza fallback al vecchio modello. Per ogni partita conservare la parte testuale Aspettativa Gara, specifica della fixture e basata solo su informazioni precedenti alla gara; non limitarla a una giornata hardcoded.
+
 Quando l'utente consegna una formazione ufficiale, acquisire entrambi gli undici nella fonte canonica della competizione. Lo stato probabile non attiva il filtro definitivo.
 
 Per le sole fixture aggiornate, eseguire i builder esistenti di integrazione e previsione, utilizzando statistiche individuali, minuti previsti, ruolo, avversario e matchup. Non cambiare formule, pesi o criteri di approvazione. Confrontare ogni mercato individuale pubblicato con gli undici ufficiali, inclusi preferiti, cartellini, DUO, sostituti e pali/traverse. Rimuovere i non titolari dalle selezioni operative e conservarli esclusivamente nell'archivio tecnico.

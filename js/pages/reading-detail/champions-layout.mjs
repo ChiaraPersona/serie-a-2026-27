@@ -6,6 +6,7 @@ import {readArtifact} from './evidence.mjs?v=20261115-archive-v1';
 import {latestReferenceLineups} from './champions-lineup-reference.mjs?v=20261113-lineup-reference';
 import {numberChampionsLineups} from '../../components/champions-shirt-numbers.mjs?v=20261119-lineup-numbers';
 import {matchExpectationMarkup} from './champions-expectation.mjs?v=20261120-expectation-section-v7';
+import {matchNarrativeMarkup} from './match-narrative.mjs?v=20261213-joint-budget';
 
 // Adapt existing MD3 artifacts for the shared presentation; never recalculate them.
 export async function mountChampionsReading({fixture,prediction,probableFixture,branding,analysis,refereeMarkup,probableMarkup,playerMatchHistory,extend}){
@@ -31,7 +32,8 @@ export async function mountChampionsReading({fixture,prediction,probableFixture,
    for(const node of [...referee.querySelectorAll('.rf-season,.rf-indicators,.rf-note')])sample.append(node);
    referee.append(sample);root.append(referee);
  }
- const expectation=matchExpectationMarkup(fixture);
+ const narrative=matchNarrativeMarkup(model);
+ const expectation=matchExpectationMarkup(fixture)||(narrative?`<section class="rd-section rd-match-expectation" aria-labelledby="aspettativa-gara-title" data-match-expectation><header class="rd-section-heading"><h2 id="aspettativa-gara-title">Aspettativa Gara</h2></header><div class="rd-section-content">${narrative}</div></section>`:'');
  await mountReadingShell(model,root,{prepared,matchExpectation:!!expectation,extend:async context=>{
    const scenario=context.groups.get('scenario').lastElementChild;
    if(expectation){

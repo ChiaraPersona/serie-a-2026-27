@@ -45,7 +45,8 @@ function rotationEvidence(history, teamId, playerId, md, availableAt) {
   const games = history.filter(m => m.status === 'finished' && m.matchday < md && m.date < availableAt.slice(0, 10) && [m.homeTeam, m.awayTeam].includes(teamId))
     .sort((a, b) => a.matchday - b.matchday || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   let namedBenchSamples = 0, entries = 0, totalEntryMinutes = 0, minutes = 0, shots = 0, shotsCoverage = 0, starterAppearances = 0, starterMinutes = 0;
-  const evidenceMatchIds = [], shotSequence = [];
+  const evidenceMatchIds = [], shotSequence = [], shotsOnTargetSequence = [];
+  let shotsOnTarget = 0, shotsOnTargetCoverage = 0;
   for (const m of games) {
     const side = m.homeTeam === teamId ? 'home' : 'away';
     const rows = (m.playerStats?.[side] || []).filter(p => p.playerId === playerId);
@@ -58,6 +59,7 @@ function rotationEvidence(history, teamId, playerId, md, availableAt) {
       minutes += p.minutes;
       if (p.starter === true) { starterAppearances++; starterMinutes += p.minutes; }
       if (Number.isInteger(p.shots) && p.shots >= 0) { shots += p.shots; shotsCoverage++; shotSequence.push(p.shots); }
+      if (Number.isInteger(p.shotsOnTarget) && p.shotsOnTarget >= 0) { shotsOnTarget += p.shotsOnTarget; shotsOnTargetCoverage++; shotsOnTargetSequence.push(p.shotsOnTarget); }
       evidenceMatchIds.push(m.id);
     }
   }
@@ -67,6 +69,7 @@ function rotationEvidence(history, teamId, playerId, md, availableAt) {
   });
   return { namedBenchSamples, entries, totalEntryMinutes, evidenceMatchIds,
     current: { minutes, shots: shotsCoverage ? shots : null, shotsCoverage, shotsSequence: shotSequence,
+      shotsOnTarget: shotsOnTargetCoverage ? shotsOnTarget : null, shotsOnTargetCoverage, shotsOnTargetSequence,
       starterAppearances, starterMinutes, recentTeamMatches: recentStarterMinutes.length, recentStarts: recentStarterMinutes.length,
       recentAverageMinutes: mean(recentStarterMinutes), minuteConditioning: 'VALID_RECENT_STARTS_ONLY_NO_DNP_OR_BENCH_ZEROS' } };
 }
@@ -83,10 +86,10 @@ function jointBudget(target, starters, bench) {
   return result;
 }
 
-function individualEvidence(member, current) {
+function individualEvidence(member, current, key = 'shots') {
   const historic = member.previousSeason?.totals;
-  const historical = finite(historic?.minutes) && historic.minutes > 0 && finite(historic.per90?.shots);
-  const observedCurrent = finite(current?.minutes) && current.minutes > 0 && current.shotsCoverage >= CONFIG.minimumCurrentShotObservations && finite(current.shots);
+  const historical = finite(historic?.minutes) && historic.minutes > 0 && finite(historic.per90?.[key]);
+  const observedCurrent = finite(current?.minutes) && current.minutes > 0 && current[`${key}Coverage`] >= CONFIG.minimumCurrentShotObservations && finite(current[key]);
   return historical ? (observedCurrent ? 'OBSERVED_HISTORICAL_AND_CURRENT' : 'OBSERVED_HISTORICAL') : observedCurrent ? 'OBSERVED_CURRENT_WITH_EXISTING_ROLE_REGULARIZATION' : null;
 }
 
