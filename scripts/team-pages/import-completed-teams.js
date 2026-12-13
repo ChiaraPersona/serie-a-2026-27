@@ -453,6 +453,7 @@ async function buildTeam(teamId, teamConfig, entries, detailedRoles) {
     const player = {
       schemaVersion: 1, id: seed.id, name: seed.name, providerIds: { espn: seed.espnId, fantacalcio: seed.fantacalcioSourceId || null }, currentTeam: teamConfig.name, currentSeason: "2026/27",
       role: seed.role, detailedRole: inferredRole?.role || configuredDetailedRole || seed.role,
+      ...(seed.roleEvidence ? { roleEvidence: seed.roleEvidence } : {}),
       detailedRoles: inferredRole?.roles?.map(item => item.role) || [configuredDetailedRole || seed.role],
       detailedRoleSource: inferredRole ? "ESPN - posizione da titolare 2025/26" : configuredDetailedRole ? "Configurazione rosa" : "ESPN - ruolo rosa generico",
       detailedRoleEvidence: inferredRole ? { starts: inferredRole.starts, occurrences: inferredRole.occurrences, confidence: inferredRole.confidence, roles: inferredRole.roles } : null,
