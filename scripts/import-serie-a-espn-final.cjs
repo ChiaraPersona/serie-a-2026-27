@@ -4,7 +4,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {normalizeEvent,eventCounts}=require('../js/pages/disciplinary.mjs');
 const map=stats=>Object.fromEntries((stats||[]).map(s=>[s.name,Number(s.value??s.displayValue)]));
 function verifyNoWoodwork(d){
- const commentary=d.commentary||[],shots=commentary.filter(e=>/^(Attempt (?:missed|saved|blocked)\.|Goal!)/.test(e.text));
+ const commentary=d.commentary||[],shots=commentary.filter(e=>/^(Attempt (?:missed|saved|blocked)\.|Goal!|Penalty saved\.|Penalty missed[.!])/.test(e.text));
  assert(commentary.some(e=>/^First Half begins/.test(e.text))&&commentary.some(e=>/^First Half ends/.test(e.text))&&commentary.some(e=>/^Second Half begins/.test(e.text))&&commentary.some(e=>/^Second Half ends/.test(e.text)),'Incomplete commentary');
  assert(!commentary.some(e=>/\b(?:hits? (?:the )?(?:left |right )?post|hits? (?:the )?(?:crossbar|bar)|woodwork|off (?:the )?(?:post|crossbar))\b/i.test(e.text)),'Woodwork event requires individual attribution');
  const expected=d.boxscore.teams.reduce((n,t)=>n+map(t.statistics).totalShots,0);
