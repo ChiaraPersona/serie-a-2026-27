@@ -42615,5 +42615,759 @@
       "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
       "baselineApproved": false
     }
+  },
+  {
+    "matchId": "atalanta-genoa-2026-27-md-15",
+    "fixture": "Atalanta – Genoa",
+    "startsAt": "2026-12-14T17:30:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Éderson e suo eventuale sostituto 1+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Éderson e suo eventuale sostituto 1+ tiri",
+    "odds": 1.16,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 70.11,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "850021213",
+    "providerSelectionId": "5524737161",
+    "marketUpdatedAt": "2026-12-11T10:57:31.258Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:ederson:shots",
+    "semanticKeys": [
+      "prediction-v2-player:atalanta-genoa-2026-27-md-15:ederson:shots"
+    ],
+    "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:ederson:shots:1",
+    "playerId": "ederson",
+    "playerName": "Éderson",
+    "teamId": "atalanta",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "SOS Fanta",
+      "sourceUpdatedAt": "2026-12-10T21:59:05.226Z",
+      "playerId": "ederson",
+      "playerName": "Éderson"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:ederson:shots:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "atalanta-genoa-2026-27-md-15",
+        "provider": "sisal",
+        "providerMarketId": "850021213",
+        "providerSelectionId": "5524737161"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Éderson e suo eventuale sostituto 1+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "ederson",
+          "name": "Éderson",
+          "teamId": "atalanta"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "EDERSON U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "389693",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.16,
+        "verifiedAt": "2026-12-12T13:16:17.280Z",
+        "marketUpdatedAt": "2026-12-11T10:57:31.258Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/serie-a/2026-12-12T13-16-17-280Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "OUTSIDER",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Alta",
+          "reason": "storico 1.4 /90 su 2235 minuti; current 1.3 /90 su 1017 minuti; peso current effettivo 34.1% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 70.11,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelVersion": "starter-substitute-joint-budget-v1",
+          "status": "PRELIMINARY_USER_AUTHORIZED",
+          "statisticallyValidated": false,
+          "modelTarget": "player:ederson:shots:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over05",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": 2,
+          "predictionGeneratedAt": "2026-12-12T13:25:17.324Z",
+          "modelTarget": "player:ederson:shots:1+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:ederson:shots:1+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · EDERSON U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:ederson:shots",
+        "semanticKeys": [
+          "prediction-v2-player:atalanta-genoa-2026-27-md-15:ederson:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "qualified-shots-outsider",
+        "qualified-sot-outsider"
+      ],
+      "role": "Centrocampista",
+      "detailedRole": "Centrocampista centrale sinistro",
+      "expectedMinutes": 78.3,
+      "projectedShots": 1.2078,
+      "projectedShotsOnTarget": 0.5342,
+      "stability": "high",
+      "matchupEvidence": [
+        "canale left: 16.7%",
+        "vulnerabilita avversaria sulle fasce",
+        "15.5 tiri concessi/gara nel campione di sede",
+        "profilo CM sperimentale o non attivo"
+      ],
+      "outsiderScore": 56.8,
+      "outsiderConfidence": "high",
+      "individualModelProbabilityPct": 70.11,
+      "individualModelTarget": "player:ederson:shots:1+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 12,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:ederson:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    }
+  },
+  {
+    "matchId": "atalanta-genoa-2026-27-md-15",
+    "fixture": "Atalanta – Genoa",
+    "startsAt": "2026-12-14T17:30:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Rowe e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Rowe e suo eventuale sostituto 2+ tiri",
+    "odds": 1.16,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 59.97,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "850021090",
+    "providerSelectionId": "5524736630",
+    "marketUpdatedAt": "2026-12-11T10:57:30.305Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:rowe:shots",
+    "semanticKeys": [
+      "prediction-v2-player:atalanta-genoa-2026-27-md-15:rowe:shots"
+    ],
+    "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:rowe:shots:2",
+    "playerId": "rowe",
+    "playerName": "Rowe",
+    "teamId": "atalanta",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "SOS Fanta",
+      "sourceUpdatedAt": "2026-12-10T21:59:05.226Z",
+      "playerId": "rowe",
+      "playerName": "Rowe"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:rowe:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "atalanta-genoa-2026-27-md-15",
+        "provider": "sisal",
+        "providerMarketId": "850021090",
+        "providerSelectionId": "5524736630"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Rowe e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "rowe",
+          "name": "Rowe",
+          "teamId": "atalanta"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "ROWE JONATHAN U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "605124",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.16,
+        "verifiedAt": "2026-12-12T13:16:17.280Z",
+        "marketUpdatedAt": "2026-12-11T10:57:30.305Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/serie-a/2026-12-12T13-16-17-280Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "OUTSIDER",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Alta",
+          "reason": "storico 2.7 /90 su 1615 minuti; current 2.9 /90 su 568 minuti; peso current effettivo 34% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 59.97,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelVersion": "starter-substitute-joint-budget-v1",
+          "status": "PRELIMINARY_USER_AUTHORIZED",
+          "statisticallyValidated": false,
+          "modelTarget": "player:rowe:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": 2,
+          "predictionGeneratedAt": "2026-12-12T13:25:17.324Z",
+          "modelTarget": "player:rowe:shots:2+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:rowe:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · ROWE JONATHAN U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:rowe:shots",
+        "semanticKeys": [
+          "prediction-v2-player:atalanta-genoa-2026-27-md-15:rowe:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot",
+        "qualified-shots-outsider",
+        "qualified-sot-outsider"
+      ],
+      "role": "Centrocampista",
+      "detailedRole": "Trequartista sinistro",
+      "expectedMinutes": 74.1,
+      "projectedShots": 2.0212,
+      "projectedShotsOnTarget": 0.6757,
+      "stability": "high",
+      "matchupEvidence": [
+        "canale left: 16.7%",
+        "vulnerabilita avversaria sulle fasce",
+        "15.5 tiri concessi/gara nel campione di sede",
+        "profilo AM sperimentale o non attivo"
+      ],
+      "outsiderScore": 67.4,
+      "outsiderConfidence": "medium",
+      "individualModelProbabilityPct": 59.97,
+      "individualModelTarget": "player:rowe:shots:2+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 16,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:rowe:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    }
+  },
+  {
+    "matchId": "atalanta-genoa-2026-27-md-15",
+    "fixture": "Atalanta – Genoa",
+    "startsAt": "2026-12-14T17:30:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Rowe e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Rowe e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 1.5,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 49.12,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "850021228",
+    "providerSelectionId": "5524737185",
+    "marketUpdatedAt": "2026-12-11T10:57:30.828Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:rowe:sot",
+    "semanticKeys": [
+      "prediction-v2-player:atalanta-genoa-2026-27-md-15:rowe:sot"
+    ],
+    "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:rowe:sot:1",
+    "playerId": "rowe",
+    "playerName": "Rowe",
+    "teamId": "atalanta",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "SOS Fanta",
+      "sourceUpdatedAt": "2026-12-10T21:59:05.226Z",
+      "playerId": "rowe",
+      "playerName": "Rowe"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:rowe:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "atalanta-genoa-2026-27-md-15",
+        "provider": "sisal",
+        "providerMarketId": "850021228",
+        "providerSelectionId": "5524737185"
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Rowe e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "rowe",
+          "name": "Rowe",
+          "teamId": "atalanta"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "ROWE JONATHAN U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "605124",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.5,
+        "verifiedAt": "2026-12-12T13:16:17.280Z",
+        "marketUpdatedAt": "2026-12-11T10:57:30.828Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/serie-a/2026-12-12T13-16-17-280Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "OUTSIDER",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Media",
+          "reason": "storico 0.9 /90 su 1615 minuti; current 0.6 /90 su 568 minuti; peso current effettivo 29.8% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 49.12,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:rowe:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": 2,
+          "predictionGeneratedAt": "2026-12-12T13:25:17.324Z",
+          "modelTarget": "player:rowe:sot:1+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:rowe:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · ROWE JONATHAN U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:rowe:sot",
+        "semanticKeys": [
+          "prediction-v2-player:atalanta-genoa-2026-27-md-15:rowe:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots",
+        "primary-sot",
+        "qualified-shots-outsider",
+        "qualified-sot-outsider"
+      ],
+      "role": "Centrocampista",
+      "detailedRole": "Trequartista sinistro",
+      "expectedMinutes": 74.1,
+      "projectedShots": 2.0212,
+      "projectedShotsOnTarget": 0.6757,
+      "stability": "medium",
+      "matchupEvidence": [
+        "canale left: 16.7%",
+        "vulnerabilita avversaria sulle fasce",
+        "15.5 tiri concessi/gara nel campione di sede",
+        "profilo AM sperimentale o non attivo"
+      ],
+      "outsiderScore": 51.2,
+      "outsiderConfidence": "medium",
+      "individualModelProbabilityPct": 49.12,
+      "individualModelTarget": "player:rowe:sot:1+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 22,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:rowe:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    }
+  },
+  {
+    "matchId": "atalanta-genoa-2026-27-md-15",
+    "fixture": "Atalanta – Genoa",
+    "startsAt": "2026-12-14T17:30:00.000Z",
+    "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+    "variant": "Éderson e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "marketScope": "player",
+    "marketFamily": "Tiri in porta DUO",
+    "threshold": 0.5,
+    "selection": "OVER",
+    "label": "Éderson e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+    "odds": 2,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 41.39,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "850021227",
+    "providerSelectionId": "5524737183",
+    "marketUpdatedAt": "2026-12-11T10:57:30.978Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:ederson:sot",
+    "semanticKeys": [
+      "prediction-v2-player:atalanta-genoa-2026-27-md-15:ederson:sot"
+    ],
+    "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:ederson:sot:1",
+    "playerId": "ederson",
+    "playerName": "Éderson",
+    "teamId": "atalanta",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "SOS Fanta",
+      "sourceUpdatedAt": "2026-12-10T21:59:05.226Z",
+      "playerId": "ederson",
+      "playerName": "Éderson"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:atalanta-genoa-2026-27-md-15:ederson:sot:1",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "atalanta-genoa-2026-27-md-15",
+        "provider": "sisal",
+        "providerMarketId": "850021227",
+        "providerSelectionId": "5524737183"
+      },
+      "market": {
+        "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+        "variant": "Éderson e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+        "scope": "player",
+        "family": "Tiri in porta DUO",
+        "threshold": 0.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "ederson",
+          "name": "Éderson",
+          "teamId": "atalanta"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+          "variantName": "EDERSON U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28506",
+          "providerPlayerId": "389693",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": true,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 2,
+        "verifiedAt": "2026-12-12T13:16:17.280Z",
+        "marketUpdatedAt": "2026-12-11T10:57:30.978Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/serie-a/2026-12-12T13-16-17-280Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "OUTSIDER",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Media",
+          "reason": "storico 0.4 /90 su 2235 minuti; current 0.8 /90 su 1017 minuti; peso current effettivo 28% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 41.39,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelTarget": "player:ederson:sot:1+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": 2,
+          "predictionGeneratedAt": "2026-12-12T13:25:17.324Z",
+          "modelTarget": "player:ederson:sot:1+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:ederson:sot:1+",
+        "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · EDERSON U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:atalanta-genoa-2026-27-md-15:ederson:sot",
+        "semanticKeys": [
+          "prediction-v2-player:atalanta-genoa-2026-27-md-15:ederson:sot"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "qualified-shots-outsider",
+        "qualified-sot-outsider"
+      ],
+      "role": "Centrocampista",
+      "detailedRole": "Centrocampista centrale sinistro",
+      "expectedMinutes": 78.3,
+      "projectedShots": 1.2078,
+      "projectedShotsOnTarget": 0.5342,
+      "stability": "medium",
+      "matchupEvidence": [
+        "canale left: 16.7%",
+        "vulnerabilita avversaria sulle fasce",
+        "15.5 tiri concessi/gara nel campione di sede",
+        "profilo CM sperimentale o non attivo"
+      ],
+      "outsiderScore": 44.2,
+      "outsiderConfidence": "medium",
+      "individualModelProbabilityPct": 41.39,
+      "individualModelTarget": "player:ederson:sot:1+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 23,
+      "family": "sot",
+      "familyLabel": "Tiri in porta",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "sot:player:ederson:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    }
   }
 ]
