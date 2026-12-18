@@ -180,8 +180,8 @@ for(const match of league){
   assert(/^\d{4}-\d{2}-\d{2}$/.test(match.matchdayDate)&&(!match.date||/^\d{4}-\d{2}-\d{2}$/.test(match.date)),`Formato data non valido: ${match.id}`);
   assert(match.timezone==="Europe/Rome"&&Array.isArray(match.sources)&&match.sources.length,`Timezone/fonti mancanti: ${match.id}`);
   if(match.dateStatus==="confirmed")assert(match.date&&match.kickoff,`Data confermata incompleta: ${match.id}`);
-  if(match.matchday>16)assert(match.date===null&&match.kickoff===null&&match.dateStatus==="tbd",`Data inventata oltre la sedicesima giornata: ${match.id}`);
-  if(match.matchday<=16)assert(match.date&&match.kickoff&&match.dateStatus==="confirmed",`Programmazione confermata mancante: ${match.id}`);
+  if(match.matchday>21)assert(match.date===null&&match.kickoff===null&&match.dateStatus==="tbd",`Data inventata oltre la ventunesima giornata: ${match.id}`);
+  if(match.matchday<=21)assert(match.date&&match.kickoff&&match.dateStatus==="confirmed",`Programmazione confermata mancante: ${match.id}`);
   const home=counters.get(match.homeTeam),away=counters.get(match.awayTeam);home.total++;home.home++;away.total++;away.away++;
   home.opponents.set(match.awayTeam,(home.opponents.get(match.awayTeam)||0)+1);away.opponents.set(match.homeTeam,(away.opponents.get(match.homeTeam)||0)+1);
 }
@@ -198,7 +198,7 @@ assert(firstFive.length===50,"Prime cinque giornate incomplete");
 assert(firstFive.every(m=>m.dateStatus!=="tbd"),"Programmazione mancante nelle prime cinque giornate");
 assert(provisional.length===0,`Gare ancora provvisorie dopo il C.U. 20: ${provisional.length}`);
 const scheduleUpdates=JSON.parse(fs.readFileSync(path.join(root,"data/sources/serie-a-schedule-updates-2026-27.json"),"utf8"));
-assert(scheduleUpdates.matches.length===80&&new Set(scheduleUpdates.matches.map(m=>m.matchId)).size===80,"Aggiornamenti calendario incompleti o duplicati");
+assert(scheduleUpdates.matches.length===130&&new Set(scheduleUpdates.matches.map(m=>m.matchId)).size===130,"Aggiornamenti calendario incompleti o duplicati");
 for(const update of scheduleUpdates.matches){const match=league.find(m=>m.id===update.matchId);const source=scheduleUpdates.sources.find(s=>s.id===update.sourceId);assert(match&&source&&match.date===update.date&&match.kickoff===update.kickoff&&!match.scheduleAlternatives&&match.sources.some(s=>s.sourceUrl===source.sourceUrl),`Programmazione non sincronizzata con il comunicato: ${update.matchId}`);}
 assert(league.every(m=>!m.isDemo)&&teams.every(t=>!t.isDemo),"Dati demo ancora presenti");
 assert(previousStandings.season==="2025-26"&&previousStandings.status==="final","Metadati classifica 2025/26 non validi");

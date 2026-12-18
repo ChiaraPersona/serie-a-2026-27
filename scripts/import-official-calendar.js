@@ -9,6 +9,30 @@ const retrievedAt = "2026-07-18";
 const calendarUrl = "https://images.legaseriea.it/image/private/fl_attachment/prd/blpfycdm1ozusg4otblb.pdf";
 const scheduleUrl = "https://images.legaseriea.it/image/private/fl_attachment/prd/czailts3apyt3kuxjran.pdf";
 const clubIndexUrl = "https://www.legaseriea.it/team/index";
+// Apply only the requested calendar overlay, preserving results and other data.
+if (process.argv.includes('--schedule-only')) {
+  const updates = JSON.parse(fs.readFileSync(path.join(root,'data/sources/serie-a-schedule-updates-2026-27.json'),'utf8'));
+  const matches = JSON.parse(fs.readFileSync(path.join(output,'matches.json'),'utf8'));
+  const from = Number(process.argv[process.argv.indexOf('--from-matchday')+1]);
+  const to = Number(process.argv[process.argv.indexOf('--to-matchday')+1]);
+  if (!Number.isInteger(from) || !Number.isInteger(to) || from<1 || to>38 || from>to) throw Error('Intervallo giornate non valido');
+  const seen = new Set();
+  for (const update of updates.matches) {
+    const match = matches.find(m=>m.id===update.matchId);
+    if (!match || match.matchday<from || match.matchday>to) continue;
+    const source = updates.sources.find(s=>s.id===update.sourceId);
+    if (!source || seen.has(match.id) || !/^202[67]-\d{2}-\d{2}$/.test(update.date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(update.kickoff) || match.status!=='scheduled') throw Error('Overlay non valido: '+match.id);
+    seen.add(match.id);
+    Object.assign(match,{date:update.date,kickoff:update.kickoff,dateStatus:'confirmed'});
+    delete match.scheduleAlternatives;
+    match.sources=match.sources.filter(s=>s.id!==source.id);
+    match.sources.push({...source,note:'Programmazione aggiornata verificata.'});
+  }
+  if (seen.size!==(to-from+1)*10) throw Error('Copertura calendario incompleta');
+  fs.writeFileSync(path.join(output,'matches.json'),JSON.stringify(matches,null,2)+'\n');
+  console.log(`Aggiornate soltanto date e orari di ${seen.size} gare MD${from}-${to}.`);
+  return;
+}
 const teamColorSource = JSON.parse(fs.readFileSync(path.join(root, "data/sources/team-pages/footylogos-club-colors.json"), "utf8"));
 const refereeAssignments = JSON.parse(fs.readFileSync(path.join(root, "data/sources/referee-assignments-2026-27.json"), "utf8"));
 function applyRefereeAssignments(matches, matchdays) {
@@ -194,7 +218,7 @@ const updatedFixtureIds = new Set();
 for (const update of scheduleUpdates.matches) {
   const match = matchById.get(update.matchId);
   const source = scheduleUpdates.sources.find(item => item.id === update.sourceId);
-  if (!match || !source || updatedFixtureIds.has(update.matchId) || !/^2026-\d{2}-\d{2}$/.test(update.date) || !/^\d{2}:\d{2}$/.test(update.kickoff)) throw new Error(`Aggiornamento calendario non valido: ${update.matchId}`);
+  if (!match || !source || updatedFixtureIds.has(update.matchId) || !/^202[67]-\d{2}-\d{2}$/.test(update.date) || !/^\d{2}:\d{2}$/.test(update.kickoff)) throw new Error(`Aggiornamento calendario non valido: ${update.matchId}`);
   updatedFixtureIds.add(update.matchId);
   Object.assign(match, {date:update.date, kickoff:update.kickoff, dateStatus:"confirmed"});
   delete match.scheduleAlternatives;

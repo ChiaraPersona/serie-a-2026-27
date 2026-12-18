@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Serie A player",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "currentTeam",
+    "currentSeason",
+    "role",
+    "detailedRole",
+    "status",
+    "marketValue",
+    "previousSeason",
+    "sources",
+    "dataQuality"
+  ],
+  "properties": {
+    "shirtNumber": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 99,
+      "description": "Numero anagrafico verificato; non utilizzato dal motore statistico."
+    },
+    "detailedRole": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "confermato",
+        "nuovo acquisto",
+        "prestito",
+        "rientro dal prestito",
+        "primavera",
+        "da verificare"
+      ]
+    },
+    "marketValue": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "amountEur",
+            "currency",
+            "provider",
+            "retrievedAt",
+            "sourceUrl"
+          ]
+        }
+      ]
+    },
+    "previousSeason": {
+      "type": "object",
+      "required": [
+        "season",
+        "entries",
+        "totals",
+        "totalsByCompetition"
+      ]
+    }
+  }
+}

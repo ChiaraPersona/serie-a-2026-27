@@ -8,7 +8,7 @@ const {isArchived}=require('./retire-finished-readings.cjs');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const write=(f,data)=>{const file=path.join(root,'data/generated/readings',f),text=JSON.stringify(data)+'\n';fs.mkdirSync(path.dirname(file),{recursive:true});if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==text)fs.writeFileSync(file,text);};
 const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>k in o).map(k=>[k,o[k]]));
-function build({matchday=null,refreshArchived=false}={}){
+function build({matchday=null,refreshArchived=false,fixtureIds=null}={}){
  const teamHistory=require('./build-serie-a-team-history.cjs').build();
  const matches=read('data/normalized/matches.json').filter(m=>m.competition==='serie-a'),teams=read('data/normalized/teams.json');
  const historyMatches=[...matches,...require('./build-serie-a-team-history.cjs').europeanFixtures(teams,read('data/normalized/champions-league-2026-27.json'),require('./build-serie-a-team-history.cjs').loadEuropeanResults())];
@@ -25,7 +25,7 @@ function build({matchday=null,refreshArchived=false}={}){
  const artifact=f=>{if(!cache.has(f))cache.set(f,fs.existsSync(path.join(root,f))?read(f):null);return cache.get(f)};
  let reused=0;
  require('./retire-finished-readings.cjs').retire();
- for(const match of matches.filter(m=>!isArchived(m,matches)&&(matchday===null||m.matchday===matchday))){
+ for(const match of matches.filter(m=>!isArchived(m,matches)&&(matchday===null||m.matchday===matchday)&&(!fixtureIds||fixtureIds.includes(m.id)))){
   const id=match.id,ids=[match.homeTeam,match.awayTeam],day=match.matchday,code=String(day).padStart(2,'0'),forecastFile=day===1?'schedina.json':`schedina-md${code}.json`;
   if(!catalogs.has(day))catalogs.set(day,artifact(`data/normalized/reading-md${code}-market-catalog.json`)||artifact('data/normalized/'+forecastFile));
   const source=catalogs.get(day),catalog=source?.marketCatalog;
