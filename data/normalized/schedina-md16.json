@@ -32002,6 +32002,939 @@
               "baselineApproved": false
             },
             "isOutsider": false
+          },
+          {
+            "matchId": "frosinone-lazio-2026-27-md-16",
+            "fixture": "Frosinone – Lazio",
+            "startsAt": "2026-12-18T17:30:00.000Z",
+            "market": "TIRI TOTALI GIOCATORE (DUO)",
+            "variant": "Nuno Tavares e suo eventuale sostituto 1+ tiri",
+            "marketScope": "player",
+            "marketFamily": "Tiri totali DUO",
+            "threshold": 0.5,
+            "selection": "OVER",
+            "label": "Nuno Tavares e suo eventuale sostituto 1+ tiri",
+            "odds": 1.25,
+            "modelProbabilityPct": null,
+            "individualModelProbabilityPct": 64.38,
+            "fairOdds": null,
+            "expectedValuePct": null,
+            "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+            "providerMarketId": "851793428",
+            "providerSelectionId": "5533518653",
+            "marketUpdatedAt": "2026-12-17T15:30:07.446Z",
+            "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+            "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+            "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:nuno-tavares:shots",
+            "semanticKeys": [
+              "prediction-v2-player:frosinone-lazio-2026-27-md-16:nuno-tavares:shots"
+            ],
+            "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:nuno-tavares:shots:1",
+            "playerId": "nuno-tavares",
+            "playerName": "Nuno Tavares",
+            "teamId": "lazio",
+            "lineupEligibility": {
+              "eligible": true,
+              "status": "official-starter",
+              "source": "user-provided",
+              "sourceUpdatedAt": "2026-12-18T17:02:38.251Z",
+              "playerId": "nuno-tavares",
+              "playerName": "Nuno Tavares"
+            },
+            "catalogOrigin": "prediction-v2-player-forecast",
+            "betSelection": {
+              "schemaVersion": 1,
+              "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:nuno-tavares:shots:1",
+              "identity": {
+                "status": "VERIFIED_PROVIDER_IDS",
+                "matchId": "frosinone-lazio-2026-27-md-16",
+                "provider": "sisal",
+                "providerMarketId": "851793428",
+                "providerSelectionId": "5533518653"
+              },
+              "market": {
+                "name": "TIRI TOTALI GIOCATORE (DUO)",
+                "variant": "Nuno Tavares e suo eventuale sostituto 1+ tiri",
+                "scope": "player",
+                "family": "Tiri totali DUO",
+                "threshold": 0.5,
+                "selection": "OVER",
+                "subject": {
+                  "type": "named-player-with-substitute",
+                  "id": "nuno-tavares",
+                  "name": "Nuno Tavares",
+                  "teamId": "lazio"
+                },
+                "bookmakerSemantics": {
+                  "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+                  "variantName": "TAVARES N. U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+                  "selectionName": "OVER",
+                  "marketCode": "28507",
+                  "providerPlayerId": "386614",
+                  "duo": true,
+                  "substituteIncluded": true,
+                  "postsAndCrossbarIncluded": false,
+                  "extraTimeIncluded": false,
+                  "subjectType": "named-player-and-substitute"
+                }
+              },
+              "quote": {
+                "decimal": 1.25,
+                "verifiedAt": "2026-12-18T12:12:23.288Z",
+                "marketUpdatedAt": "2026-12-17T15:30:07.446Z",
+                "availability": "AVAILABLE_AT_SNAPSHOT",
+                "providerStatus": "open",
+                "source": {
+                  "provider": "sisal",
+                  "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+                  "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+                  "rawFile": "data/raw/odds/sisal/serie-a/2026-12-18T12-12-23-288Z.json.gz",
+                  "acquisition": "public-page-browser-cdp"
+                }
+              },
+              "operational": {
+                "classification": "OUTSIDER",
+                "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+                "reliability": {
+                  "level": "Media",
+                  "reason": "storico 1 /90 su 1472 minuti; current 1.5 /90 su 831 minuti; peso current effettivo 29.4% dopo agreement"
+                },
+                "playability": {
+                  "status": "PLAYABLE",
+                  "code": null,
+                  "reason": null
+                }
+              },
+              "evaluation": {
+                "modelProbabilityPct": null,
+                "fairOdds": null,
+                "expectedValuePct": null,
+                "status": "DUO_PROBABILITY_UNAVAILABLE",
+                "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+                "prudentProbabilityPct": null,
+                "conservativeExpectedValuePct": null,
+                "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+                "fairOddsBasis": null,
+                "expectedValueBasis": null,
+                "individualReference": {
+                  "modelProbabilityPct": 64.38,
+                  "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+                  "modelVersion": "starter-substitute-joint-budget-v1",
+                  "status": "PRELIMINARY_USER_AUTHORIZED",
+                  "statisticallyValidated": false,
+                  "modelTarget": "player:nuno-tavares:shots:1+",
+                  "appliedToDuo": false
+                },
+                "provenance": {
+                  "source": "predictions.shooters.allPlayers.shotProbabilities.over05",
+                  "modelVersion": "4.16.0",
+                  "playerMarketModelVersion": 2,
+                  "predictionGeneratedAt": "2026-12-18T17:03:43.164Z",
+                  "modelTarget": "player:nuno-tavares:shots:1+"
+                }
+              },
+              "compatibility": {
+                "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+                "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+                "modelTarget": "player:nuno-tavares:shots:1+",
+                "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · TAVARES N. U/O 0.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+              },
+              "overlap": {
+                "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:nuno-tavares:shots",
+                "semanticKeys": [
+                  "prediction-v2-player:frosinone-lazio-2026-27-md-16:nuno-tavares:shots"
+                ]
+              },
+              "warnings": [
+                "DUO_PROBABILITY_NOT_VALIDATED",
+                "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+              ],
+              "risks": []
+            },
+            "forecastEvidence": {
+              "sources": [
+                "qualified-shots-outsider"
+              ],
+              "role": "Difensore",
+              "detailedRole": "Terzino sinistro",
+              "expectedMinutes": 72.3,
+              "projectedShots": 1.0324,
+              "projectedShotsOnTarget": 0.1421,
+              "stability": "medium",
+              "matchupEvidence": [
+                "canale left: 54.1%",
+                "17.1 tiri concessi/gara nel campione di sede",
+                "profilo FB sperimentale o non attivo"
+              ],
+              "outsiderScore": 57.5,
+              "outsiderConfidence": "medium",
+              "individualModelProbabilityPct": 64.38,
+              "individualModelTarget": "player:nuno-tavares:shots:1+",
+              "appliedToDuo": false
+            },
+            "suggestionAnalysis": {
+              "version": 3,
+              "suggested": true,
+              "rank": 13,
+              "family": "shots",
+              "familyLabel": "Tiri totali",
+              "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+              "reasons": [],
+              "conservativeExpectedValuePct": null,
+              "canonicalThresholdIdentity": "shots:player:nuno-tavares:over",
+              "resultThesisIdentity": null,
+              "rankingMode": "reading-v2-structured",
+              "rankingTuple": null,
+              "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+              "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+              "baselineApproved": false
+            }
+          },
+          {
+            "matchId": "frosinone-lazio-2026-27-md-16",
+            "fixture": "Frosinone – Lazio",
+            "startsAt": "2026-12-18T17:30:00.000Z",
+            "market": "TIRI TOTALI GIOCATORE (DUO)",
+            "variant": "Gustav Isaksen e suo eventuale sostituto 3+ tiri",
+            "marketScope": "player",
+            "marketFamily": "Tiri totali DUO",
+            "threshold": 2.5,
+            "selection": "OVER",
+            "label": "Gustav Isaksen e suo eventuale sostituto 3+ tiri",
+            "odds": 1.33,
+            "modelProbabilityPct": null,
+            "individualModelProbabilityPct": 44.62,
+            "fairOdds": null,
+            "expectedValuePct": null,
+            "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+            "providerMarketId": "851792095",
+            "providerSelectionId": "5533468811",
+            "marketUpdatedAt": "2026-12-17T15:30:07.454Z",
+            "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+            "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+            "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:gustav-isaksen:shots",
+            "semanticKeys": [
+              "prediction-v2-player:frosinone-lazio-2026-27-md-16:gustav-isaksen:shots"
+            ],
+            "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:gustav-isaksen:shots:3",
+            "playerId": "gustav-isaksen",
+            "playerName": "Gustav Isaksen",
+            "teamId": "lazio",
+            "lineupEligibility": {
+              "eligible": true,
+              "status": "official-starter",
+              "source": "user-provided",
+              "sourceUpdatedAt": "2026-12-18T17:02:38.251Z",
+              "playerId": "gustav-isaksen",
+              "playerName": "Gustav Isaksen"
+            },
+            "catalogOrigin": "prediction-v2-player-forecast",
+            "betSelection": {
+              "schemaVersion": 1,
+              "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:gustav-isaksen:shots:3",
+              "identity": {
+                "status": "VERIFIED_PROVIDER_IDS",
+                "matchId": "frosinone-lazio-2026-27-md-16",
+                "provider": "sisal",
+                "providerMarketId": "851792095",
+                "providerSelectionId": "5533468811"
+              },
+              "market": {
+                "name": "TIRI TOTALI GIOCATORE (DUO)",
+                "variant": "Gustav Isaksen e suo eventuale sostituto 3+ tiri",
+                "scope": "player",
+                "family": "Tiri totali DUO",
+                "threshold": 2.5,
+                "selection": "OVER",
+                "subject": {
+                  "type": "named-player-with-substitute",
+                  "id": "gustav-isaksen",
+                  "name": "Gustav Isaksen",
+                  "teamId": "lazio"
+                },
+                "bookmakerSemantics": {
+                  "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+                  "variantName": "ISAKSEN G. U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+                  "selectionName": "OVER",
+                  "marketCode": "28507",
+                  "providerPlayerId": "352558",
+                  "duo": true,
+                  "substituteIncluded": true,
+                  "postsAndCrossbarIncluded": false,
+                  "extraTimeIncluded": false,
+                  "subjectType": "named-player-and-substitute"
+                }
+              },
+              "quote": {
+                "decimal": 1.33,
+                "verifiedAt": "2026-12-18T12:12:23.288Z",
+                "marketUpdatedAt": "2026-12-17T15:30:07.454Z",
+                "availability": "AVAILABLE_AT_SNAPSHOT",
+                "providerStatus": "open",
+                "source": {
+                  "provider": "sisal",
+                  "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+                  "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+                  "rawFile": "data/raw/odds/sisal/serie-a/2026-12-18T12-12-23-288Z.json.gz",
+                  "acquisition": "public-page-browser-cdp"
+                }
+              },
+              "operational": {
+                "classification": "INTERESSANTE",
+                "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+                "reliability": {
+                  "level": "Alta",
+                  "reason": "storico 2.7 /90 su 1598 minuti; current 2.8 /90 su 949 minuti; peso current effettivo 34.7% dopo agreement"
+                },
+                "playability": {
+                  "status": "PLAYABLE",
+                  "code": null,
+                  "reason": null
+                }
+              },
+              "evaluation": {
+                "modelProbabilityPct": null,
+                "fairOdds": null,
+                "expectedValuePct": null,
+                "status": "DUO_PROBABILITY_UNAVAILABLE",
+                "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+                "prudentProbabilityPct": null,
+                "conservativeExpectedValuePct": null,
+                "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+                "fairOddsBasis": null,
+                "expectedValueBasis": null,
+                "individualReference": {
+                  "modelProbabilityPct": 44.62,
+                  "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+                  "modelVersion": "starter-substitute-joint-budget-v1",
+                  "status": "PRELIMINARY_USER_AUTHORIZED",
+                  "statisticallyValidated": false,
+                  "modelTarget": "player:gustav-isaksen:shots:3+",
+                  "appliedToDuo": false
+                },
+                "provenance": {
+                  "source": "predictions.shooters.allPlayers.shotProbabilities.over25",
+                  "modelVersion": "4.16.0",
+                  "playerMarketModelVersion": 2,
+                  "predictionGeneratedAt": "2026-12-18T17:03:43.164Z",
+                  "modelTarget": "player:gustav-isaksen:shots:3+"
+                }
+              },
+              "compatibility": {
+                "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+                "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+                "modelTarget": "player:gustav-isaksen:shots:3+",
+                "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · ISAKSEN G. U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+              },
+              "overlap": {
+                "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:gustav-isaksen:shots",
+                "semanticKeys": [
+                  "prediction-v2-player:frosinone-lazio-2026-27-md-16:gustav-isaksen:shots"
+                ]
+              },
+              "warnings": [
+                "DUO_PROBABILITY_NOT_VALIDATED",
+                "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+              ],
+              "risks": []
+            },
+            "forecastEvidence": {
+              "sources": [
+                "primary-shots",
+                "primary-sot"
+              ],
+              "role": "Attaccante",
+              "detailedRole": "Ala destra",
+              "expectedMinutes": 76.7,
+              "projectedShots": 2.4611,
+              "projectedShotsOnTarget": 0.8689,
+              "stability": "high",
+              "matchupEvidence": [
+                "canale right: 23.2%",
+                "17.1 tiri concessi/gara nel campione di sede",
+                "profilo W sperimentale o non attivo"
+              ],
+              "outsiderScore": null,
+              "outsiderConfidence": null,
+              "individualModelProbabilityPct": 44.62,
+              "individualModelTarget": "player:gustav-isaksen:shots:3+",
+              "appliedToDuo": false
+            },
+            "suggestionAnalysis": {
+              "version": 3,
+              "suggested": true,
+              "rank": 18,
+              "family": "shots",
+              "familyLabel": "Tiri totali",
+              "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+              "reasons": [],
+              "conservativeExpectedValuePct": null,
+              "canonicalThresholdIdentity": "shots:player:gustav-isaksen:over",
+              "resultThesisIdentity": null,
+              "rankingMode": "reading-v2-structured",
+              "rankingTuple": null,
+              "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+              "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+              "baselineApproved": false
+            }
+          },
+          {
+            "matchId": "frosinone-lazio-2026-27-md-16",
+            "fixture": "Frosinone – Lazio",
+            "startsAt": "2026-12-18T17:30:00.000Z",
+            "market": "TIRI TOTALI GIOCATORE (DUO)",
+            "variant": "Tijjani Noslin e suo eventuale sostituto 3+ tiri",
+            "marketScope": "player",
+            "marketFamily": "Tiri totali DUO",
+            "threshold": 2.5,
+            "selection": "OVER",
+            "label": "Tijjani Noslin e suo eventuale sostituto 3+ tiri",
+            "odds": 1.4,
+            "modelProbabilityPct": null,
+            "individualModelProbabilityPct": 42.66,
+            "fairOdds": null,
+            "expectedValuePct": null,
+            "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+            "providerMarketId": "851792102",
+            "providerSelectionId": "5533468820",
+            "marketUpdatedAt": "2026-12-18T11:17:49.217Z",
+            "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+            "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+            "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:tijjani-noslin:shots",
+            "semanticKeys": [
+              "prediction-v2-player:frosinone-lazio-2026-27-md-16:tijjani-noslin:shots"
+            ],
+            "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:tijjani-noslin:shots:3",
+            "playerId": "tijjani-noslin",
+            "playerName": "Tijjani Noslin",
+            "teamId": "lazio",
+            "lineupEligibility": {
+              "eligible": true,
+              "status": "official-starter",
+              "source": "user-provided",
+              "sourceUpdatedAt": "2026-12-18T17:02:38.251Z",
+              "playerId": "tijjani-noslin",
+              "playerName": "Tijjani Noslin"
+            },
+            "catalogOrigin": "prediction-v2-player-forecast",
+            "betSelection": {
+              "schemaVersion": 1,
+              "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:tijjani-noslin:shots:3",
+              "identity": {
+                "status": "VERIFIED_PROVIDER_IDS",
+                "matchId": "frosinone-lazio-2026-27-md-16",
+                "provider": "sisal",
+                "providerMarketId": "851792102",
+                "providerSelectionId": "5533468820"
+              },
+              "market": {
+                "name": "TIRI TOTALI GIOCATORE (DUO)",
+                "variant": "Tijjani Noslin e suo eventuale sostituto 3+ tiri",
+                "scope": "player",
+                "family": "Tiri totali DUO",
+                "threshold": 2.5,
+                "selection": "OVER",
+                "subject": {
+                  "type": "named-player-with-substitute",
+                  "id": "tijjani-noslin",
+                  "name": "Tijjani Noslin",
+                  "teamId": "lazio"
+                },
+                "bookmakerSemantics": {
+                  "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+                  "variantName": "NOSLIN T. U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+                  "selectionName": "OVER",
+                  "marketCode": "28507",
+                  "providerPlayerId": "581079",
+                  "duo": true,
+                  "substituteIncluded": true,
+                  "postsAndCrossbarIncluded": false,
+                  "extraTimeIncluded": false,
+                  "subjectType": "named-player-and-substitute"
+                }
+              },
+              "quote": {
+                "decimal": 1.4,
+                "verifiedAt": "2026-12-18T12:12:23.288Z",
+                "marketUpdatedAt": "2026-12-18T11:17:49.217Z",
+                "availability": "AVAILABLE_AT_SNAPSHOT",
+                "providerStatus": "open",
+                "source": {
+                  "provider": "sisal",
+                  "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+                  "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+                  "rawFile": "data/raw/odds/sisal/serie-a/2026-12-18T12-12-23-288Z.json.gz",
+                  "acquisition": "public-page-browser-cdp"
+                }
+              },
+              "operational": {
+                "classification": "INTERESSANTE",
+                "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+                "reliability": {
+                  "level": "Alta",
+                  "reason": "storico 2.8 /90 su 1147 minuti; current 2.5 /90 su 971 minuti; peso current effettivo 33.6% dopo agreement"
+                },
+                "playability": {
+                  "status": "PLAYABLE",
+                  "code": null,
+                  "reason": null
+                }
+              },
+              "evaluation": {
+                "modelProbabilityPct": null,
+                "fairOdds": null,
+                "expectedValuePct": null,
+                "status": "DUO_PROBABILITY_UNAVAILABLE",
+                "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+                "prudentProbabilityPct": null,
+                "conservativeExpectedValuePct": null,
+                "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+                "fairOddsBasis": null,
+                "expectedValueBasis": null,
+                "individualReference": {
+                  "modelProbabilityPct": 42.66,
+                  "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+                  "modelVersion": "starter-substitute-joint-budget-v1",
+                  "status": "PRELIMINARY_USER_AUTHORIZED",
+                  "statisticallyValidated": false,
+                  "modelTarget": "player:tijjani-noslin:shots:3+",
+                  "appliedToDuo": false
+                },
+                "provenance": {
+                  "source": "predictions.shooters.allPlayers.shotProbabilities.over25",
+                  "modelVersion": "4.16.0",
+                  "playerMarketModelVersion": 2,
+                  "predictionGeneratedAt": "2026-12-18T17:03:43.164Z",
+                  "modelTarget": "player:tijjani-noslin:shots:3+"
+                }
+              },
+              "compatibility": {
+                "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+                "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+                "modelTarget": "player:tijjani-noslin:shots:3+",
+                "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · NOSLIN T. U/O 2.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+              },
+              "overlap": {
+                "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:tijjani-noslin:shots",
+                "semanticKeys": [
+                  "prediction-v2-player:frosinone-lazio-2026-27-md-16:tijjani-noslin:shots"
+                ]
+              },
+              "warnings": [
+                "DUO_PROBABILITY_NOT_VALIDATED",
+                "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+              ],
+              "risks": []
+            },
+            "forecastEvidence": {
+              "sources": [
+                "primary-shots",
+                "primary-sot"
+              ],
+              "role": "Attaccante",
+              "detailedRole": "Centravanti",
+              "expectedMinutes": 78.1,
+              "projectedShots": 2.3858,
+              "projectedShotsOnTarget": 0.8793,
+              "stability": "high",
+              "matchupEvidence": [
+                "canale central: 22.7%",
+                "17.1 tiri concessi/gara nel campione di sede",
+                "profilo CF sperimentale o non attivo"
+              ],
+              "outsiderScore": null,
+              "outsiderConfidence": null,
+              "individualModelProbabilityPct": 42.66,
+              "individualModelTarget": "player:tijjani-noslin:shots:3+",
+              "appliedToDuo": false
+            },
+            "suggestionAnalysis": {
+              "version": 3,
+              "suggested": true,
+              "rank": 19,
+              "family": "shots",
+              "familyLabel": "Tiri totali",
+              "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+              "reasons": [],
+              "conservativeExpectedValuePct": null,
+              "canonicalThresholdIdentity": "shots:player:tijjani-noslin:over",
+              "resultThesisIdentity": null,
+              "rankingMode": "reading-v2-structured",
+              "rankingTuple": null,
+              "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+              "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+              "baselineApproved": false
+            }
+          },
+          {
+            "matchId": "frosinone-lazio-2026-27-md-16",
+            "fixture": "Frosinone – Lazio",
+            "startsAt": "2026-12-18T17:30:00.000Z",
+            "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+            "variant": "Tijjani Noslin e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+            "marketScope": "player",
+            "marketFamily": "Tiri in porta DUO",
+            "threshold": 0.5,
+            "selection": "OVER",
+            "label": "Tijjani Noslin e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+            "odds": 1.33,
+            "modelProbabilityPct": null,
+            "individualModelProbabilityPct": 58.49,
+            "fairOdds": null,
+            "expectedValuePct": null,
+            "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+            "providerMarketId": "851791728",
+            "providerSelectionId": "5533467360",
+            "marketUpdatedAt": "2026-12-17T15:30:07.446Z",
+            "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+            "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+            "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:tijjani-noslin:sot",
+            "semanticKeys": [
+              "prediction-v2-player:frosinone-lazio-2026-27-md-16:tijjani-noslin:sot"
+            ],
+            "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:tijjani-noslin:sot:1",
+            "playerId": "tijjani-noslin",
+            "playerName": "Tijjani Noslin",
+            "teamId": "lazio",
+            "lineupEligibility": {
+              "eligible": true,
+              "status": "official-starter",
+              "source": "user-provided",
+              "sourceUpdatedAt": "2026-12-18T17:02:38.251Z",
+              "playerId": "tijjani-noslin",
+              "playerName": "Tijjani Noslin"
+            },
+            "catalogOrigin": "prediction-v2-player-forecast",
+            "betSelection": {
+              "schemaVersion": 1,
+              "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:tijjani-noslin:sot:1",
+              "identity": {
+                "status": "VERIFIED_PROVIDER_IDS",
+                "matchId": "frosinone-lazio-2026-27-md-16",
+                "provider": "sisal",
+                "providerMarketId": "851791728",
+                "providerSelectionId": "5533467360"
+              },
+              "market": {
+                "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+                "variant": "Tijjani Noslin e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+                "scope": "player",
+                "family": "Tiri in porta DUO",
+                "threshold": 0.5,
+                "selection": "OVER",
+                "subject": {
+                  "type": "named-player-with-substitute",
+                  "id": "tijjani-noslin",
+                  "name": "Tijjani Noslin",
+                  "teamId": "lazio"
+                },
+                "bookmakerSemantics": {
+                  "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+                  "variantName": "NOSLIN T. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+                  "selectionName": "OVER",
+                  "marketCode": "28506",
+                  "providerPlayerId": "581079",
+                  "duo": true,
+                  "substituteIncluded": true,
+                  "postsAndCrossbarIncluded": true,
+                  "extraTimeIncluded": false,
+                  "subjectType": "named-player-and-substitute"
+                }
+              },
+              "quote": {
+                "decimal": 1.33,
+                "verifiedAt": "2026-12-18T12:12:23.288Z",
+                "marketUpdatedAt": "2026-12-17T15:30:07.446Z",
+                "availability": "AVAILABLE_AT_SNAPSHOT",
+                "providerStatus": "open",
+                "source": {
+                  "provider": "sisal",
+                  "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+                  "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+                  "rawFile": "data/raw/odds/sisal/serie-a/2026-12-18T12-12-23-288Z.json.gz",
+                  "acquisition": "public-page-browser-cdp"
+                }
+              },
+              "operational": {
+                "classification": "INTERESSANTE",
+                "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+                "reliability": {
+                  "level": "Alta",
+                  "reason": "storico 1 /90 su 1147 minuti; current 0.9 /90 su 971 minuti; peso current effettivo 33.6% dopo agreement"
+                },
+                "playability": {
+                  "status": "PLAYABLE",
+                  "code": null,
+                  "reason": null
+                }
+              },
+              "evaluation": {
+                "modelProbabilityPct": null,
+                "fairOdds": null,
+                "expectedValuePct": null,
+                "status": "DUO_PROBABILITY_UNAVAILABLE",
+                "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+                "prudentProbabilityPct": null,
+                "conservativeExpectedValuePct": null,
+                "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+                "fairOddsBasis": null,
+                "expectedValueBasis": null,
+                "individualReference": {
+                  "modelProbabilityPct": 58.49,
+                  "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+                  "modelTarget": "player:tijjani-noslin:sot:1+",
+                  "appliedToDuo": false
+                },
+                "provenance": {
+                  "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+                  "modelVersion": "4.16.0",
+                  "playerMarketModelVersion": 2,
+                  "predictionGeneratedAt": "2026-12-18T17:03:43.164Z",
+                  "modelTarget": "player:tijjani-noslin:sot:1+"
+                }
+              },
+              "compatibility": {
+                "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+                "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+                "modelTarget": "player:tijjani-noslin:sot:1+",
+                "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · NOSLIN T. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+              },
+              "overlap": {
+                "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:tijjani-noslin:sot",
+                "semanticKeys": [
+                  "prediction-v2-player:frosinone-lazio-2026-27-md-16:tijjani-noslin:sot"
+                ]
+              },
+              "warnings": [
+                "DUO_PROBABILITY_NOT_VALIDATED",
+                "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+              ],
+              "risks": []
+            },
+            "forecastEvidence": {
+              "sources": [
+                "primary-shots",
+                "primary-sot"
+              ],
+              "role": "Attaccante",
+              "detailedRole": "Centravanti",
+              "expectedMinutes": 78.1,
+              "projectedShots": 2.3858,
+              "projectedShotsOnTarget": 0.8793,
+              "stability": "high",
+              "matchupEvidence": [
+                "canale central: 22.7%",
+                "17.1 tiri concessi/gara nel campione di sede",
+                "profilo CF sperimentale o non attivo"
+              ],
+              "outsiderScore": null,
+              "outsiderConfidence": null,
+              "individualModelProbabilityPct": 58.49,
+              "individualModelTarget": "player:tijjani-noslin:sot:1+",
+              "appliedToDuo": false
+            },
+            "suggestionAnalysis": {
+              "version": 3,
+              "suggested": true,
+              "rank": 21,
+              "family": "sot",
+              "familyLabel": "Tiri in porta",
+              "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+              "reasons": [],
+              "conservativeExpectedValuePct": null,
+              "canonicalThresholdIdentity": "sot:player:tijjani-noslin:over",
+              "resultThesisIdentity": null,
+              "rankingMode": "reading-v2-structured",
+              "rankingTuple": null,
+              "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+              "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+              "baselineApproved": false
+            }
+          },
+          {
+            "matchId": "frosinone-lazio-2026-27-md-16",
+            "fixture": "Frosinone – Lazio",
+            "startsAt": "2026-12-18T17:30:00.000Z",
+            "market": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+            "variant": "Gustav Isaksen e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+            "marketScope": "player",
+            "marketFamily": "Tiri in porta DUO",
+            "threshold": 0.5,
+            "selection": "OVER",
+            "label": "Gustav Isaksen e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+            "odds": 1.25,
+            "modelProbabilityPct": null,
+            "individualModelProbabilityPct": 58.06,
+            "fairOdds": null,
+            "expectedValuePct": null,
+            "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+            "providerMarketId": "851791775",
+            "providerSelectionId": "5533467550",
+            "marketUpdatedAt": "2026-12-17T15:30:07.449Z",
+            "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+            "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+            "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:gustav-isaksen:sot",
+            "semanticKeys": [
+              "prediction-v2-player:frosinone-lazio-2026-27-md-16:gustav-isaksen:sot"
+            ],
+            "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:gustav-isaksen:sot:1",
+            "playerId": "gustav-isaksen",
+            "playerName": "Gustav Isaksen",
+            "teamId": "lazio",
+            "lineupEligibility": {
+              "eligible": true,
+              "status": "official-starter",
+              "source": "user-provided",
+              "sourceUpdatedAt": "2026-12-18T17:02:38.251Z",
+              "playerId": "gustav-isaksen",
+              "playerName": "Gustav Isaksen"
+            },
+            "catalogOrigin": "prediction-v2-player-forecast",
+            "betSelection": {
+              "schemaVersion": 1,
+              "selectionId": "forecast:v2:frosinone-lazio-2026-27-md-16:gustav-isaksen:sot:1",
+              "identity": {
+                "status": "VERIFIED_PROVIDER_IDS",
+                "matchId": "frosinone-lazio-2026-27-md-16",
+                "provider": "sisal",
+                "providerMarketId": "851791775",
+                "providerSelectionId": "5533467550"
+              },
+              "market": {
+                "name": "TIRI IN PORTA GIOCATORE (DUO, PALI/TRAVERSE INCLUSI)",
+                "variant": "Gustav Isaksen e suo eventuale sostituto 1+ tiri in porta (pali e traverse inclusi)",
+                "scope": "player",
+                "family": "Tiri in porta DUO",
+                "threshold": 0.5,
+                "selection": "OVER",
+                "subject": {
+                  "type": "named-player-with-substitute",
+                  "id": "gustav-isaksen",
+                  "name": "Gustav Isaksen",
+                  "teamId": "lazio"
+                },
+                "bookmakerSemantics": {
+                  "marketName": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS",
+                  "variantName": "ISAKSEN G. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S.",
+                  "selectionName": "OVER",
+                  "marketCode": "28506",
+                  "providerPlayerId": "352558",
+                  "duo": true,
+                  "substituteIncluded": true,
+                  "postsAndCrossbarIncluded": true,
+                  "extraTimeIncluded": false,
+                  "subjectType": "named-player-and-substitute"
+                }
+              },
+              "quote": {
+                "decimal": 1.25,
+                "verifiedAt": "2026-12-18T12:12:23.288Z",
+                "marketUpdatedAt": "2026-12-17T15:30:07.449Z",
+                "availability": "AVAILABLE_AT_SNAPSHOT",
+                "providerStatus": "open",
+                "source": {
+                  "provider": "sisal",
+                  "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+                  "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+                  "rawFile": "data/raw/odds/sisal/serie-a/2026-12-18T12-12-23-288Z.json.gz",
+                  "acquisition": "public-page-browser-cdp"
+                }
+              },
+              "operational": {
+                "classification": "INTERESSANTE",
+                "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+                "reliability": {
+                  "level": "Alta",
+                  "reason": "storico 1.1 /90 su 1598 minuti; current 0.9 /90 su 949 minuti; peso current effettivo 31.8% dopo agreement"
+                },
+                "playability": {
+                  "status": "PLAYABLE",
+                  "code": null,
+                  "reason": null
+                }
+              },
+              "evaluation": {
+                "modelProbabilityPct": null,
+                "fairOdds": null,
+                "expectedValuePct": null,
+                "status": "DUO_PROBABILITY_UNAVAILABLE",
+                "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+                "prudentProbabilityPct": null,
+                "conservativeExpectedValuePct": null,
+                "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+                "fairOddsBasis": null,
+                "expectedValueBasis": null,
+                "individualReference": {
+                  "modelProbabilityPct": 58.06,
+                  "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+                  "modelTarget": "player:gustav-isaksen:sot:1+",
+                  "appliedToDuo": false
+                },
+                "provenance": {
+                  "source": "predictions.shooters.allPlayers.shotOnTargetProbabilities.over05",
+                  "modelVersion": "4.16.0",
+                  "playerMarketModelVersion": 2,
+                  "predictionGeneratedAt": "2026-12-18T17:03:43.164Z",
+                  "modelTarget": "player:gustav-isaksen:sot:1+"
+                }
+              },
+              "compatibility": {
+                "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+                "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+                "modelTarget": "player:gustav-isaksen:sot:1+",
+                "bookmakerTarget": "U/O  TIRI IN PORTA GIOCATORE (DUO) INC PALI TRAVERSE INC TS · ISAKSEN G. U/O 0.5 SOMMA TIRI IN PORTA INC PALI E TRAVERSE E SUO SOST. INCL. T.S."
+              },
+              "overlap": {
+                "overlapKey": "player-forecast:frosinone-lazio-2026-27-md-16:gustav-isaksen:sot",
+                "semanticKeys": [
+                  "prediction-v2-player:frosinone-lazio-2026-27-md-16:gustav-isaksen:sot"
+                ]
+              },
+              "warnings": [
+                "DUO_PROBABILITY_NOT_VALIDATED",
+                "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+              ],
+              "risks": []
+            },
+            "forecastEvidence": {
+              "sources": [
+                "primary-shots",
+                "primary-sot"
+              ],
+              "role": "Attaccante",
+              "detailedRole": "Ala destra",
+              "expectedMinutes": 76.7,
+              "projectedShots": 2.4611,
+              "projectedShotsOnTarget": 0.8689,
+              "stability": "high",
+              "matchupEvidence": [
+                "canale right: 23.2%",
+                "17.1 tiri concessi/gara nel campione di sede",
+                "profilo W sperimentale o non attivo"
+              ],
+              "outsiderScore": null,
+              "outsiderConfidence": null,
+              "individualModelProbabilityPct": 58.06,
+              "individualModelTarget": "player:gustav-isaksen:sot:1+",
+              "appliedToDuo": false
+            },
+            "suggestionAnalysis": {
+              "version": 3,
+              "suggested": true,
+              "rank": 22,
+              "family": "sot",
+              "familyLabel": "Tiri in porta",
+              "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+              "reasons": [],
+              "conservativeExpectedValuePct": null,
+              "canonicalThresholdIdentity": "sot:player:gustav-isaksen:over",
+              "resultThesisIdentity": null,
+              "rankingMode": "reading-v2-structured",
+              "rankingTuple": null,
+              "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+              "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+              "baselineApproved": false
+            }
           }
         ],
         "total": 167,
