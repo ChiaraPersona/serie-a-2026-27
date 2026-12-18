@@ -21,8 +21,12 @@ export async function loadEvidence(model,{benchForecasts=true}={}){
  const probable=model.competition==='serie-a'?await readArtifact(`data/sources/probable-lineups-md${Number(model.fixture.matchday)}-2026-27.json`).catch(()=>null):null;
  const numbering=model.competition==='serie-a'?await readArtifact('data/sources/team-pages/shirt-numbers-2026-27.json'):null;
  const lineups=sides.map((side,i)=>{
-  const raw=model.competition==='serie-a'?analysis.lineups?.[i]?.lineup:analysis.lineups?.[i?'away':'home']||(()=>{const formation=analysis.match?.probableFormation,side=formation?.[i?'away':'home'];return side?{...side,status:formation.status,source:formation.source,updatedAt:formation.updatedAt}:null})();
+  let raw=model.competition==='serie-a'?analysis.lineups?.[i]?.lineup:analysis.lineups?.[i?'away':'home']||(()=>{const formation=analysis.match?.probableFormation,side=formation?.[i?'away':'home'];return side?{...side,status:formation.status,source:formation.source,updatedAt:formation.updatedAt}:null})();
   const canonical=official?.teams?.find(t=>t.teamId===side.id);
+  const probableSide=probable?.teams?.find(t=>t.teamId===side.id&&t.matchId===model.fixture.id);
+  if(!canonical&&raw?.status!=='official'&&probableSide){
+   raw={...raw,...probableSide,players:probableSide.players.filter(p=>p.lineupStatus==='starter'),bench:probableSide.players.filter(p=>p.lineupStatus==='reserve')};
+  }
   const registered=analysis.squads?.teams?.find(t=>t.team===side.name);
   const numberedTeam=model.competition==='champions'&&analysis.squads?.shirtNumbers?.scope.includes(registered?.id);
   const roster=squadFiles[i]?.squad||registered?.players||[];
