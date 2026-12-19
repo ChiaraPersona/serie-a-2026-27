@@ -256,7 +256,12 @@ for (const matchdayAssignments of refereeAssignments.matchdays) {
 if (matchResults.competition !== "serie-a" || matchResults.season !== "2026-27" || !Array.isArray(matchResults.matches)) {
   throw new Error("Dataset risultati Serie A non valido");
 }
-for (const result of matchResults.matches) {
+const resultFixturesIndex = process.argv.indexOf('--result-fixtures');
+const resultFixtures = resultFixturesIndex < 0 ? null : new Set(String(process.argv[resultFixturesIndex + 1] || '').split(',').filter(Boolean));
+if (resultFixtures && (!resultFixtures.size || [...resultFixtures].some(id => !matchResults.matches.some(result => result.matchId === id)))) {
+  throw new Error('Fixture risultati non riconosciute');
+}
+for (const result of matchResults.matches.filter(result => !resultFixtures || resultFixtures.has(result.matchId))) {
   const match = matchById.get(result.matchId);
   if (!match) throw new Error(`Partita non riconosciuta nei risultati: ${result.matchId}`);
   if (result.status !== "finished" || !Number.isInteger(result.score?.home) || !Number.isInteger(result.score?.away)) {
@@ -305,6 +310,11 @@ for (const result of matchResults.matches) {
   }
 }
 
+if (resultFixtures) {
+  const previous = JSON.parse(fs.readFileSync(path.join(output, 'matches.json'), 'utf8'));
+  const imported = new Map(matches.map(match => [match.id, match]));
+  matches.splice(0, matches.length, ...previous.map(match => resultFixtures.has(match.id) ? imported.get(match.id) : match));
+}
 fs.writeFileSync(path.join(output,"teams.json"),JSON.stringify(teams,null,2)+"\n");
 fs.writeFileSync(path.join(output,"matches.json"),JSON.stringify(matches,null,2)+"\n");
 console.log(`Importate ${teams.length} squadre e ${matches.length} partite; overlay C.U. 208: ${[...overlays.keys()].length} gare; designazioni AIA: ${refereeAssignments.matchdays.reduce((total, item) => total + item.assignments.length, 0)}; risultati: ${matchResults.matches.length}; statistiche calciatori StatMuse: ${statmusePlayerStats.matches.length} gare.`);
