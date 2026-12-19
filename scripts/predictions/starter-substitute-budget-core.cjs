@@ -74,6 +74,29 @@ function rotationEvidence(history, teamId, playerId, md, availableAt) {
       recentAverageMinutes: mean(recentStarterMinutes), minuteConditioning: 'VALID_RECENT_STARTS_ONLY_NO_DNP_OR_BENCH_ZEROS' } };
 }
 
+// A dismissal cannot be replaced. Keep the factual playing/shot totals intact,
+// but do not feed a red-card-censored start into replaceable-minute exposure.
+// The estimator, weights, bench capacities and approval gates are unchanged.
+function starterMinuteEvidence(history, teamId, playerId, md, availableAt, current) {
+  const games = history.filter(m => m.status === 'finished' && m.matchday < md && m.date < availableAt.slice(0, 10) && [m.homeTeam, m.awayTeam].includes(teamId))
+    .sort((a, b) => a.matchday - b.matchday || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const starter = m => {
+    const side = m.homeTeam === teamId ? 'home' : 'away', rows = (m.playerStats?.[side] || []).filter(p => p.playerId === playerId);
+    return rows.length === 1 && rows[0].starter === true && finite(rows[0].minutes) && rows[0].minutes > 0 && rows[0].minutes <= 90 ? rows[0] : null;
+  };
+  const dismissed = m => (m.bookings || []).some(e => e.playerId === playerId && (e.team === teamId || e.teamId === teamId)
+    && !e.postMatchEvent && e.onPitchAtEvent !== false && e.benchEvent !== true
+    && starter(m)?.minutes < 90 && !(m.substitutions || []).some(s => s.playerOutId === playerId)
+    && ['redcard', 'red', 'secondyellowcard', 'secondyellow', 'yellowred'].includes(String(e.eventType || e.card || '').replace(/[-_ ]/g, '').toLowerCase()));
+  const excluded = games.filter(m => starter(m) && dismissed(m));
+  if (!excluded.length) return current;
+  const valid = games.filter(m => starter(m) && !dismissed(m)), recent = games.slice(-5).filter(m => starter(m) && !dismissed(m));
+  return { ...current, starterAppearances: valid.length, starterMinutes: sum(valid.map(m => starter(m).minutes)),
+    recentTeamMatches: recent.length, recentStarts: recent.length, recentAverageMinutes: mean(recent.map(m => starter(m).minutes)),
+    minuteConditioning: 'STARTER_MINUTES_WITHOUT_VERIFIED_ON_PITCH_DISMISSALS',
+    minuteConditioningExclusions: excluded.map(m => ({ matchId: m.id, observedMinutes: starter(m).minutes, reason: 'VERIFIED_ON_PITCH_DISMISSAL_NOT_REPLACEABLE_SUBSTITUTION' })) };
+}
+
 function jointBudget(target, starters, bench) {
   if (!(finite(target) && target >= 0) || starters.some(p => !finite(p.raw) || p.raw < 0) || bench.some(p => !finite(p.raw) || p.raw < 0)) return { status: 'ABSTAIN', reason: 'UNKNOWN_INDIVIDUAL_RATE' };
   const rawTotal = sum([...starters, ...bench].map(p => p.raw));
@@ -93,4 +116,4 @@ function individualEvidence(member, current, key = 'shots') {
   return historical ? (observedCurrent ? 'OBSERVED_HISTORICAL_AND_CURRENT' : 'OBSERVED_HISTORICAL') : observedCurrent ? 'OBSERVED_CURRENT_WITH_EXISTING_ROLE_REGULARIZATION' : null;
 }
 
-module.exports={cappedMinutes,allocateMinutes,rotationEvidence,jointBudget,individualEvidence};
+module.exports={cappedMinutes,allocateMinutes,rotationEvidence,starterMinuteEvidence,jointBudget,individualEvidence};

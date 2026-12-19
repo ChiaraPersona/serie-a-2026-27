@@ -1,5 +1,5 @@
 'use strict';
-const { allocateMinutes, rotationEvidence, individualEvidence, jointBudget } = require('./starter-substitute-budget-core.cjs');
+const { allocateMinutes, rotationEvidence, starterMinuteEvidence, individualEvidence, jointBudget } = require('./starter-substitute-budget-core.cjs');
 const { expectedMinutes, playerBaselineStability, scalePlayerVolume, poissonAtLeast, outsiderQualification } = require('./engine');
 const { toKickoffUtc } = require('./snapshot-core');
 const { rankShooterCandidates } = require('./rank-shooter-candidates');
@@ -32,8 +32,10 @@ function apply({ prediction, match, matches, squads, officialLineups, probableLi
       if (!member || !finite(baseline) || !finite(p.shotsMatchupFactor) || !(p.minutesFactor > 0)) return null;
       const current = rotationEvidence(matches, projection.teamId, p.playerId, match.matchday, now.toISOString()).current;
       if(!individualEvidence(member,current))return null;
-      const minutes = expectedMinutes({ player: member, role: p.role }, current);
-      return { playerId: p.playerId, role: p.role, expectedMinutes: minutes.expectedMinutes, minuteEvidence: minutes.evidence,
+      const minuteCurrent = starterMinuteEvidence(matches, projection.teamId, p.playerId, match.matchday, now.toISOString(), current);
+      const minutes = expectedMinutes({ player: member, role: p.role }, minuteCurrent);
+      return { playerId: p.playerId, role: p.role, expectedMinutes: minutes.expectedMinutes, minuteEvidence: { ...minutes.evidence,
+        conditioning: minuteCurrent.minuteConditioning, excludedDismissalStarts: minuteCurrent.minuteConditioningExclusions || [] },
         baseline, matchup: p.shotsMatchupFactor, oldMinutesFactor: p.minutesFactor, source: p };
     });
     if (starters.length !== 10 || starters.some(p => !p)) { reject('STARTER_RATE_OR_ID_UNAVAILABLE'); continue; }
