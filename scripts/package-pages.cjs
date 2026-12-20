@@ -13,7 +13,7 @@ const directories = ['assets/', 'css/', 'js/', 'statistiche-squadra/',
   'data/generated/', 'data/normalized/', 'data/sources/', 'data/teams/', 'data/derived/',
   'data/predictions/', 'data/players/', 'data/champions-2026-27/'];
 const rootFiles = new Set(['.nojekyll', 'sw.js', 'manifest.webmanifest', 'CNAME', 'robots.txt', 'sitemap.xml', 'data/team-objectives.json']);
-const requiredRuntimeProjections = ['js/pages/reading-detail/champions-player-statistics.mjs','data/generated/champions-player-statistics.json','data/normalized/champions-md06-probable-individuals-2026-27.json','personale.html','personal-panel.html','js/personal-page.js','js/personal/api.js','js/personal/panel.js','js/personal/app.js','js/personal/pitch.js','js/personal/analysis-view.js','css/personal-panel.css','css/personal-theme.css','data/generated/personal-fixtures.json','js/services/archive-json.js','js/services/reading-shared.js','js/pages/champions-team-data.mjs','data/generated/home-ui.json',...Array.from({length:38},(_,i)=>`data/generated/matches/md${String(i+1).padStart(2,'0')}.json`)];
+const requiredRuntimeProjections = ['data/generated/sofascore-widget-fixtures.json','js/pages/reading-detail/live-result.mjs','js/pages/reading-detail/champions-player-statistics.mjs','data/generated/champions-player-statistics.json','data/normalized/champions-md06-probable-individuals-2026-27.json','personale.html','personal-panel.html','js/personal-page.js','js/personal/api.js','js/personal/panel.js','js/personal/app.js','js/personal/pitch.js','js/personal/analysis-view.js','css/personal-panel.css','css/personal-theme.css','data/generated/personal-fixtures.json','js/services/archive-json.js','js/services/reading-shared.js','js/pages/champions-team-data.mjs','data/generated/home-ui.json',...Array.from({length:38},(_,i)=>`data/generated/matches/md${String(i+1).padStart(2,'0')}.json`)];
 // Browser MD3 uses the compiled Schedina UI or fixture projections. These
 // originals remain compiler inputs; literal names also address embedded datasets.
 const projectionInternalFiles=new Set([
@@ -35,6 +35,9 @@ const internalDirectories = ['data/predictions/model-prospective-v1/','data/gene
   'data/normalized/xgot-history-seasons/', 'data/normalized/xgot-extended-seasons/', 'data/normalized/xgot-current-seasons/'];
 // Build inputs and superseded artifacts: browser consumers use the retained UI/v2 files.
 const internalFiles = new Set([
+ 'data/sources/sofascore-widget-fixtures-2026-27.json',
+ 'lettura-live-prototype.html', 'lettura-scoreaxis-prototype.html',
+ 'widget-size-prototype.html', 'js/sofascore-prototype.js',
   'data/generated/champions-teams/build-manifest.json',
   'data/generated/champions-readings/champions-reading-build-manifest.json',
   'data/normalized/champions-md03-settlement.json',

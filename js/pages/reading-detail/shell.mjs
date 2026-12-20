@@ -11,6 +11,7 @@ import {teamMatchHistoryMarkup} from '../../components/team-match-history.mjs?v=
 import {bookingsMarkup} from './bookings.mjs?v=20261119-booking-hypotheses';
 import {bookingTacticalCopy} from './booking-tactical-copy.mjs';
 import {projectedArtifact} from './projected-artifacts.mjs?v=20261022-assets-v1';
+import {createLiveResult} from './live-result.mjs?v=20261220-live-result-v1';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const definitions=[
   ['scenario','Scenario','01','TrendingUp'],
@@ -73,12 +74,13 @@ export function heroMarkup(model){
 
 export async function prepareReadingShell(model){
   const [evidence,resultsHref,refereeHistory,refereeTeams]=await Promise.all([loadEvidence(model),readingResultsDestination(model),readArtifact('data/generated/reading-referee-history.json').catch(error=>{console.warn('Storico arbitrale non disponibile',error);return null}),readArtifact('data/normalized/champions-league-2026-27.json').then(d=>(d.teamBranding||[]).map(t=>({name:t.team,logo:t.logo}))).catch(()=>[])]);
-  return {evidence:{...evidence,historyRows:await loadHistoryRows(model,evidence,readArtifact)},resultsHref,refereeHistory,refereeTeams};
+  const liveRegistry=['serie-a','champions'].includes(model.competition)?await readArtifact('data/generated/sofascore-widget-fixtures.json').catch(error=>{console.warn('Risultato live non disponibile',error);return null}):null;
+  return {evidence:{...evidence,historyRows:await loadHistoryRows(model,evidence,readArtifact)},resultsHref,refereeHistory,refereeTeams,liveRegistry};
 }
 
 export async function mountReadingShell(model,root=document.querySelector('#app'),options={}){
   if(!root||root.querySelector('.rd-shell'))return;
-  const {evidence,resultsHref,refereeHistory,refereeTeams=[]}=options.prepared||await prepareReadingShell(model);
+  const {evidence,resultsHref,refereeHistory,refereeTeams=[],liveRegistry}=options.prepared||await prepareReadingShell(model);
   const visibleDefinitions=readingSections(model,options);
   const original=[...root.childNodes];
   const oldHero=root.querySelector('.reading-match-hero');
@@ -100,7 +102,8 @@ export async function mountReadingShell(model,root=document.querySelector('#app'
   try{
     const back=root.querySelector('.reading-back');
     if(back){back.classList.add('rd-back');move(back,shell);}
-    shell.append(hero.firstElementChild);
+    const liveHeader=createLiveResult(model,liveRegistry);
+    shell.append(liveHeader||hero.firstElementChild);
     if(resultsHref){
       const results=document.createElement('p');results.className='rd-footnote';
       results.innerHTML=`<a data-reading-results-link href="${escape(resultsHref)}">Esiti nella Schedina · ${model.competition==='champions'?'Champions League':'Serie A'} · Giornata ${escape(model.fixture.matchday)} ↗</a>`;
