@@ -13,7 +13,26 @@ function build(){
  for(const source of manifest.sources){
   const html=zlib.gunzipSync(fs.readFileSync(path.join(root,source.rawSnapshot))).toString('utf8');
   if(crypto.createHash('sha256').update(html).digest('hex')!==source.sha256)throw Error('Snapshot changed '+source.fixtureId);
-  const raw=parseStatmuseHtml(html),f=fixtures.find(f=>f.id===source.fixtureId);
+  const f=fixtures.find(f=>f.id===source.fixtureId);
+  if(source.provider==='ESPN'){
+   const raw=JSON.parse(html);
+   if(!f||String(raw.header.id)!==source.providerFixtureId||raw.header.competitions[0].date.slice(0,10)!==f.date)throw Error('ESPN fixture conflict '+source.fixtureId);
+   for(const side of ['home','away']){
+    const teamId=f[side+'Team'],roster=raw.rosters.find(r=>r.homeAway===side);
+    const officialCoach=official.fixtures.find(m=>m.matchId===f.id)?.teams.find(t=>t.teamId===teamId)?.coach||null;
+    // Reuse a known canonical coach ID only for an exact, unambiguous name.
+    const known=[...names].filter(([,values])=>officialCoach&&values.has(officialCoach));
+    const headCoachId=known.length===1?known[0][0]:null;
+    const players=f.playerStats?.[side]||[],starters=players.filter(p=>p.starter),ids=starters.map(p=>p.playerId).filter(Boolean);
+    const minutes=players.filter(p=>Number.isFinite(p.minutes)&&p.minutes>0).map(p=>({playerId:p.playerId,minutes:p.minutes}));
+    observations.push({fixtureId:f.id,matchday:f.matchday,date:f.date,teamId,headCoachId,benchCoaches:[],starterIds:ids,
+     lineupComplete:starters.length===11&&new Set(ids).size===11,minutes:minutes.filter(p=>p.playerId),minutesComplete:minutes.length>0&&minutes.every(p=>!!p.playerId),
+     formation:f.formations?.[side]||null,originalFormation:roster?.formation||null,
+     evidence:{sourceUrl:source.url,rawSnapshot:source.rawSnapshot,sha256:source.sha256,...(headCoachId?{coachIdentity:'exact-canonical-official-name'}:{})}});
+   }
+   continue;
+  }
+  const raw=parseStatmuseHtml(html);
   if(!f||String(raw.gameData.gameId)!==source.providerFixtureId||raw.playByPlay.gameDate!==f.date)throw Error('Fixture conflict '+source.fixtureId);
   for(const side of ['home','away']){
    const teamId=f[side+'Team'],t=raw.gameData[side+'Team'],heads=(t.coaches||[]).filter(c=>c.role==='headCoach');

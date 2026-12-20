@@ -10,6 +10,11 @@ const aliases={
  'SK Slavia Praha':'Slavia Praha','Sabah FK':'Sabah','VfB Stuttgart':'Stuttgart',
  'Viking FK':'Viking','ŠK Slovan Bratislava':'Slovan Bratislava'
 };
+function completedRounds(matches){
+ const counts=new Map();
+ for(const match of matches){const day=counts.get(match.matchday)||{total:0,finished:0};day.total++;if(match.status==='finished')day.finished++;counts.set(match.matchday,day);}
+ return [...counts].filter(([,d])=>d.total===d.finished).map(([day])=>day).sort((a,b)=>a-b);
+}
 function build(){
  const source=read('data/sources/sofascore-widget-fixtures-2026-27.json');
  const teams=read('data/normalized/teams.json');
@@ -18,9 +23,7 @@ function build(){
  for(const [competition,matches] of Object.entries(canonical)){
   const resolve=name=>competition==='serie-a'?(aliases[name]||name.toLowerCase()):(name==='AS Roma'?'Roma':name==='SSC Napoli'?'Napoli':aliases[name]||name);
   const index=new Map(matches.map(m=>[`${m.matchday}|${m.homeTeam}|${m.awayTeam}`,m]));
-  const counts=new Map();
-  for(const match of matches){const day=counts.get(match.matchday)||{total:0,finished:0};day.total++;if(match.status==='finished')day.finished++;counts.set(match.matchday,day);}
-  const completedMatchdays=[...counts].filter(([,d])=>d.total===d.finished).map(([day])=>day).sort((a,b)=>a-b);
+  const completedMatchdays=completedRounds(matches);
   let matched=0,eligible=0;
   for(const row of source.competitions[competition]){
    const sides=row.teams.replace(/^Favourite /,'').split(' - ');
@@ -46,5 +49,5 @@ function build(){
  if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==text)fs.writeFileSync(target,text);
  return output;
 }
-module.exports={build};
+module.exports={build,completedRounds};
 if(require.main===module)console.log(JSON.stringify(build().coverage));

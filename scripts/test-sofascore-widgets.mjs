@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {widgetFixture} from '../js/pages/reading-detail/live-result.mjs';
-const require=createRequire(import.meta.url),{build}=require('./build-sofascore-widgets.cjs');
+const require=createRequire(import.meta.url),{build,completedRounds}=require('./build-sofascore-widgets.cjs');
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const before=fs.readFileSync('data/generated/sofascore-widget-fixtures.json','utf8');
 const registry=build();
@@ -26,7 +26,8 @@ for(const [competition,matches] of Object.entries(canonical)){
  }
 }
 const currentFinished=Object.entries(canonical).flatMap(([competition,matches])=>matches.filter(m=>m.status==='finished'&&registry.fixtures[m.id].enabled).map(m=>({competition,id:m.id})));
-assert(currentFinished.length>0,'Finished fixture in the open matchday must retain the widget');
+// Test the policy even between rounds, when no finished fixture belongs to an open round.
+assert.deepEqual(completedRounds([{matchday:1,status:'finished'},{matchday:1,status:'finished'},{matchday:2,status:'finished'},{matchday:2,status:'scheduled'},{matchday:3,status:'postponed'}]),[1]);
 const sample=registry.fixtures['genoa-udinese-2026-27-md-16'];
 assert.equal(sample.eventId,16285130);
 assert.equal(registry.fixtures['torino-cagliari-2026-27-md-16'].eventId,16285136);

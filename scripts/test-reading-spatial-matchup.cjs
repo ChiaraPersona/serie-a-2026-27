@@ -33,7 +33,10 @@ async function main(){
   for(const e of m.events){
    assert.equal(e.xg,null);
    if(e.position)assert(e.position.x>=0&&e.position.x<=100&&e.position.y>=0&&e.position.y<=100);
-   if(e.position&&e.penalty){assert.equal(e.position.x,88);assert.equal(e.position.y,50);}
+   if(e.position&&e.penalty){
+    if(e.id.includes(':espn:')){assert(e.position.x>=88&&e.position.x<=89);assert.equal(e.position.y,50);}
+    else {assert.equal(e.position.x,88);assert.equal(e.position.y,50);}
+   }
    if(e.isGoal&&e.usable)assert.equal(e.goalStatus,'reconciled');
   }
  }

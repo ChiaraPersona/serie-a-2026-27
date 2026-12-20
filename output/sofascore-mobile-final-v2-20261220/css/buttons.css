@@ -1,0 +1,56 @@
+/* Sortable player-table headings retain their original table typography. */
+/* Shared button appearance. Layout and compact sizes belong to each component.
+   Chrome uses !important so legacy component selectors cannot replace this policy. */
+:root{
+ --button-surface:#e6ebed;
+ --button-border:#d2dde2;
+ --button-text:#283e4b;
+ --button-blue-strong:#285470;
+ --button-active:#c5dfef;
+ --button-active-border:#9bc4de;
+ --button-active-text:#285470;
+ --button-hover:#dce7ed;
+ --button-hover-border:#b9cedb;
+ --button-focus:#689fc0;
+ --button-shadow:inset 0 2px 5px rgb(20 43 59 / 14%);
+}
+/* Champions uses the same controls with its blue palette. */
+body[data-page="champions"],body[data-competition-theme="champions"],body[data-reading-detail-theme="champions"]{
+ --button-surface:#102d62;
+ --button-border:#35598b;
+ --button-text:#e8f2ff;
+ --button-active:#2457a0;
+ --button-active-border:#71b8ff;
+ --button-active-text:#ffffff;
+ --button-hover:#1b4079;
+ --button-hover-border:var(--button-border);
+ --button-focus:#8bceff;
+ --button-shadow:inset 0 2px 5px rgb(0 8 32 / 32%);
+}
+body :is(button:not(.ranking-sort):not(.roster-sort),input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,a.referee-card-action,.referee-season-nav a){
+ border:1px solid var(--button-border)!important;
+ border-radius:10px!important;
+ background:var(--button-surface)!important;
+ color:var(--button-text)!important;
+ box-shadow:var(--button-shadow)!important;
+ font-family:var(--ds-font-body,var(--font-body,system-ui))!important;
+ font-weight:700!important;
+ text-decoration:none!important;
+ cursor:pointer;
+ transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+body :is(button:not(.ranking-sort):not(.roster-sort),input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,a.referee-card-action,.referee-season-nav a):where(:not(:disabled):not([aria-disabled="true"])):hover{
+ background:var(--button-hover)!important;
+ border-color:var(--button-hover-border)!important;
+}
+body :is(button:not(.ranking-sort):not(.roster-sort),input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,a.referee-card-action,.referee-season-nav a):is(.active,.is-active,.is-selected,.is-main,[aria-pressed="true"],[aria-selected="true"],[aria-expanded="true"]){
+ background:var(--button-active)!important;
+ border-color:var(--button-active-border)!important;
+ color:var(--button-active-text)!important;
+}
+body :is(button:not(.ranking-sort):not(.roster-sort),input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,a.referee-card-action,.referee-season-nav a):focus-visible{outline:2px solid var(--button-focus);outline-offset:3px}
+body :is(button:not(.ranking-sort):not(.roster-sort),input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,a.referee-card-action,.referee-season-nav a):is(:disabled,[aria-disabled="true"]){opacity:.48;cursor:not-allowed;box-shadow:none!important}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.42em;padding:8px 14px;min-height:38px}
+.menu-button{display:none}
+@media(max-width:760px){.menu-button{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){body :is(button:not(.ranking-sort):not(.roster-sort),input[type="button"],input[type="submit"],input[type="reset"],[role="button"],a.button,a.referee-card-action,.referee-season-nav a){transition:none}}
