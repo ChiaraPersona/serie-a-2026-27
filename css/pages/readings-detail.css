@@ -6701,3 +6701,20 @@ body[data-page] main .rd-shell .rd-player-mode button{padding:10px 16px;font-siz
 .rd-shell .rd-spatial-toolbar>.rd-spatial-directions{flex-wrap:nowrap;gap:4px}
 .rd-shell .rd-spatial-toolbar button{padding:8px 6px;font-size:11px;white-space:nowrap}
 .rd-shell .rd-spatial-toolbar>.rd-spatial-map-controls{flex-shrink:0}}
+.rd-shell .rd-matchups{margin-top:28px;padding-top:24px;border-top:1px solid var(--rd-line);min-width:0}
+.rd-shell .rd-matchups>header{margin-bottom:20px}
+.rd-shell .rd-matchups h3{margin:0 0 8px;font-size:20px}
+.rd-shell .rd-matchups>header p,.rd-shell .rd-matchup-sample{color:var(--rd-muted);font-size:12px;line-height:1.6}
+.rd-shell .rd-matchup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.rd-shell .rd-matchup-team{min-width:0;overflow-wrap:anywhere}
+.rd-shell .rd-matchup-team h4{margin:0 0 8px;font-size:17px;line-height:1.4}
+.rd-shell .rd-matchup-finding{padding:16px 0;border-bottom:1px solid var(--rd-line)}
+.rd-shell .rd-matchup-status{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--rd-muted)}
+.rd-shell [data-matchup-status="observed"]>.rd-matchup-status{color:var(--rd-home)}
+.rd-shell .rd-matchup-finding h5{margin:7px 0;font-size:14px;line-height:1.45}
+.rd-shell .rd-matchup-finding p,.rd-shell .rd-matchup-empty{margin:7px 0;font-size:13px;line-height:1.7}
+.rd-shell p.rd-matchup-limit,.rd-shell .rd-matchup-limits{font-size:11px;line-height:1.65;color:var(--rd-muted)}
+.rd-shell .rd-matchup-limits{margin:20px 0 0}
+@media(max-width:700px){.rd-shell .rd-matchup-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+.rd-shell .rd-matchups{margin-top:22px;padding-top:20px}
+.rd-shell .rd-matchup-team+.rd-matchup-team{padding-top:18px;border-top:1px solid var(--rd-line)}}
