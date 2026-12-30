@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "competition": "serie-a",
+  "season": "2026-27",
+  "matchday": 16,
+  "provider": "StatMuse",
+  "retrievedAt": "2026-12-30T16:30:08Z",
+  "method": "Observed public match report Team Stats; canonical home/away, date, final score and shots verified. SOT compared separately; an explicit existing discrepancy is retained without modifying canonical SOT.",
+  "scope": "Only five completed fixtures missing team xG for opponents of the current Ritardi scoring profiles; player xG and ratings not imported",
+  "fixtures": [
+    {
+      "matchId": "venezia-monza-2026-27-md-16",
+      "date": "2026-12-20",
+      "homeTeam": "venezia",
+      "awayTeam": "monza",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "shots": {
+        "home": 6,
+        "away": 17
+      },
+      "shotsOnTarget": {
+        "home": 3,
+        "away": 4
+      },
+      "expectedGoals": {
+        "home": 0.98,
+        "away": 1.56
+      },
+      "url": "https://www.statmuse.com/fc/match/12-20-2026-ven-vs-mon-112234",
+      "observedSection": "Team Stats / xG; home value before xG label, away value after label",
+      "preservedDiscrepancies": []
+    },
+    {
+      "matchId": "genoa-udinese-2026-27-md-16",
+      "date": "2026-12-20",
+      "homeTeam": "genoa",
+      "awayTeam": "udinese",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "shots": {
+        "home": 9,
+        "away": 13
+      },
+      "shotsOnTarget": {
+        "home": 2,
+        "away": 8
+      },
+      "expectedGoals": {
+        "home": 0.21,
+        "away": 1.67
+      },
+      "url": "https://www.statmuse.com/fc/match/12-20-2026-gen-vs-udi-112232",
+      "observedSection": "Team Stats / xG; home value before xG label, away value after label",
+      "preservedDiscrepancies": []
+    },
+    {
+      "matchId": "frosinone-lazio-2026-27-md-16",
+      "date": "2026-12-18",
+      "homeTeam": "frosinone",
+      "awayTeam": "lazio",
+      "score": {
+        "home": 2,
+        "away": 6
+      },
+      "shots": {
+        "home": 21,
+        "away": 17
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 9
+      },
+      "expectedGoals": {
+        "home": 2.69,
+        "away": 2.86
+      },
+      "url": "https://www.statmuse.com/fc/match/12-18-2026-fro-vs-laz-112236",
+      "observedSection": "Team Stats / xG; home value before xG label, away value after label",
+      "preservedDiscrepancies": [
+        {
+          "field": "teamStats.away.shotsOnTarget",
+          "canonical": 10,
+          "observed": 9,
+          "status": "UNRESOLVED_CROSS_PROVIDER_DIFFERENCE",
+          "action": "Preserve existing canonical SOT; import only directly observed team xG"
+        }
+      ]
+    },
+    {
+      "matchId": "sassuolo-parma-2026-27-md-16",
+      "date": "2026-12-19",
+      "homeTeam": "sassuolo",
+      "awayTeam": "parma",
+      "score": {
+        "home": 4,
+        "away": 1
+      },
+      "shots": {
+        "home": 24,
+        "away": 9
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 2
+      },
+      "expectedGoals": {
+        "home": 3.3,
+        "away": 0.94
+      },
+      "url": "https://www.statmuse.com/fc/match/12-19-2026-sas-vs-par-112233",
+      "observedSection": "Team Stats / xG; home value before xG label, away value after label",
+      "preservedDiscrepancies": []
+    },
+    {
+      "matchId": "lecce-inter-2026-27-md-16",
+      "date": "2026-12-18",
+      "homeTeam": "lecce",
+      "awayTeam": "inter",
+      "score": {
+        "home": 1,
+        "away": 5
+      },
+      "shots": {
+        "home": 18,
+        "away": 8
+      },
+      "shotsOnTarget": {
+        "home": 8,
+        "away": 7
+      },
+      "expectedGoals": {
+        "home": 1.71,
+        "away": 1.77
+      },
+      "url": "https://www.statmuse.com/fc/match/12-18-2026-lec-vs-int-112235",
+      "observedSection": "Team Stats / xG; home value before xG label, away value after label",
+      "preservedDiscrepancies": []
+    }
+  ]
+}

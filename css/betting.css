@@ -524,17 +524,9 @@ body[data-page] .betting-round-page[data-champions-workspace] .betting-market-ro
 .betting-placeholder-card .team-flip-inner{transform:none!important}
 /* Ritardi: descriptive observation, separated from operational selections. */
 .betting-placeholder-card{cursor:pointer}
-.delay-intro,.delay-player,.delay-empty,.delay-method{color:#243e43;background:linear-gradient(125deg,#f8f6f0,#eaf5f3);border:1px solid #d6e0df;border-radius:22px;padding:24px}
-.delay-intro{margin:20px 0 32px}
-.delay-kicker{color:#98732f;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;font-weight:700}
-.delay-intro h2{margin:10px 0;font-family:Newsreader,serif;font-size:2rem}
-.delay-intro p{max-width:760px;line-height:1.6}
-.delay-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.delay-nav a{display:flex;gap:22px;align-items:center;padding:12px 18px;border:1px solid #b6c8c8;border-radius:12px;text-decoration:none;color:#243e43;font-weight:700}
-.delay-nav span{color:#98732f}
+.delay-player,.delay-empty,.delay-method{color:#243e43;background:linear-gradient(125deg,#f8f6f0,#eaf5f3);border:1px solid #d6e0df;border-radius:22px;padding:24px}
 .delay-section{margin:32px 0;scroll-margin-top:100px}
 .delay-section>header h2{font-family:Newsreader,serif;font-size:2rem;color:#a27c35;margin:5px 0 18px}
-.delay-section>header .eyebrow{color:#536b70}
 .delay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .delay-player{display:flex;flex-direction:column;gap:18px;padding:22px;min-width:0;box-shadow:0 10px 25px #10254109}
 .delay-player>header{min-height:84px}
@@ -549,13 +541,13 @@ body[data-page] .betting-round-page[data-champions-workspace] .betting-market-ro
 .delay-player dl>div+div{padding-left:12px;border-left:1px solid #d2dddd}
 .delay-player dt{min-height:2.8em;font-size:.7rem;line-height:1.4;color:#536b70}.delay-player dd{margin:5px 0 0;font-size:1.4rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
 .delay-footer{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding:15px 0 0;border-top:1px solid #d2dddd;text-align:left}
-.delay-reading{margin:0;font-size:.8rem;line-height:1.55}.delay-footer>a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid rgba(152,115,47,.23);border-radius:9px;background:rgba(255,255,255,.4);font-size:.8rem;font-weight:700;color:#71521d;text-decoration:none}
+.delay-footer>a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid rgba(152,115,47,.23);border-radius:9px;background:rgba(255,255,255,.4);font-size:.8rem;font-weight:700;color:#71521d;text-decoration:none}
 .delay-footer>a:hover{background:rgba(181,139,64,.1)}
 .delay-footer>a:focus-visible{outline:2px solid #98732f;outline-offset:3px}
 .delay-empty{grid-column:1/-1;line-height:1.7}.delay-empty strong{display:block;color:#98732f}
 .delay-method{margin:30px 0;font-size:.85rem;line-height:1.7}.delay-method summary{cursor:pointer;font-weight:700}
 @media(max-width:1050px){.delay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.delay-grid{grid-template-columns:1fr}.delay-intro,.delay-player,.delay-empty,.delay-method{padding:20px}.delay-intro h2{font-size:1.65rem}.delay-nav{gap:8px}.delay-nav a{padding:10px 12px;gap:14px;font-size:.85rem}}
+@media(max-width:700px){.delay-grid{grid-template-columns:1fr}.delay-player,.delay-empty,.delay-method{padding:20px}}
 
 body[data-page="betting"] #app>.delay-heading h1{color:#a27c35!important}
 body[data-page="betting"] #app>.delay-heading .eyebrow{color:#536b70}
@@ -565,4 +557,23 @@ body[data-page="betting"] #app>.delay-heading .eyebrow{color:#536b70}
 .delay-last-event{font-size:.73rem;color:#536b70;margin:0;line-height:1.5}
 .delay-window{font-size:.7rem;color:#536b70;margin:0 0 13px;font-weight:600}
 
-#ritardi-goals>header{text-align:center}
+.delay-section>header{text-align:center}
+
+.delay-context{padding:14px 0 0;border-top:1px solid #d2dddd}
+.delay-context-label{margin:0 0 10px;font-size:.72rem;font-weight:600;color:#536b70}
+.delay-context-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.delay-context-row>strong{font-size:.92rem;line-height:1.35;font-weight:600}
+.delay-context-row>span{text-align:right;flex-shrink:0}
+.delay-context-row b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.delay-context-row small{display:block;margin-top:3px;font-size:.65rem;color:#536b70}
+.delay-player .delay-context dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.delay-player .delay-context dt{min-height:0;font-size:.67rem}
+.delay-player .delay-context dd{font-size:1.15rem}
+.delay-context-note{margin:10px 0 0;color:#536b70;font-size:.65rem;line-height:1.5}
+
+.delay-player .delay-defense-stats{width:100%;min-width:0;margin:0;border:0;border-collapse:collapse;table-layout:fixed;background:none;box-shadow:none}
+.delay-player .delay-defense-stats :is(th,td){padding:6px 0;border:0;background:none;color:#243e43;text-align:right;white-space:normal}
+.delay-player .delay-defense-stats thead th{padding-top:0;font-size:.62rem;font-weight:400;color:#536b70;line-height:1.35}
+.delay-player .delay-defense-stats tr>:first-child{width:27%;text-align:left}
+.delay-player .delay-defense-stats tbody th{font-size:.76rem;font-weight:600}
+.delay-player .delay-defense-stats td{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}

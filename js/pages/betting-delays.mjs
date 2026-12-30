@@ -1,9 +1,27 @@
 // Descriptive evidence only. No prices, probabilities or operational selections.
 const finite=value=>typeof value==='number'&&Number.isFinite(value);
 const sum=(rows,key)=>rows.length&&rows.every(r=>finite(r[key]))?rows.reduce((n,r)=>n+r[key],0):null;
-export function analyseDelays({fixtures,lineups,matches,teams=[]}){
+export function refereeDelayContext(fixture,refereeHistory={fixtures:[]}){
+ const assigned=fixture.refereeAssignment?.referee;
+ const entry=assigned?.slug?(refereeHistory.fixtures||[]).find(e=>e.fixtureId===fixture.id&&e.competition===fixture.competition&&e.refereeId===assigned.slug&&e.cutoffDate===fixture.date):null;
+ const seen=new Set();
+ const rows=(entry?.rows||[]).filter(r=>r.date&&fixture.date&&r.date<fixture.date).sort((a,b)=>b.date.localeCompare(a.date)).filter(r=>{
+  const key=r.id||[r.date,r.competition,r.home,r.away].join('|');if(seen.has(key))return false;seen.add(key);return true;
+ }).slice(0,5).map(r=>({matchId:r.id||null,date:r.date,yellowCards:r.disputedMetrics?.includes('yellowCards')?null:r.yellowCards}));
+ const known=rows.filter(r=>finite(r.yellowCards)&&r.yellowCards>=0);
+ return {id:assigned?.slug||null,name:assigned?.name||entry?.refereeName||null,yellowCardsAverage:rows.length===5&&known.length===5?known.reduce((n,r)=>n+r.yellowCards,0)/5:null,sampleSize:rows.length,knownMatches:known.length,evidence:rows};
+}
+export function opponentXgContext(fixture,teamId,matches,teams=[]){
+ const opponentId=teamId===fixture.homeTeam?fixture.awayTeam:teamId===fixture.awayTeam?fixture.homeTeam:null;
+ const history=opponentId?matches.filter(m=>m.competition===fixture.competition&&m.season===fixture.season&&m.status==='finished'&&m.date&&fixture.date&&m.date<fixture.date&&(m.homeTeam===opponentId||m.awayTeam===opponentId)).sort((a,b)=>a.date.localeCompare(b.date)):[];
+ const evidence=history.map(m=>{const side=m.homeTeam===opponentId?'away':'home',value=m.teamStats?.[side]?.expectedGoals,goals=m.score?.[side];return {matchId:m.id,date:m.date,xgAgainst:finite(value)&&value>=0?value:null,goalsAgainst:Number.isInteger(goals)&&goals>=0?goals:null};});
+ const known=evidence.filter(r=>r.xgAgainst!==null),total=known.length?known.reduce((n,r)=>n+r.xgAgainst,0):null;
+ const goalsCoveredMatches=known.filter(r=>r.goalsAgainst!==null).length,goalsTotal=known.length&&goalsCoveredMatches===known.length?known.reduce((n,r)=>n+r.goalsAgainst,0):null;
+ return {teamId:opponentId,name:teams.find(t=>t.id===opponentId)?.name||opponentId,season:fixture.season,total,average:known.length?total/known.length:null,coveredMatches:known.length,playedMatches:history.length,goalsTotal,goalsAverage:goalsTotal!==null?goalsTotal/known.length:null,goalsCoveredMatches,evidence};
+}
+export function analyseDelays({fixtures,lineups,matches,teams=[],refereeHistory={fixtures:[]}}){
  const teamNames=new Map(teams.map(t=>[t.id,t.name]));
- const categories={goals:[],cards:[],assists:[]};let evaluated=0;
+ const categories={goals:[],cards:[]};let evaluated=0;
  for(const fixture of fixtures.filter(f=>f.status==='scheduled'))for(const team of lineups.filter(t=>t.matchId===fixture.id))for(const player of team.players.filter(p=>p.lineupStatus==='starter'&&p.playerId)){
   const history=[];let historyInterrupted=false;
   const pastMatches=matches.filter(m=>m.competition==='serie-a'&&m.season===fixture.season&&m.status==='finished'&&m.date&&fixture.date&&m.date<fixture.date&&(m.homeTeam===team.teamId||m.awayTeam===team.teamId)).sort((a,b)=>b.date.localeCompare(a.date)||b.matchday-a.matchday);
@@ -16,7 +34,7 @@ export function analyseDelays({fixtures,lineups,matches,teams=[]}){
    history.push({...stat,cards:bookings,matchId:match.id,date:match.date});
   }
   evaluated++;
-  for(const [category,outcome] of [['goals','goals'],['cards','cards'],['assists','assists']]){
+  for(const [category,outcome] of [['goals','goals'],['cards','cards']]){
    const fullRun=[];let lastEvent=null,outcomeMissing=false;
    for(const row of history){
     if(!finite(row[outcome])){outcomeMissing=true;break;}
@@ -27,10 +45,10 @@ export function analyseDelays({fixtures,lineups,matches,teams=[]}){
    const drought={status:exact?(lastEvent?'since-event':'season'):'incomplete',appearances:exact?fullRun.length:null,lastEvent,evidence:fullRun.map(r=>({matchId:r.matchId,date:r.date}))};
    const run=fullRun.slice(0,5);
    if(run.length<3||sum(run,'minutes')<180)continue;
-   const values={shots:sum(run,'shots'),sot:sum(run,'shotsOnTarget'),xg:sum(run,'expectedGoals'),fouls:sum(run,'foulsCommitted'),xa:sum(run,'expectedAssists'),keyPasses:sum(run,'keyPasses')};
-   const signal=category==='goals'?values.sot:category==='cards'?values.fouls:values.keyPasses;
+   const values={shots:sum(run,'shots'),sot:sum(run,'shotsOnTarget'),xg:sum(run,'expectedGoals'),fouls:sum(run,'foulsCommitted')};
+   const signal=category==='goals'?values.sot:values.fouls;
    if(!finite(signal)||signal<=0)continue;
-   categories[category].push({playerId:player.playerId,name:player.currentName||player.sourceName,teamId:team.teamId,team:teamNames.get(team.teamId)||team.teamId,matchId:fixture.id,fixture:[fixture.homeTeam,fixture.awayTeam].map(id=>teamNames.get(id)||id).join(' – '),lineupStatus:team.status==='official'?'official':'probable',appearances:run.length,drought,minutes:sum(run,'minutes'),values,signal,evidence:run.map(r=>({matchId:r.matchId,date:r.date}))});
+   categories[category].push({playerId:player.playerId,name:player.currentName||player.sourceName,teamId:team.teamId,team:teamNames.get(team.teamId)||team.teamId,matchId:fixture.id,fixture:[fixture.homeTeam,fixture.awayTeam].map(id=>teamNames.get(id)||id).join(' – '),lineupStatus:team.status==='official'?'official':'probable',appearances:run.length,drought,minutes:sum(run,'minutes'),values,signal,...(category==='cards'?{referee:refereeDelayContext(fixture,refereeHistory)}:{opponentXg:opponentXgContext(fixture,team.teamId,matches,teams)}),evidence:run.map(r=>({matchId:r.matchId,date:r.date}))});
   }
  }
  for(const rows of Object.values(categories))rows.sort((a,b)=>b.signal-a.signal||b.minutes-a.minutes||a.playerId.localeCompare(b.playerId));
@@ -43,12 +61,21 @@ export function delaysMarkup(data,{esc,hero}){
  const runMarkup=(p,key)=>{
   const drought=p.drought;
   if(!drought||drought.appearances===null)return '<p class="delay-run">Ritardo esatto: <strong>N/D</strong></p><p class="delay-last-event">Storico incompleto per il conteggio delle presenze.</p>';
-  const label=key==='goals'?'Non segna da':key==='cards'?'Senza cartellini da':'Senza assist da';
-  const lastLabel=key==='goals'?'Ultimo gol':key==='cards'?'Ultimo cartellino':'Ultimo assist';
-  const seasonLabel=key==='goals'?'Nessun gol in questa Serie A.':key==='cards'?'Nessun cartellino in questa Serie A.':'Nessun assist in questa Serie A.';
+  const label=key==='goals'?'Non segna da':'Senza cartellini da';
+  const lastLabel=key==='goals'?'Ultimo gol':'Ultimo cartellino';
+  const seasonLabel=key==='goals'?'Nessun gol in questa Serie A.':'Nessun cartellino in questa Serie A.';
   return `<p class="delay-run">${label} <strong>${drought.appearances}</strong> presenze</p><p class="delay-last-event">${drought.lastEvent?`${lastLabel}: ${date(drought.lastEvent.date)}`:seasonLabel}</p>`;
  };
- const configs=[['goals','Gol','','gol'],['cards','Cartellini','Falli senza cartellini','cartellini'],['assists','Assist','Occasioni create senza assist','assist']];
- const sections=configs.map(([key,title,subtitle,outcome])=>`<section class="delay-section" id="ritardi-${key}" aria-labelledby="delay-${key}"><header>${subtitle?`<p class="eyebrow">${subtitle}</p>`:""}<h2 id="delay-${key}">${key==="goals"?"GOL":title}</h2></header><div class="delay-grid">${data.categories[key].length?data.categories[key].map(p=>`<article class="delay-player"><header><p class="eyebrow">${esc(p.team)}</p><h3>${esc(p.name)}</h3><p class="delay-fixture">${esc(p.fixture)}</p></header><div class="delay-drought">${runMarkup(p,key)}</div><div class="delay-signals"><p class="delay-window">Segnali nelle ultime ${p.appearances} presenze</p><dl>${metric('Minuti',p.minutes)}${key==='goals'?metric('Tiri totali',p.values.shots)+metric('Tiri in porta',p.values.sot):key==='cards'?metric('Falli commessi',p.values.fouls)+metric('Cartellini',0):metric('Passaggi chiave',p.values.keyPasses)+metric('xA nel periodo',p.values.xa)}</dl></div><footer class="delay-footer"><p class="delay-reading">${key==='goals'?'Ha trovato la porta senza segnare nel periodo osservato.':key==='cards'?'Ha commesso falli senza ricevere cartellini nel periodo osservato.':'Ha creato occasioni senza assist nel periodo osservato.'}${key==='assists'&&p.values.xa===null?' Dato atteso incompleto: N/D.':''}</p><a href="lettura.html?match=${encodeURIComponent(p.matchId)}"><span>Apri la partita</span><span aria-hidden="true">→</span></a></footer></article>`).join(''):`<p class="delay-empty"><strong>N/D</strong> Nessun profilo con una serie e segnali sufficientemente documentati.${key==='assists'?' La copertura recente di passaggi chiave e xA è incompleta.':''}</p>`}</div></section>`).join('');
- return hero(`Serie A · ${data.matchday}ª giornata`,'Ritardi','').replace('page-heading','page-heading delay-heading').replace('</h1>','</h1><p class="statistics-subtitle">Chi sta producendo segnali, senza aver ancora concretizzato l’esito.</p>')+`<nav class="betting-round-back"><a href="schedina.html">← Schedine</a><a href="schedina.html?giornata=${data.matchday}">${data.matchday}ª giornata →</a></nav><section class="delay-intro"><span class="delay-kicker">Osservatorio della giornata</span><h2>Il segnale prima dell’esito</h2><p>Una serie senza gol, assist o cartellini conta solo insieme a ciò che il giocatore sta facendo in campo. Non implica che l’esito sia imminente.</p><nav class="delay-nav" aria-label="Tipi di ritardo">${configs.map(([key,title])=>`<a href="#ritardi-${key}">${title}<span>${data.categories[key].length||'N/D'}</span></a>`).join('')}</nav></section>${sections}<details class="delay-method"><summary>Come leggere i ritardi</summary><p>Il ritardo conta tutte le presenze documentate di questa Serie A, con la stessa squadra, fino all’ultimo esito o all’inizio della stagione. La data indica l’ultimo gol, assist o cartellino. Le assenze non contano come presenze; uno storico incompleto lascia il ritardo esatto N/D. I segnali recenti sono calcolati separatamente su un massimo di 5 presenze: mostriamo profili con almeno 3 presenze e 180 minuti senza l’esito, accompagnati da tiri in porta, falli o passaggi chiave.</p><p>Totali riferiti ai minuti indicati. Fino a 6 profili per categoria, ordinati per tiri in porta, falli o passaggi chiave nel periodo. Questi criteri organizzano l’osservazione: non approvano giocate e non assegnano probabilità. I falli, da soli, non misurano la gravità disciplinare; i segnali osservati non garantiscono l’esito nella prossima partita.</p></details>`;
+ const decimal=n=>finite(n)?n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2}):'N/D';
+ const contextMarkup=(p,key)=>{
+  if(key==='cards'){
+   const referee=p.referee||{};
+   return `<section class="delay-context delay-context--referee" aria-label="Arbitro e media ammonizioni"><p class="delay-context-label">Arbitro</p><div class="delay-context-row"><strong>${esc(referee.name||'N/D')}</strong><span><b>${decimal(referee.yellowCardsAverage)}</b><small>gialli / gara</small></span></div><p class="delay-context-note">${finite(referee.yellowCardsAverage)?'Ultime 5 gare disponibili':`${referee.knownMatches||0}/5 gare con dato disponibile`}</p></section>`;
+  }
+  const opponent=p.opponentXg||{},coverage=opponent.coveredMatches||0,played=opponent.playedMatches||0;
+  return `<section class="delay-context delay-context--opponent" aria-label="xG e gol subiti dalla squadra avversaria"><p class="delay-context-label">Avversaria · ${esc(opponent.name||'N/D')}</p><table class="delay-defense-stats" aria-label="Confronto xG e gol subiti sullo stesso campione"><thead><tr><th scope="col">Subiti</th><th scope="col">Totale</th><th scope="col">Media / gara</th></tr></thead><tbody><tr><th scope="row">xG</th><td>${decimal(opponent.total)}</td><td>${decimal(opponent.average)}</td></tr><tr><th scope="row">Gol</th><td>${number(opponent.goalsTotal)}</td><td>${decimal(opponent.goalsAverage)}</td></tr></tbody></table><p class="delay-context-note">Serie A ${esc((opponent.season||'').replace('-','/'))} · ${coverage} gare su ${played}${coverage<played?' · campione parziale':''}</p></section>`;
+ };
+ const configs=[['goals','Gol'],['cards','Cartellini']];
+ const sections=configs.map(([key,title])=>`<section class="delay-section" id="ritardi-${key}" aria-labelledby="delay-${key}"><header><h2 id="delay-${key}">${title.toUpperCase()}</h2></header><div class="delay-grid">${data.categories[key].length?data.categories[key].map(p=>`<article class="delay-player"><header><p class="eyebrow">${esc(p.team)}</p><h3>${esc(p.name)}</h3><p class="delay-fixture">${esc(p.fixture)}</p></header><div class="delay-drought">${runMarkup(p,key)}</div><div class="delay-signals"><p class="delay-window">Segnali nelle ultime ${p.appearances} presenze</p><dl>${metric('Minuti',p.minutes)}${key==='goals'?metric('Tiri totali',p.values.shots)+metric('Tiri in porta',p.values.sot):metric('Falli commessi',p.values.fouls)+metric('Cartellini',0)}</dl></div>${contextMarkup(p,key)}<footer class="delay-footer"><a href="lettura.html?match=${encodeURIComponent(p.matchId)}"><span>Apri la partita</span><span aria-hidden="true">→</span></a></footer></article>`).join(''):`<p class="delay-empty"><strong>N/D</strong> Nessun profilo con una serie e segnali sufficientemente documentati.</p>`}</div></section>`).join('');
+ return hero(`Serie A · ${data.matchday}ª giornata`,'Ritardi','').replace('page-heading','page-heading delay-heading').replace('</h1>','</h1><p class="statistics-subtitle">Chi sta producendo segnali, senza aver ancora concretizzato l’esito.</p>')+`<nav class="betting-round-back"><a href="schedina.html">← Schedine</a><a href="schedina.html?giornata=${data.matchday}">${data.matchday}ª giornata →</a></nav>${sections}<details class="delay-method"><summary>Come leggere i ritardi</summary><p>Il ritardo conta tutte le presenze documentate di questa Serie A, con la stessa squadra, fino all’ultimo esito o all’inizio della stagione. La data indica l’ultimo gol o cartellino. Le assenze non contano come presenze; uno storico incompleto lascia il ritardo esatto N/D. I segnali recenti sono calcolati separatamente su un massimo di 5 presenze: mostriamo profili con almeno 3 presenze e 180 minuti senza l’esito, accompagnati da tiri in porta o falli.</p><p>Totali riferiti ai minuti indicati. Fino a 6 profili per categoria, ordinati per tiri in porta o falli nel periodo. Questi criteri organizzano l’osservazione: non approvano giocate e non assegnano probabilità. I falli, da soli, non misurano la gravità disciplinare; i segnali osservati non garantiscono l’esito nella prossima partita.</p><p>Arbitro: media delle ammonizioni nelle ultime 5 gare disponibili precedenti alla partita; un dato mancante o contestato lascia la media N/D. Gli xG subiti dall’avversaria corrispondono agli xG prodotti contro di lei in questa Serie A: xG e gol effettivamente subiti sono confrontati sullo stesso campione di gare con xG disponibile, con totale, media e copertura indicati. Un punteggio mancante lascia i gol subiti N/D, senza cambiare campione. Non sono una stima degli xG del giocatore.</p></details>`;
 }
