@@ -1,3 +1,4 @@
+import {delaysMarkup} from './betting-delays.mjs';
 import {icon} from '../components/icon.mjs';
 const release=new URL(import.meta.url).searchParams.get("v")||"development";
 const [{settleLeg:settleStrictLeg,settleArchivedLeg},{createPersonalBetslipStore},{hasVerifiedPlayableQuote,isUnquotedIndividualForecast,sharedForecastsForMatch,isCanonicalModelForecast,uniqueForecastContracts,publicForecastLabel,meetsMinimumPublicOdds,isExcludedStraightDraw},{loadChampionsWorkspaceMd3Derived},{championsAuditDisplay},{settleMd3Leg},{archiveContractStats}]=await Promise.all([
@@ -430,9 +431,11 @@ export function createPage(deps){
     const championsMd03={...settleMd3({...md3Workspace.source,slips:[{legs:md3Workspace.all.filter(leg=>leg.suggestionAnalysis.suggested).map(leg=>({...leg,fixtureId:leg.matchId}))}]},{fixtures:md3Workspace.fixtures}),availableForecasts:md3Workspace.all.filter(leg=>leg.suggestionAnalysis.suggested).length};
     const championsCalendar=await load('champions-league-2026-27.json');
     const firstDate=fixtures=>fixtures.map(f=>f.date).filter(Boolean).sort()[0]||'';
+    const isArchived=fixtures=>fixtures.length>0&&fixtures.every(f=>f.status==='finished');
     const cards=[md1,md2,md3,md4,md5,md6,md7,md8,md9,md10,md11,md12,md13,md14,md15,md16,md17].map((data,index)=>{
       const number=index+1;
-      return {date:firstDate([...matchById.values()].filter(m=>m.matchday===number)),html:archiveCard(data,number,matchById)};
+      const fixtures=[...matchById.values()].filter(m=>m.matchday===number);
+      return {date:firstDate(fixtures),archived:isArchived(fixtures),matchday:number,html:archiveCard(data,number,matchById)};
     });
     const md4Workspace=await loadChampionsWorkspaceMd3Derived(load,4);
     const championsMd04={...md4Workspace.source,slips:[{legs:md4Workspace.all.filter(leg=>leg.suggestionAnalysis?.suggested)}]};
@@ -442,16 +445,23 @@ export function createPage(deps){
     const championsMd06={...md6Workspace.source,slips:[{legs:md6Workspace.all.filter(leg=>leg.suggestionAnalysis?.suggested)}]};
     for(const [index,data] of [champions,championsMd02,championsMd03,championsMd04,championsMd05,championsMd06].entries()){
       const number=index+1;
-      cards.push({date:firstDate(championsCalendar.fixtures.filter(f=>f.matchday===number)),html:championsArchiveCard(data,number)});
+      const fixtures=championsCalendar.fixtures.filter(f=>f.matchday===number);
+      cards.push({date:firstDate(fixtures),archived:isArchived(fixtures),html:championsArchiveCard(data,number)});
     }
     const cup=await load('schedina-coppa-ottavi.json');
     const cupMatches=new Map(cup.fixtures.map(match=>[match.id,match]));
     const cupLegs=cup.fixtures.flatMap(match=>sharedForecastsForMatch(cup.marketCatalog,match.id,match)).filter(hasVerifiedPlayableQuote);
     const cupStats=archiveContractStats(cupLegs,leg=>settleLeg(leg,cupMatches.get(leg.matchId)));
     const cupPerformance=`<span class="betting-archive-performance"><span><small>Successo</small><strong>${metric(cupStats.archiveStake?cupStats.archiveSuccessPct:null,pct,"%")}</strong></span><span><small>Guadagno</small><strong>${cupStats.archiveProfitPct>0?"+":""}${metric(cupStats.archiveStake?cupStats.archiveProfitPct:null,pct,"%")}</strong></span></span>`;
-    cards.push({date:firstDate(cup.fixtures),html:`<a class="betting-archive-card team-directory-card team-flip-card" data-coppa-round="ottavi" href="schedina.html?competizione=coppa-italia&amp;turno=ottavi" aria-label="Apri la schedina di Coppa Italia degli ottavi" style="--team-primary:#166534;--team-secondary:#13252b"><span class="team-flip-inner"><span class="team-flip-face team-flip-front betting-archive-card-front"><span class="betting-archive-number">CI</span></span><span class="team-flip-face team-flip-back betting-archive-card-back"><strong>Coppa Italia · Ottavi</strong>${cupPerformance}</span></span></a>`});
+    cards.push({date:firstDate(cup.fixtures),archived:isArchived(cup.fixtures),html:`<a class="betting-archive-card team-directory-card team-flip-card" data-coppa-round="ottavi" href="schedina.html?competizione=coppa-italia&amp;turno=ottavi" aria-label="Apri la schedina di Coppa Italia degli ottavi" style="--team-primary:#166534;--team-secondary:#13252b"><span class="team-flip-inner"><span class="team-flip-face team-flip-front betting-archive-card-front"><span class="betting-archive-number">CI</span></span><span class="team-flip-face team-flip-back betting-archive-card-back"><strong>Coppa Italia · Ottavi</strong>${cupPerformance}</span></span></a>`});
     cards.sort((a,b)=>b.date.localeCompare(a.date));
-    return hero("","Schedina","").replace('</h1>','</h1><p class="statistics-subtitle">Consulta le selezioni per giornata e crea la tua schedina personale.</p>')+`<section class="betting-archive" aria-label="Giornate Schedina"><div class="betting-archive-list team-directory-grid team-flip-grid">${cards.map(card=>card.html).join("")}</div></section>`;
+    const active=cards.filter(card=>!card.archived).sort((a,b)=>a.date.localeCompare(b.date));
+    const delayRound=active.find(card=>card.matchday)?.matchday;
+    if(delayRound)active.push({html:`<a class="betting-archive-card team-directory-card team-flip-card betting-placeholder-card" href="schedina.html?ritardi=${delayRound}" aria-label="Apri i ritardi della ${delayRound}ª giornata" style="--team-primary:#d9b56d;--team-secondary:#06152b"><span class="team-flip-inner"><span class="team-flip-face team-flip-front betting-archive-card-front"><span class="betting-archive-number betting-delay-title">Ritardi</span></span></span></a>`});
+    const archived=cards.filter(card=>card.archived);
+    const grid=items=>`<div class="betting-archive-list team-directory-grid team-flip-grid">${items.map(card=>card.html).join("")}</div>`;
+    return hero("","Schedina","").replace('</h1>','</h1><p class="statistics-subtitle">Crea la schedina della giornata e consulta quelle concluse nell’archivio.</p>')+`<section class="betting-archive betting-active" aria-labelledby="betting-active-title"><header class="betting-section-heading"><div><h2 id="betting-active-title">Schedina da giocare</h2><p>Le giornate ancora aperte, in ordine di calendario.</p></div></header>${active.length?grid(active):'<p class="betting-coverage">Nessuna schedina da giocare disponibile al momento.</p>'}</section><details class="betting-archive betting-history"><summary><span>Archivio</span><small>${archived.length} giornate concluse</small></summary><p class="betting-coverage">Schedine precedenti, risultati e rendimenti disponibili.</p>${grid(archived)}</details>`;
+
   }
 
   async function render(){
@@ -460,6 +470,14 @@ export function createPage(deps){
     deps.beginView?.();
     const params=new URLSearchParams(location.search);
     const matchday=params.get("giornata"),competition=params.get("competizione");
+    if(params.has('ritardi')){
+      const day=Number(params.get('ritardi'));
+      const [generated,matches]=await Promise.all([loadGenerated('schedina-ritardi-2026-27.json'),load('matches.json')]);
+      const data=generated.rounds[day];
+      const activeIds=new Set(matches.filter(m=>m.competition==='serie-a'&&m.matchday===day&&m.status==='scheduled').map(m=>m.id));
+      document.querySelector('#app').innerHTML=data&&activeIds.size?delaysMarkup({...data,categories:Object.fromEntries(Object.entries(data.categories).map(([key,rows])=>[key,rows.filter(p=>activeIds.has(p.matchId))]))},{esc,hero}):hero('','Ritardi','').replace('page-heading','page-heading delay-heading')+'<p class="delay-empty">Nessun osservatorio disponibile per questa giornata.</p><nav class="betting-round-back"><a href="schedina.html">← Schedine</a></nav>';
+      return;
+    }
     if(competition==='coppa-italia'){
       if(params.has('turno')&&params.get('turno')!=='ottavi')throw new Error('Turno Coppa Italia non disponibile');
       const [data,outcomes]=await Promise.all([load('schedina-coppa-ottavi.json'),load('card-settlement-records.json')]);

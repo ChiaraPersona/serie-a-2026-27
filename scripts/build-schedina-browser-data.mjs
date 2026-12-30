@@ -1,3 +1,4 @@
+import {buildDelays} from './build-schedina-delays.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -22,6 +23,7 @@ globalThis.fetch=async url=>{
   return {ok:true,json:async()=>JSON.parse(fs.readFileSync(target,'utf8'))};
 };
 try{
+  buildDelays();
   const service=createDataService('presentation-build',{deduplicate:true});
   const html=await createPage({esc,dateOnly,hero,...service}).buildArchiveMarkup();
   write('data/generated/schedina-index-2026-27.json',{schemaVersion:1,html});
