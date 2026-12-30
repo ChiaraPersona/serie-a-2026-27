@@ -1,0 +1,69 @@
+{
+  "version": "shot-position-incremental-2026-12-22-v1",
+  "production": false,
+  "promotionAllowed": false,
+  "primaryIndividual": "CURRENT_JOINT_MODEL_BUDGET_CONSERVING_FIXED_POSITIVE_SIGNAL",
+  "fixedBeta": 1,
+  "individualPolicy": {
+    "version": "player-spatial-context-v2",
+    "halfLifeMatches": 3,
+    "minimumTeamMatches": 3,
+    "minimumEffectiveTeamMatches": 2,
+    "minimumPlayerMatches": 2,
+    "minimumPlayerShots": 5,
+    "minimumPlayerCoverage": 0.8,
+    "playerPriorShots": 20,
+    "defencePriorShots": 30,
+    "oldCoachWeight": 0.35,
+    "minimumContextWeight": 0.25,
+    "roleMismatchWeight": 0.5,
+    "sideMismatchWeight": 0.75,
+    "unknownRoleWeight": 0.75,
+    "maximumSignal": 0.22314355131420976,
+    "maximumIndividualChange": 0.1,
+    "maximumVolumeChange": 0.05,
+    "ridge": 0.05,
+    "minimumTrainingFixtures": 5,
+    "minimumTrainingMatchdays": 2,
+    "coefficientSteps": 80,
+    "firstEvaluationMatchday": 6
+  },
+  "teamPolicy": {
+    "version": "spatial-shape-pilot-v1",
+    "developmentMatchdays": [
+      6,
+      7
+    ],
+    "holdoutMatchdays": [
+      8,
+      9
+    ],
+    "minimumHistoryMatches": 5,
+    "sharePriorShots": 20,
+    "conversionPriorShots": 20,
+    "maximumSignal": 0.22314355131420976,
+    "ridgeAlpha": 1,
+    "ridgeBeta": 1,
+    "maximumAlpha": 0.25,
+    "maximumBeta": 1,
+    "minimumTrainingMatches": 8,
+    "bootstrapIterations": 5000,
+    "minimumBootstrapMatchdays": 6,
+    "seed": 20261029
+  },
+  "teamEvaluationFirstMatchday": 10,
+  "primaryMetric": "PAIRED_FIXTURE_MEAN_POISSON_COUNT_LOSS",
+  "secondaryMetrics": [
+    "MAE",
+    "SOT_COUNT_LOSS",
+    "1X2",
+    "OVER_2_5",
+    "BTTS"
+  ],
+  "minimumIndependentMatchdays": 6,
+  "bootstrapIterations": 5000,
+  "seed": 20261222,
+  "interpretation": "Retrospective exploratory. No causal or independent prospective validation; no automatic promotion.",
+  "adaptation": "Use exact joint-budget means. Reallocate supported expected starters only; bench, team totals and minutes fixed. Unknown starting-position labels remain unknown; no raw enrichment or inferred roles.",
+  "provenance": "Archived baseline timestamp/contract required. Historical event availability at original prediction time is not proven."
+}

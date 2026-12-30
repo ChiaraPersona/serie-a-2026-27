@@ -61,6 +61,8 @@ for (const obsoletePage of ((teamPagesOnly || presentationOnly) ? [] : ["calenda
   if (fs.existsSync(obsoletePath)) fs.unlinkSync(obsoletePath);
 }
 const renderedPages = process.argv.includes('--cup-page-only') ? pages.filter(([,id])=>id==='cup') : readingPagesOnly ? pages.filter(([,id])=>bettingPageOnly?id==='betting':md3PagesOnly?['champions','betting'].includes(id):championsPageOnly?id==='champions':readingsIndexOnly?id==="readings":["readings","champions"].includes(id)) : teamPagesOnly ? [] : [...pages];
+// Current-season tactical descriptions are a separate presentation projection.
+if(renderedPages.some(([,id])=>['readings','champions'].includes(id)))require('./build-current-tactical-evidence.cjs').build();
 // Rebuild the descriptive player projection from archived evidence, without any acquisition or forecast calculation.
 if (renderedPages.some(([,id])=>id==='champions') && fs.existsSync(path.join(root,'data/sources/champions-senior-national-history-acquisition-2025-26.json'))) {
   require('./build-champions-player-history-context.cjs').main();

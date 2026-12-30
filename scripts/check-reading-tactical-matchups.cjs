@@ -31,6 +31,8 @@ const server=http.createServer((req,res)=>{
    assert.equal(await section.getAttribute('data-tactical-matchups'),id);assert.equal(await section.locator('.rd-matchup-team').count(),2);
    assert.equal(await page.locator('.rd-spatial-pitch,[data-spatial-fixture]').count(),0);
    assert.equal(await section.locator('a,svg').count(),0);assert(!/WhoScored|StatMuse|Provenienza|Fonti|https?:/.test(await section.innerText()));
+   assert(!/2025\/26|profili storici/.test(await section.innerText()),'Previous-season tactical fallback');
+   for(const team of await section.locator('.rd-matchup-team').all())assert(await team.locator('[data-current-evidence="true"][data-matchup-status="observed"]').count()>0,'Missing current-season action evidence '+id);
    await section.scrollIntoViewIfNeeded();
    assert.equal(await section.evaluate(el=>getComputedStyle(el).display),'block');
    const columns=await section.locator('.rd-matchup-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
@@ -39,7 +41,7 @@ const server=http.createServer((req,res)=>{
    assert(!await section.evaluate(el=>el.scrollWidth>el.clientWidth+1),'section overflow');
    assert.deepEqual(errors,[]);assert.deepEqual(requests,[],'large shot archive requested');
    if(id===first.id||id===cases[2][1])await section.screenshot({path:path.join(out,`${competition}-${width}.png`),style:'.site-header,.rd-nav{visibility:hidden!important}'});
-   results.push({competition,fixtureId:id,width,columns,observations:await section.locator('[data-matchup-status="observed"]').count(),hypotheses:await section.locator('[data-matchup-status="hypothesis"]').count(),errors});
+   results.push({competition,fixtureId:id,width,columns,observations:await section.locator('[data-matchup-status="observed"]').count(),currentObservations:await section.locator('[data-current-evidence="true"][data-matchup-status="observed"]').count(),hypotheses:await section.locator('[data-matchup-status="hypothesis"]').count(),errors});
    await page.close();
   }
   // Retired matchdays intentionally expose a score summary, not a full Reading.
