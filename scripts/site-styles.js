@@ -17,6 +17,8 @@ function styleLinks(prefix = '', page = 'home') {
   return `<!-- page-styles:start -->${cardFont}${content}<!-- page-styles:end -->`;
 }
 function applyStyleLinks(html) {
+  // The embedded editor owns its styles inside the Personale shadow root.
+  if (/<meta\s+name="personal-bundle"/.test(html)) return html;
   const prefix=/<body[^>]*data-depth="team"/.test(html)?'../':'';
   const boot=fs.readFileSync(path.join(root,'js/initial-presentation.js'),'utf8');
   const bootVersion=createHash('sha256').update(boot).digest('hex').slice(0,12);

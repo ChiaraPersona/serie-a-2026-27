@@ -11,7 +11,7 @@ function build(){
  write('data/generated/personal-fixtures.json',JSON.stringify({generatedAt:new Date().toISOString(),fixtures:fixtures.map(f=>({...f,canRecalculate:false})),details}));
  for(const file of ['app.js','pitch.js','analysis-view.js']){
   let text=fs.readFileSync(path.join(root,'tools/lineup-admin',file),'utf8');
-  if(file==='pitch.js')text=text.replace("import('/js/components/lineup-kit.mjs')","import('../components/lineup-kit.mjs')");
+  if(file==='pitch.js')text=text.replace("import('/js/components/lineup-kit.mjs", "import('../components/lineup-kit.mjs");
   write('js/personal/'+file,text);
  }
  const editorFiles=['js/personal/api.js','js/personal/pitch.js','js/personal/analysis-view.js','js/personal/app.js'];

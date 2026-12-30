@@ -53,7 +53,7 @@
 
 'use strict';
 let renderEditorKit;
-const editorKitsReady = import('/js/components/lineup-kit.mjs?v=20261202-kits').then(module => {renderEditorKit = module.renderLineupKit;});
+const editorKitsReady = import('../components/lineup-kit.mjs?v=20261202-kits').then(module => {renderEditorKit = module.renderLineupKit;});
 const teamEditorStates = new WeakMap();
 const formationChoices = ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '3-4-2-1', '3-4-3', '4-1-4-1', '5-3-2', '5-4-1', '4-3-1-2', '3-4-1-2', '4-2-2-2'];
 const roleLabel = role => ({goalkeeper: 'Portiere', defender: 'Difensore', midfielder: 'Centrocampista', forward: 'Attaccante'})[role] || role;

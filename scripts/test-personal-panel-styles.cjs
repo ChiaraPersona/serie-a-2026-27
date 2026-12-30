@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {applyStyleLinks} = require('./site-styles');
+const html = fs.readFileSync('personal-panel.html', 'utf8');
+assert.match(html, /href="css\/personal-panel.css\?v=/);
+assert.match(html, /href="css\/personal-theme.css\?v=/);
+assert.equal(applyStyleLinks(html), html, 'Presentation refresh must preserve editor styles');
+const pitch = fs.readFileSync('js/personal/pitch.js', 'utf8');
+assert.match(pitch, /import\('\.\.\/components\/lineup-kit\.mjs\?/);
+console.log('Personale: editor styles and subdirectory import passed.');
