@@ -1,0 +1,37 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {settleLeg} from '../js/pages/betting-settlement.mjs';
+import {createDataService} from '../js/services/data-service.js';
+const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const r=read('data/normalized/coppa-readings-2026-27.json'),s=read('data/normalized/schedina-coppa-ottavi.json'),b=read('output/coppa-results-individual/baseline.json');
+assert.deepEqual(r.fixtures.map(f=>({id:f.match.id,scenario:f.scenario,marketCatalog:f.marketCatalog})),b.scenarios);
+assert.deepEqual(s.marketCatalog,b.catalog);
+assert.deepEqual(r.fixtures.filter(f=>f.match.id!=='oct-1'),b.otherReadings);
+assert.deepEqual(s.fixtures.filter(f=>f.id!=='oct-1'),b.otherFixtures);
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync('data/normalized/odds/sisal/coppa-italia.json')).digest('hex'),b.oddsHash);
+const m=s.fixtures.find(f=>f.id==='oct-1'),f=r.fixtures.find(f=>f.match.id==='oct-1');
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async url=>({ok:true,json:async()=>read(String(url).split('?')[0])});
+let loaded;try{loaded=await createDataService('coppa-result-test').load('schedina-coppa-ottavi.json');}finally{globalThis.fetch=originalFetch;}
+assert.deepEqual(loaded.fixtures,s.fixtures,'The data service must preserve substitute observations');
+const nonstarter={matchId:'oct-1',marketScope:'player',playerId:'marcus-thuram'};
+assert.equal(globalThis.officialStarterPolicy.eligible(nonstarter,'oct-1'),false);
+assert.deepEqual(globalThis.officialStarterPolicy.filter([nonstarter],'oct-1'),[]);
+for(const leg of loaded.marketCatalog.matches.flatMap(m=>m.selections))assert(globalThis.officialStarterPolicy.eligible(leg,leg.matchId),'Operational nonstarter rejected');
+assert.deepEqual(m.playerStats,f.match.playerStats);assert.deepEqual(read('data/generated/readings/matches/oct-1.json').cupReading.match.playerStats,m.playerStats);
+const all=m.playerStats.home.concat(m.playerStats.away),legs=s.marketCatalog.matches.find(f=>f.matchId===m.id).selections.filter(l=>l.marketScope==='player');
+assert.equal(legs.length,11);
+const rows=legs.map(l=>{
+ const p=all.find(p=>p.playerId===l.playerId),sub=m.substitutions.find(s=>s.playerOutId===p.playerId),q=sub?all.find(p=>p.playerId===sub.playerInId):null;
+ const sot=l.betSelection.market.bookmakerSemantics.postsAndCrossbarIncluded;
+ const actual=[p,q].filter(Boolean).reduce((n,p)=>n+(sot?p.shotsOnTarget+p.hitWoodwork:p.shots),0);
+ const expected=(p.playerId==='piotr-zielinski'||(sot&&['vitinha','el-shaarawy'].includes(p.playerId)))?'won':'lost';
+ const result=settleLeg(l,m);assert.equal(result.status,expected,l.label);
+ return {selectionId:l.selectionId,label:l.label,player:p.player,substitute:q?.player||null,actual,status:result.status};
+});
+assert.equal(rows.filter(r=>r.status==='won').length,3);assert.equal(rows.filter(r=>r.status==='lost').length,8);
+assert.equal(m.playerStats.home.find(p=>p.playerId==='aleksandar-stankovic').hitWoodwork,1);
+assert.equal(m.playerStats.home.find(p=>p.playerId==='john-stones').hitWoodwork,1);
+fs.writeFileSync('output/coppa-results-individual/settlement.json',JSON.stringify({fixtureId:m.id,bookmakerCertified:false,unchangedForecasts:true,unchangedOdds:true,rows},null,2)+'\n');
+console.log('PASS: 11 DUO verificati, 3 esatti e 8 sbagliati; quote, cataloghi, scenari e altre fixture invariati.');

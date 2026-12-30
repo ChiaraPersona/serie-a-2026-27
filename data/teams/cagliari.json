@@ -2057,7 +2057,7 @@
         "associationMethod": "provider-id",
         "note": "Statistiche 2025/26 importate dalla fonte esterna dichiarata. Ruolo specifico non assegnato senza evidenza tattica da titolare."
       },
-      "shirtNumber": null,
+      "shirtNumber": 28,
       "marketValue": null
     },
     {
@@ -7210,7 +7210,7 @@
         "associationMethod": "provider-id",
         "note": "Statistiche aggregate dai roster partita ESPN. Ruolo tattico ricavato da 13 presenze da titolare 2025/26 (11 nel ruolo prevalente)."
       },
-      "shirtNumber": null,
+      "shirtNumber": 29,
       "marketValue": {
         "amountEur": 3000000,
         "label": "3,00 mln €",
@@ -7818,7 +7818,7 @@
         "associationMethod": "provider-id",
         "note": "Statistiche aggregate dai roster partita ESPN. Ruolo tattico ricavato da 15 presenze da titolare 2025/26 (10 nel ruolo prevalente)."
       },
-      "shirtNumber": null,
+      "shirtNumber": 18,
       "marketValue": null
     },
     {
@@ -8054,6 +8054,60 @@
         "retrievedAt": "2026-09-04",
         "providerUpdatedAt": null,
         "sourceUrl": "https://www.transfermarkt.it/yael-trepy/profil/spieler/1099924"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "nicola-grandu",
+      "name": "Nicola Grandu",
+      "currentTeam": "Cagliari",
+      "currentSeason": "2026/27",
+      "role": "Difensore",
+      "detailedRole": "Esterno",
+      "shirtNumber": 36,
+      "providerIds": {
+        "espn": "411232",
+        "statmuse": "63800"
+      },
+      "previousSeason": {
+        "season": "2025/26",
+        "entries": [],
+        "totals": null
+      },
+      "sources": [
+        {
+          "provider": "Official club roster",
+          "url": "https://cagliaricalcio.com/squadra/prima-squadra/",
+          "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/cagliari-club.html",
+          "sha256": "8174134252ddff4d957a885a02f532d804c758245308c9df856e2729959c9585",
+          "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+        }
+      ],
+      "dataQuality": {
+        "uncertainAssociation": false,
+        "missingHistoricalStatistics": true,
+        "note": "Current club roster verifies defender classification. League midfielder classification retained separately; historical fixture roles remain unchanged. Current rates and rotation evidence come only from canonical pre-MD17 matches."
+      },
+      "roleClassifications": {
+        "canonicalRole": "Difensore",
+        "classificationConflict": true,
+        "observations": [
+          {
+            "role": "Difensore",
+            "provider": "Official club roster",
+            "url": "https://cagliaricalcio.com/squadra/prima-squadra/",
+            "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/cagliari-club.html",
+            "sha256": "8174134252ddff4d957a885a02f532d804c758245308c9df856e2729959c9585",
+            "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+          },
+          {
+            "role": "Centrocampista",
+            "provider": "Lega Serie A",
+            "url": "https://www.legaseriea.it/team/cagliari/squad",
+            "rawSnapshot": "data/raw/shirt-number-recovery/2026-12-30/cagliari.html.gz"
+          }
+        ],
+        "note": "Explicit current club classification used for the missing roster profile. League classification and fixture-specific midfielder starts remain preserved; no cross-role compatibility rule introduced."
       }
     }
   ],

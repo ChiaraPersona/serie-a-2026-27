@@ -1,0 +1,319 @@
+/* Final shared geometry, after competition and responsive modules. */
+/* Desktop density matches an 80% browser view, including type and controls.
+   Keep the touch layout at its native scale on tablets and phones. */
+@media(min-width:1025px){
+  html{zoom:.8}
+}
+@media(max-width:1024px){html{zoom:1}}
+body :is(.site-header,main,#team-squad-app,.site-footer-inner){
+  max-width:var(--max);
+  min-width:0;
+  margin-inline:auto;
+}
+/* Compact only the large outer spaces; keep internal fields and controls intact. */
+body:not([data-page="home"]) main{padding-top:32px;padding-bottom:64px}
+body:not([data-page="home"]) .site-footer{margin-top:32px}
+body:not([data-page="home"]) main>.section{margin-top:68px}
+body:not([data-page="home"]) main>.section>.section-heading{margin-bottom:22px}
+body:not([data-page="home"]) :is(.detail-section,.subpage-header){padding-block:27px}
+#team-squad-app.team-editorial>[data-editorial-section]{padding-block:20px}
+body[data-page="champions"] .champions-team-summary{padding-block:22px;margin-bottom:24px}
+@media(min-width:761px){
+  body[data-page="champions"] .champions-team-hero{padding-block:35px}
+  body[data-page="champions"] .champions-team-detail .champions-player-overview{padding-block:22px}
+}
+main>.table-wrap,main .table-wrap{max-width:100%;min-width:0;overflow-x:auto}
+@media(max-width:760px){
+  body:not([data-page="home"]) main{padding-top:24px}
+  body:not([data-page="home"]) main>.section{margin-top:52px}
+  #team-squad-app.team-editorial>[data-editorial-section]{padding-block:13px}
+}
+
+/* Phase 2: outer geometry and editorial typography only. Component internals,
+   table scrolling, pitch coordinates and functional controls retain their CSS. */
+:root{
+  --page-gutter:var(--ds-page-gutter);
+  --container-width:min(var(--ds-content-max),calc(100% - 2 * var(--ds-page-gutter)));
+}
+body :is(.site-header,main,#team-squad-app,.site-footer-inner){
+  width:var(--container-width);
+  max-width:var(--ds-content-max);
+}
+body:not([data-page="home"]) main{padding-block:var(--ds-space-6) var(--ds-space-8)}
+body:not([data-page="home"]) main>.section{margin-top:var(--ds-space-8)}
+body main>.section>.section-heading{margin-bottom:var(--ds-space-5)}
+body[data-page="home"] main{padding-block:var(--ds-space-5) var(--ds-space-7)}
+body[data-page="home"] main>.section{margin-top:var(--ds-space-7)}
+
+/* Explicit page-title roles; match-card, player and numerical headings excluded. */
+body[data-page="player-stats"] #app .player-comparator-heading h2,
+body #app>.hero h1,
+body #app>.loading h1,
+body #team-squad-app>.loading h1,
+body #app>.reading-match-hero h1,
+body #app>.readings-index>.ri-title h1,
+body #app>.champions-match-report>h1,
+body #team-squad-app.team-editorial>.team-detail-hero h1{
+  font-family:var(--ds-font-display);
+  font-size:var(--ds-title-page);
+  font-weight:650;
+  text-transform:none;
+  line-height:var(--ds-leading-title);
+  overflow-wrap:anywhere;
+}
+body #app>.loading h1,
+body #team-squad-app>.loading h1{color:var(--ds-color-text)}
+
+/* One ordinary page-heading role, including the readings index and Schedine.
+   Team identities and match metadata keep their dedicated layouts. */
+body #app>.page-heading,
+body #app>.readings-index>.page-heading{
+  min-height:0;
+  margin:0 0 var(--ds-space-6);
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  text-align:left;
+  align-items:start;
+  gap:var(--ds-space-5);
+}
+body #app .page-heading h1{
+  max-width:none;
+  margin:0;
+  font-family:var(--ds-font-display);
+  font-size:var(--ds-title-page);
+  font-weight:650;
+  text-transform:none;
+  line-height:var(--ds-leading-title);
+  letter-spacing:0;
+  color:var(--ds-color-text);
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+body #app .page-heading .eyebrow{
+  margin:var(--ds-space-2) 0 0;
+  font-family:var(--ds-font-body);
+  font-size:var(--ds-text-meta);
+  font-weight:600;
+  line-height:var(--ds-leading-body);
+  letter-spacing:.08em;
+  color:var(--ds-color-text-muted);
+}
+body #app>.page-heading::before,
+body #app>.page-heading::after{content:none}
+body #app>.page-heading + *,
+body #app>.readings-index>.page-heading + *{margin-top:0}
+body #app:has(>.page-heading),
+body #app:has(>.readings-index>.page-heading){padding-top:var(--ds-space-6)}
+@media(max-width:760px){
+  body #app:has(>.page-heading),
+  body #app:has(>.readings-index>.page-heading){padding-top:var(--ds-space-5)}
+}
+/* Only the two existing flagship heroes retain a larger page title. */
+body[data-page="home"] #app>.hero h1,
+body[data-page="champions"] #app .champions-hero h1{
+  font-family:var(--ds-font-display);
+  font-size:var(--ds-title-hero);
+  font-weight:650;
+  text-transform:none;
+  line-height:var(--ds-leading-title);
+}
+body[data-page="champions"] #app .champions-team-hero h1,
+body[data-page="champions"] #app .champions-reading-hero h1{
+  font-family:var(--ds-font-display);
+  font-size:var(--ds-title-page);
+  font-weight:650;
+  text-transform:none;
+  line-height:var(--ds-leading-title);
+}
+
+/* Editorial sections, not generic H2/H3 or technical component headers. */
+body #app>.section>.section-heading h2,
+body #app>.home-standings [data-standings-scope-panel]>h2,
+body #app>.readings-index :is(.ri-heading-line>h2,.ri-section-title),
+body #app>.global-player-leaders>.global-player-leaders-heading h2,
+body #app>.player-comparator>header h2,
+body #app .betting-round-heading h2,
+body #team-squad-app.team-editorial>section>.team-editorial-heading h2,
+body #team-squad-app.team-editorial .team-editorial-statistics>.team-season-column>.team-season-heading h2{
+  font-family:var(--ds-font-display);
+  font-size:var(--ds-title-section);
+  font-weight:650;
+  text-transform:none;
+  line-height:var(--ds-leading-title);
+  overflow-wrap:anywhere;
+}
+
+/* Navbar: identical geometry, theme-local glass and navigation states. */
+body[data-page] .site-header{
+  --glass-text:var(--ds-color-text);
+  --glass-color:var(--ds-color-glass);
+  gap:var(--ds-space-5);
+  padding:var(--ds-space-2) var(--ds-space-3);
+  border-radius:var(--ds-radius-pill);
+  border-color:var(--ds-color-glass-border);
+  background:var(--ds-color-glass);
+  box-shadow:
+    0 3px 6px -2px rgb(5 17 34 / 32%),
+    0 14px 28px -8px rgb(5 17 34 / 38%),
+    inset 0 1px 0 var(--ds-color-glass-border);
+  font-family:var(--ds-font-body);
+  backdrop-filter:var(--ds-glass-blur);
+  -webkit-backdrop-filter:var(--ds-glass-blur);
+}
+body .site-header .page-link{
+  padding:var(--ds-space-2) var(--ds-space-3);
+  font-family:var(--ds-font-body);
+  font-size:var(--ds-text-meta);
+  font-weight:600;
+  line-height:var(--ds-leading-body);
+  color:var(--ds-color-text);
+}
+body .site-header .page-link:is(.active,:hover){
+  background:var(--ds-color-surface-soft);
+  border-color:var(--ds-color-border);
+  color:var(--ds-color-text);
+}
+body .site-header .page-link:focus-visible{
+  outline:2px solid var(--ds-color-focus);
+  outline-offset:3px;
+}
+body .site-header>.menu-button{
+  color:var(--ds-color-text);
+  background:var(--ds-color-surface-soft);
+  border-color:var(--ds-color-border);
+  font-family:var(--ds-font-body);
+}
+body .site-footer{font-family:var(--ds-font-body)}
+body .site-footer-inner{padding-block:var(--ds-space-7) var(--ds-space-5)}
+body .site-footer-top{padding-bottom:var(--ds-space-7)}
+body .site-footer-bottom{gap:var(--ds-space-5);padding-top:var(--ds-space-5)}
+
+@media(max-width:760px){
+  body .site-header{padding:var(--ds-space-2) var(--ds-space-3)}
+  body .site-header>.site-nav{
+    background:var(--ds-color-surface);
+    border-color:var(--ds-color-border);
+  }
+  body[data-page="champions"] .site-header .site-nav.open .page-link:not(.active){color:var(--ds-color-text)}
+}
+@media(max-width:760px){
+  body:not([data-page="home"]) main{padding-top:var(--ds-space-5)}
+  body:not([data-page="home"]) main>.section{margin-top:var(--ds-space-7)}
+  body .site-footer-inner{padding-top:var(--ds-space-6)}
+  body .site-footer-top{padding-bottom:var(--ds-space-6)}
+}
+
+
+
+/* Editorial headings and the shared wordmark. */
+body :is(.site-header .brand strong,.footer-brand strong),
+body[data-page="home"] #app>.home-standings :is(h2,.section-heading h2),
+body[data-page="home"] #app .home-dashboard .home-next h3>strong,
+body[data-page="home"] #app .home-rail strong,
+body[data-page="readings"] #app>.readings-index :is(.page-heading h1,.ri-title h1,.ri-section-title,.ri-heading-line>h2:not(.eyebrow)){
+  font-family:var(--ds-font-display);
+  font-weight:650;
+  line-height:1.12;
+  letter-spacing:normal;
+  text-transform:none;
+}
+body :is(.site-header .brand strong,.footer-brand strong){
+  font-size:1.125rem;
+}
+body :is(.standings-table,.rd-compact-forecast-table) td{
+  font-variant-numeric:tabular-nums;
+}
+
+/* Final mobile navigation surfaces, consistent with the glass header. */
+@media(max-width:760px){
+ body[data-page] .site-header>.menu-button,
+ body[data-page] .site-header>.menu-button:is(:hover,:focus-visible,:active){background:transparent;border:0;box-shadow:none}
+ body[data-page] .site-header>.site-nav{
+  background:rgba(213,235,239,.9);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 8px 16px rgba(30,51,61,.12),0 24px 36px rgba(30,51,61,.12),inset 0 1px 3px rgba(255,255,255,.8);
+  backdrop-filter:blur(24px) saturate(135%);
+  -webkit-backdrop-filter:blur(24px) saturate(135%);
+ }
+}
+@media(max-width:760px){body[data-page="home"] #app>.home-dashboard{margin-top:16px}}
+
+/* Champions mobile menu follows the competition's blue glass palette. */
+@media(max-width:760px){
+ body[data-page="champions"] .site-header>.site-nav{
+  background:rgba(8,32,82,.9);
+  border-color:rgba(147,200,255,.3);
+  box-shadow:0 8px 16px rgba(0,8,37,.2),0 24px 36px rgba(0,8,37,.24),inset 0 1px 3px rgba(190,221,255,.16);
+ }
+ body[data-page="champions"] .site-header>.site-nav .page-link{color:#eaf4ff}
+ body[data-page="champions"] .site-header>.site-nav .page-link.active{background:rgba(112,179,255,.18);border-color:rgba(147,200,255,.3);color:#fff}
+ body[data-page="champions"] .site-header>.site-nav .page-link:is(:hover,:focus-visible){background:rgba(112,179,255,.14);color:#fff}
+ body[data-page="champions"] .site-header>.menu-button{color:#eaf4ff}
+}
+
+/* Statistics landing pages share a centered editorial heading. */
+body:is([data-page="team-stats"],[data-page="player-stats"],[data-page="betting"],[data-page="cup"]) #app>.page-heading,
+body:is([data-page="team-stats"],[data-page="player-stats"],[data-page="betting"],[data-page="cup"]) #app>.page-heading h1{text-align:center}
+body:is([data-page="team-stats"],[data-page="player-stats"],[data-page="betting"],[data-page="cup"]) #app>.page-heading h1{color:var(--gold)}
+body:is([data-page="team-stats"],[data-page="player-stats"],[data-page="betting"],[data-page="cup"]) #app>.page-heading .statistics-subtitle{
+ max-width:640px;margin:12px auto 0;color:var(--ds-color-text-muted);font-size:13px;line-height:1.6;text-wrap:balance;
+}
+
+/* Compact page endings when the footer is hidden on mobile and tablet. */
+@media(max-width:1024px){
+ body main,body:not([data-page="home"]) main,body[data-page="home"] main{min-height:0;padding-bottom:24px}
+ body main>:last-child{margin-bottom:0}
+ body #app>.team-directory-grid:last-child{margin-bottom:0}
+ body #app>.readings-index{padding-bottom:0}
+ body #app>.readings-index>:last-child{margin-bottom:0}
+}
+
+/* Tablet: the logo is the home link; keep navigation on one compact row. */
+@media(min-width:761px) and (max-width:1024px){
+ body .site-header>.brand>span:last-child{display:none}
+ body .site-header>.site-nav .page-link[href="index.html"]{display:none}
+ body .site-header{gap:12px}
+ body .site-header>.site-nav{flex-wrap:nowrap}
+ body .site-header .page-link{white-space:nowrap;padding-inline:8px}
+}
+
+@media(min-width:761px) and (max-width:1024px){
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-inner{min-height:132px;padding:10px;gap:8px;grid-template-columns:48px minmax(0,1fr)}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-front img{width:48px;height:48px}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back{gap:4px}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back strong{margin-bottom:0;font-size:16px;line-height:1.25}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back span{font-size:11px;line-height:1.3}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back b{margin-top:4px;padding-top:6px;font-size:11px;line-height:1.3}
+}
+
+@media(min-width:761px) and (max-width:1024px){body[data-page="team-stats"] #app>.team-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}body[data-page="team-stats"] #app>.team-directory-grid .team-flip-face{min-height:0;border:0;border-radius:0}body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back{gap:3px}}
+
+/* Tablet directory: large crest beside one consistently aligned text block. */
+@media(min-width:761px) and (max-width:1024px){
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-inner{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:12px 14px;align-items:center}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-front img{width:88px;height:88px}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;text-align:left}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back strong{font-size:18px}
+ body[data-page="team-stats"] #app>.team-directory-grid .team-flip-back b{width:100%;margin:2px 0 0;padding:6px 0 0;text-align:left}
+}
+/* Champions navigation: translucent blue glass with visible edge reflections. */
+body[data-page="champions"] .site-header{
+ background:linear-gradient(115deg,rgba(190,221,255,.18),transparent 38%),linear-gradient(295deg,rgba(112,179,255,.1),transparent 55%),rgba(12,35,72,.52);
+ border-color:rgba(174,215,255,.4);
+ box-shadow:0 4px 8px -3px rgba(0,8,30,.32),0 14px 28px -8px rgba(0,8,30,.38),inset 0 1px 3px rgba(210,234,255,.34),inset 0 -1px 2px rgba(147,200,255,.12);
+ backdrop-filter:blur(26px) saturate(155%);
+ -webkit-backdrop-filter:blur(26px) saturate(155%);
+}
+@media(max-width:760px){body[data-page="champions"] .site-header>.site-nav{background:linear-gradient(115deg,rgba(190,221,255,.12),transparent 42%),rgba(8,32,82,.66);backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%)}}
+
+/* The player comparison shares the statistics page's editorial heading. */
+body[data-page="player-stats"] #app .player-comparator-heading{display:block;width:100%;text-align:center;margin:0 0 var(--ds-space-6)}
+body[data-page="player-stats"] #app .player-comparator-heading h2{text-align:center;margin:0;color:var(--gold)}
+body[data-page="player-stats"] #app .player-comparator-heading .statistics-subtitle{max-width:640px;margin:12px auto 0;color:var(--ds-color-text-muted);font-size:13px;line-height:1.6;text-wrap:balance}
+body[data-page="player-stats"] #app .player-comparator .team-comparator-toolbar{justify-content:center}
+
+
+@media(max-width:760px){body[data-page="player-stats"] #app .statistics-subtitle{display:none}}

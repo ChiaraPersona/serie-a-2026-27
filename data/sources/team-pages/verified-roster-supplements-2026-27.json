@@ -2186,6 +2186,138 @@
           }
         }
       ]
+    },
+    "cagliari": {
+      "players": [
+        {
+          "schemaVersion": 1,
+          "id": "nicola-grandu",
+          "name": "Nicola Grandu",
+          "currentTeam": "Cagliari",
+          "currentSeason": "2026/27",
+          "role": "Difensore",
+          "detailedRole": "Esterno",
+          "shirtNumber": 36,
+          "providerIds": {
+            "espn": "411232",
+            "statmuse": "63800"
+          },
+          "previousSeason": {
+            "season": "2025/26",
+            "entries": [],
+            "totals": null
+          },
+          "sources": [
+            {
+              "provider": "Official club roster",
+              "url": "https://cagliaricalcio.com/squadra/prima-squadra/",
+              "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/cagliari-club.html",
+              "sha256": "8174134252ddff4d957a885a02f532d804c758245308c9df856e2729959c9585",
+              "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+            }
+          ],
+          "dataQuality": {
+            "uncertainAssociation": false,
+            "missingHistoricalStatistics": true,
+            "note": "Current club roster verifies defender classification. League midfielder classification retained separately; historical fixture roles remain unchanged. Current rates and rotation evidence come only from canonical pre-MD17 matches."
+          }
+        }
+      ],
+      "roleClassifications": {
+        "nicola-grandu": {
+          "canonicalRole": "Difensore",
+          "classificationConflict": true,
+          "observations": [
+            {
+              "role": "Difensore",
+              "provider": "Official club roster",
+              "url": "https://cagliaricalcio.com/squadra/prima-squadra/",
+              "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/cagliari-club.html",
+              "sha256": "8174134252ddff4d957a885a02f532d804c758245308c9df856e2729959c9585",
+              "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+            },
+            {
+              "role": "Centrocampista",
+              "provider": "Lega Serie A",
+              "url": "https://www.legaseriea.it/team/cagliari/squad",
+              "rawSnapshot": "data/raw/shirt-number-recovery/2026-12-30/cagliari.html.gz"
+            }
+          ],
+          "note": "Explicit current club classification used for the missing roster profile. League classification and fixture-specific midfielder starts remain preserved; no cross-role compatibility rule introduced."
+        }
+      }
+    },
+    "torino": {
+      "players": [
+        {
+          "id": "alessio-cacciamani",
+          "name": "Alessio Cacciamani",
+          "role": "Centrocampista",
+          "sources": [
+            {
+              "provider": "Fantacalcio",
+              "scope": "Rosa Serie A 2026/27 corrente; inclusi infortunati e indisponibili",
+              "url": "https://www.fantacalcio.it/serie-a/squadre/torino",
+              "retrievedAt": "2026-09-04"
+            },
+            {
+              "provider": "ESPN",
+              "url": "https://www.espn.com/soccer/team/squad/_/id/239/torino",
+              "retrievedAt": "2026-08-03",
+              "scope": "Rosa corrente 2026/27; mercato estivo in corso"
+            },
+            {
+              "provider": "ESPN",
+              "scope": "Juve Stabia - Serie B 2025/26",
+              "url": "https://www.espn.com/soccer/player/_/id/403148",
+              "retrievedAt": "2026-07-22"
+            },
+            {
+              "provider": "Official club roster",
+              "url": "https://www.torinofc.it/prima-squadra/2026-2027",
+              "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/torino-club.html",
+              "sha256": "4046228810a8ffa0ed9483bf3ebee2919b744549bd1e6f1745ddcde22bb9d437",
+              "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+            },
+            {
+              "provider": "Official club roster",
+              "url": "https://www.torinofc.it/prima-squadra/2026-2027/centrocampista/cacciamani-alessio",
+              "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/cacciamani.html",
+              "sha256": "36d51052b3bc1ae8869a70e46ebf94c6b27dcd5f21bcf7d1cacec68f528fa5f5",
+              "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+            }
+          ],
+          "dataQuality": {
+            "status": "complete",
+            "uncertainAssociation": false,
+            "associationMethod": "provider-id",
+            "note": "Statistiche aggregate dai roster partita ESPN. Ruolo tattico ricavato da 28 presenze da titolare 2025/26 (26 nel ruolo prevalente).",
+            "roleCorrection": "Current club and league classify this player as a midfielder; prior attacker profile and all prior forecasts remain archived."
+          }
+        }
+      ],
+      "roleClassifications": {
+        "alessio-cacciamani": {
+          "canonicalRole": "Centrocampista",
+          "previousCanonicalRole": "Attaccante",
+          "observations": [
+            {
+              "role": "Centrocampista",
+              "provider": "Official club roster",
+              "url": "https://www.torinofc.it/prima-squadra/2026-2027",
+              "rawSnapshot": "data/raw/player-identities/2026-12-30-budget-recovery/torino-club.html",
+              "sha256": "4046228810a8ffa0ed9483bf3ebee2919b744549bd1e6f1745ddcde22bb9d437",
+              "retrievedAt": "2026-12-30T14:41:36.426189+00:00"
+            },
+            {
+              "role": "Centrocampista",
+              "provider": "Lega Serie A",
+              "url": "https://www.legaseriea.it/team/torino/squad",
+              "rawSnapshot": "data/raw/shirt-number-recovery/2026-12-30/torino.html.gz"
+            }
+          ]
+        }
+      }
     }
   }
 }

@@ -1,0 +1,8 @@
+const fs=require('./output-snapshot-fs.cjs'),assert=require('node:assert/strict');
+const read=p=>JSON.parse(fs.readFileSync(p));const id='frosinone-lazio-2026-27-md-16';const before=read('output/official-frosinone-lazio-2026-12-18/before.json');
+const official=read('data/sources/official-lineups-2026-27.json').fixtures.find(f=>f.matchId===id);assert.equal(official.status,'official');assert.equal(official.teams.flatMap(t=>t.players).length,22);assert.equal(official.teams.flatMap(t=>t.substitutes).length,29);assert(official.teams.flatMap(t=>[...t.players,...t.substitutes]).every(p=>p.playerId));
+const predictions=read('data/normalized/predictions.json');assert.deepEqual(predictions.predictions.filter(p=>p.matchId!==id),before.predictions.predictions.filter(p=>p.matchId!==id));
+const catalog=read('data/normalized/reading-md16-market-catalog.json');assert.deepEqual(catalog.marketCatalog.matches.filter(m=>m.matchId!==id),before.reading.marketCatalog.matches.filter(m=>m.matchId!==id));assert.deepEqual(catalog.marketCatalog,read('data/normalized/schedina-md16.json').marketCatalog);
+const policy=require('../js/official-starter-policy');const target=catalog.marketCatalog.matches.find(m=>m.matchId===id);assert(target.selections.every(s=>policy.eligible(s,id)));const ui=read('data/generated/readings/matches/'+id+'.json');assert.deepEqual(ui.predictionDataset.predictions.find(p=>p.matchId===id).teamProjections,predictions.predictions.find(p=>p.matchId===id).teamProjections);
+console.log({starters:22,bench:29,canonicalIdentities:51,otherPredictionsPreserved:true,otherCatalogsPreserved:true,eligibleSelections:target.selections.length,viewsSynchronized:true});
+

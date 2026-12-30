@@ -1,0 +1,17 @@
+const fs=require('node:fs'),z=require('node:zlib'),assert=require('node:assert/strict');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),write=(p,d)=>fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n');
+const base='output/official-juventus-sassuolo-2026-12-03';fs.mkdirSync(base,{recursive:true});
+if(!fs.existsSync(base+'/before.json'))write(base+'/before.json',{readings:read('data/normalized/coppa-readings-2026-27.json'),schedina:read('data/normalized/schedina-coppa-ottavi.json'),official:read('data/sources/coppa-official-lineups-2026-27.json'),oddsHash:require('crypto').createHash('sha256').update(fs.readFileSync('data/normalized/odds/sisal/coppa-italia.json')).digest('hex')});
+const source=read('data/sources/coppa-official-lineups-2026-27.json'),aliases=read('data/sources/coppa-player-aliases-2026-27.json');
+const specs=[{teamId:'juventus',team:'Juventus',formation:'4-4-2',starters:[25,15,4,26,32,22,8,12,13,9,18],bench:[17,3,20,2,7,31,6,14,33,23,24,29,27,11]},{teamId:'sassuolo',team:'Sassuolo',formation:'4-3-3',starters:[80,20,26,5,33,46,35,55,94,9,25],bench:[50,15,28,8,21,14,49,27,70,77,19,6]}];
+const supplement={'138398':'neto','288788':'andrea-ghion','333924':'yeferson-paz','233088':'nicholas-pierini','303980':'laurs-skjellerup','3129533':'gabriel-kulla'};
+const teams=specs.map(({starters,bench,...team})=>{
+ const local=read(`data/teams/${team.teamId}.json`).squad,roster=JSON.parse(z.gunzipSync(fs.readFileSync(`data/raw/coppa-players/2026-12-01/${team.teamId}-roster-2026.json.gz`)));
+ const resolve=(shirtNumber,positionIndex)=>{const matches=roster.athletes.filter(p=>Number(p.jersey)===shirtNumber);if(matches.length===0){assert(team.teamId==='sassuolo'&&shirtNumber===28);return {playerId:null,currentName:'Frangella C.',sourceName:'Frangella C.',shirtNumber,teamId:team.teamId,identityStatus:'unresolved-exact-source-name'};}assert.equal(matches.length,1);const p=matches[0],member=local.find(q=>String(q.providerIds?.espn)===p.id),playerId=member?.id||Object.keys(aliases.providerSupplements).find(id=>String(aliases.providerSupplements[id])===p.id)||supplement[p.id];assert(playerId,p.displayName);aliases.teams[team.teamId][p.displayName]=playerId;aliases.providerSupplements[playerId]=p.id;return {playerId,currentName:member?.name||p.displayName,sourceName:p.displayName,shirtNumber,teamId:team.teamId,positionIndex,providerIds:{espn:p.id}};};
+ return {...team,status:'official',players:starters.map(resolve),bench:bench.map(resolve),benchCoverage:'user-provided-image-complete'};
+});
+assert.equal(new Set(teams.flatMap(t=>t.players.map(p=>p.playerId))).size,22);
+for(const t of teams){const ids=[...t.players,...t.bench].filter(p=>p.playerId).map(p=>p.playerId);assert.equal(ids.length,new Set(ids).size);}
+const fixture={matchId:'oct-6',fixtureId:'oct-6',date:'2026-12-03',kickoff:'21:00',status:'official',provider:'user-provided-official-lineups',retrievedAt:new Date().toISOString(),rawSnapshots:['data/sources/official-lineup-evidence/juventus-sassuolo/starters.png','data/sources/official-lineup-evidence/juventus-sassuolo/bench.png'],identityNotes:['Sassuolo: Frangella C. (28), identità canonica non risolta; nessuna statistica attribuita.'],teams};
+source.fixtures=source.fixtures.filter(f=>f.matchId!=='oct-6').concat(fixture);source.retrievedAt=fixture.retrievedAt;write('data/sources/coppa-official-lineups-2026-27.json',source);write('data/sources/coppa-player-aliases-2026-27.json',aliases);
+console.log('Juventus–Sassuolo: 22 titolari ufficiali, 26 panchinari; Frangella C. resta senza ID verificato.');

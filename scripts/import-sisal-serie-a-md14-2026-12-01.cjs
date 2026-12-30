@@ -27,7 +27,8 @@ async function main() {
   const previous = readJsonFile(target);
   const retrievedAt = new Date().toISOString();
   const pageUrls = requestedFixtures.map(f => competition.eventUrlTemplate.replace('{homeTeam}',f.homeTeam).replace('{awayTeam}',f.awayTeam));
-  const capture = await captureSisalPage({ pageUrls: process.argv.includes('--warmup') ? [competition.url, ...pageUrls] : pageUrls, headed: !process.argv.includes('--headless'), includeDetails: false, waitMs: 20000 });
+  const manifest = process.argv.includes('--manifest');
+  const capture = await captureSisalPage({ pageUrls: manifest ? [competition.url] : process.argv.includes('--warmup') ? [competition.url, ...pageUrls] : pageUrls, headed: !process.argv.includes('--headless'), includeDetails: manifest, waitMs: 20000 });
   assert(capture.responses.length, 'Nessuna risposta Sisal');
   assert(capture.detailRequests.every(r => r.status === 200), 'Dettagli Sisal incompleti');
   const rawFile = `data/raw/odds/sisal/${competitionKey}/${retrievedAt.replace(/[:.]/g, '-')}.json.gz`;
