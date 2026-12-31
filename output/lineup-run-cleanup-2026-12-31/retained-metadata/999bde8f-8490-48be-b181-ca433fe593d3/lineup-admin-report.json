@@ -1,0 +1,28 @@
+{
+  "fixtureId": "ucl-2026-27-md05-12",
+  "draftId": "999bde8f-8490-48be-b181-ca433fe593d3",
+  "status": "failed",
+  "commands": [
+    [
+      "scripts/build-champions-md04.cjs",
+      "--matchday",
+      "5",
+      "--fixtures",
+      "ucl-2026-27-md05-12",
+      "--official"
+    ],
+    [
+      "scripts/apply-official-starter-policy.js"
+    ],
+    [
+      "scripts/build-site.js",
+      "--presentation-only",
+      "--champions-pages-only",
+      "--matchday",
+      "5"
+    ]
+  ],
+  "promoted": false,
+  "published": false,
+  "error": "Command failed: C:\\Program Files\\nodejs\\node.exe scripts/apply-official-starter-policy.js"
+}

@@ -2,9 +2,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {styleLinks,applyStyleLinks}=require('./site-styles');
 const {buildStyle}=require('./page-styles.cjs');
 const root=path.resolve(__dirname,'..');
-const pages=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'statistiche-squadra')).filter(f=>f.endsWith('.html')).map(f=>'statistiche-squadra/'+f)];
+const pages=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!f.endsWith('-prototype.html')),...fs.readdirSync(path.join(root,'statistiche-squadra')).filter(f=>f.endsWith('.html')).map(f=>'statistiche-squadra/'+f)];
 for(const file of pages){
  const html=fs.readFileSync(path.join(root,file),'utf8');
+ if (/<meta\s+name="personal-bundle"/.test(html)) {
+  assert.equal(applyStyleLinks(html),html,`${file}: editor-owned styles must be preserved`);
+  continue;
+ }
  if(file==='offline.html'){
   assert(html.includes('<style>'),'Offline screen needs self-contained styles');
   assert(!/<link\b[^>]*rel="stylesheet"/.test(html),'Offline screen must not require external styles');

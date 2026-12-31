@@ -42,9 +42,9 @@ const homeVersion = "20261112-home-upcoming-kickoffs-v1";
 const teamVersion = "20261018-no-player-media-v1";
 const leaderboardVersion = "20261013-md06-results-v1";
 const bettingVersion = "20261230-serie-a-md17-schedina-v1";
-const readingVersion = "20261230-md17-joint-budget-v1";
+const readingVersion = "20261231-recurring-weaknesses-v4";
 const cupVersion = "20261230-coppa-bologna-result-v1";
-const championsVersion = "20261213-every-match-narrative";
+const championsVersion = "20261231-recurring-weaknesses-v4";
 const headToHeadPath = path.join(root, "data/generated/head-to-head/first-leg-2026-27.json");
 if (!teamPagesOnly && !presentationOnly && fs.existsSync(headToHeadPath)) {
   const headToHead = JSON.parse(fs.readFileSync(headToHeadPath, "utf8"));

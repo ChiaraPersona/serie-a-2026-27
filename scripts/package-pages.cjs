@@ -79,6 +79,7 @@ const internalFiles = new Set([
   'data/sources/tactical-evidence-serie-a-2026-27.json',
   'data/sources/tactical-evidence-champions-2026-27.json',
   'data/sources/tactical-commentary-evidence-2026-27.json',
+  'data/sources/tactical-mechanism-review-2026-27.json',
   'data/sources/match-results-2026-27.json',
   'data/sources/champions-observed-performances-2026-27.json',
   'data/sources/champions-results-md01-2026-27.json',

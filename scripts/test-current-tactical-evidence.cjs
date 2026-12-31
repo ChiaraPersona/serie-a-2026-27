@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const {build,catalog,validateRecord,commentaryRecords,OUTPUT}=require('./build-current-tactical-evidence.cjs');
+const {build,catalog,validateRecord,commentaryRecords,recordFingerprint,reviewedMechanisms,OUTPUT}=require('./build-current-tactical-evidence.cjs');
 const root=path.resolve(__dirname,'..'),read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const protectedFiles=['data/normalized/predictions.json','data/normalized/matches.json','data/normalized/champions-league-2026-27.json','data/normalized/official-starter-registry.json',
  ...fs.readdirSync(path.join(root,'data/normalized')).filter(f=>/^(schedina.*|reading-md.*-market-catalog|champions.*individual.*)\.json$/.test(f)).map(f=>'data/normalized/'+f)];
@@ -8,6 +8,15 @@ const hashes=()=>Object.fromEntries(protectedFiles.map(f=>[f,crypto.createHash('
 const before=hashes(),first=build(),bytes=fs.readFileSync(path.join(root,OUTPUT));
 assert.deepEqual(build().output,first.output);assert.deepEqual(fs.readFileSync(path.join(root,OUTPUT)),bytes,'Unstable presentation build');assert.deepEqual(hashes(),before,'Operational forecasts or sources changed');
 const d=first.output,context=catalog(root),editorial=first.audit.records.filter(r=>r.evidenceType==='primary-tactical-analysis');
+const review=read('data/sources/tactical-mechanism-review-2026-27.json');
+for(const r of editorial){
+ const entry=review.records.find(e=>e.recordId===r.id);assert(entry,'Missing reviewed record '+r.id);
+ assert.equal(entry.fingerprint,recordFingerprint(r),'Changed evidence must be reviewed again');
+ assert.deepEqual(r.mechanisms,entry.mechanisms);
+ assert.deepEqual(reviewedMechanisms({...r,claim:r.claim+' changed'},review),[],'Stale review reused');
+ assert(r.mechanisms.every(id=>d.mechanisms[id]));
+}
+assert(d.records.filter(r=>r.evidenceType==='reconciled-commentary').every(r=>!r.mechanisms.length),'Shot context became a tactical mechanism');
 assert.equal(d.season,'2026-27');assert.equal(d.coverage.length,52);assert(d.coverage.every(t=>t.observations>0));assert(editorial.length>100);
 assert.equal(new Set(d.records.map(r=>r.id)).size,d.records.length,'Duplicate public evidence identifiers');
 for(const r of d.records){

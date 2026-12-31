@@ -44,13 +44,26 @@ function project(css,page,vocab){
   const kept=selectors.filter(possible);return kept.length?`${kept.join(',')}{${block.body}}`:'';
  }).join('\n');
 }
+// Compact only whitespace outside strings. Keep token boundaries, selector
+// spaces, calc operators, declaration order and legacy fallbacks intact.
+function compact(css){
+ let result='',quote='',space=false;
+ for(let i=0;i<css.length;i++){
+  const c=css[i];
+  if(quote){result+=c;if(c==='\\'&&i+1<css.length)result+=css[++i];else if(c===quote)quote='';continue;}
+  if(/\s/.test(c)){space=true;continue;}
+  if(space&&result)result+=' ';space=false;
+  result+=c;if(c==='"'||c==="'")quote=c;
+ }
+ return result.trim();
+}
 function buildStyle(page,detail=false){
  const actual=entries[page]?page:'home',vocab=vocabulary(actual),entry=fs.readFileSync(path.join(root,'css/styles.css'),'utf8');
  const files=[...entry.matchAll(/@import url\("\.\/([^"?]+)(?:\?[^"\n]*)?"\);/g)].map(m=>m[1]);
  if(detail)files.push('reading-detail.css');else if(actual==='readings')files.push('readings-index.css');
- const css=files.map(file=>`/* ${file}: original cascade position */\n`+project(fs.readFileSync(path.join(root,'css',file),'utf8'),actual,vocab)).join('\n').replaceAll('../assets/','../../assets/');
+ const css=files.map(file=>`/* ${file}: original cascade position */\n`+compact(project(fs.readFileSync(path.join(root,'css',file),'utf8'),actual,vocab))).join('\n').replaceAll('../assets/','../../assets/');
  const file=`pages/${actual}${detail?'-detail':''}.css`,target=path.join(root,'css',file);fs.mkdirSync(path.dirname(target),{recursive:true});
  if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==css)fs.writeFileSync(target,css);
  return {file,hash:crypto.createHash('sha256').update(css).digest('hex').slice(0,12)};
 }
-module.exports={buildStyle,project,blocks,vocabulary};
+module.exports={buildStyle,project,blocks,vocabulary,compact};

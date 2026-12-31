@@ -7,6 +7,11 @@ const SOURCES=['data/sources/tactical-evidence-serie-a-2026-27.json','data/sourc
 const OUTPUT='data/generated/current-tactical-evidence-2026-27.json',AUDIT='data/analysis/current-tactical-evidence-2026-12-22.json';
 const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):null;
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const recordFingerprint=r=>hash(Buffer.from(JSON.stringify([r.teamId,r.kind,r.category,r.claim,r.fixtureIds,r.matchDate])));
+function reviewedMechanisms(r,review){
+ const checked=review.records.find(entry=>entry.recordId===r.id);
+ return checked?.fingerprint===recordFingerprint(r)?checked.mechanisms:[];
+}
 const read=(root,f)=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 function save(root,file,value){const target=path.join(root,file),text=JSON.stringify(value)+'\n';fs.mkdirSync(path.dirname(target),{recursive:true});if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==text)fs.writeFileSync(target,text);}
 function catalog(root){
@@ -63,10 +68,19 @@ function commentaryRecords(dataset,context){
 }
 function build({root=ROOT}={}){
  const context=catalog(root),records=[],audit={season:SEASON,productionModelChanged:false,inputs:{},rejected:[],coverage:[]};
+ const reviewFile='data/sources/tactical-mechanism-review-2026-27.json',review=read(root,reviewFile);
+ audit.inputs[reviewFile]=hash(fs.readFileSync(path.join(root,reviewFile)));
+ const reviews=new Map(review.records.map(r=>[r.recordId,r]));
+ assert.equal(reviews.size,review.records.length,'Duplicate tactical review identifiers');
  for(const file of SOURCES){
   assert(fs.existsSync(path.join(root,file)),'Missing verified evidence registry: '+file);
   const bytes=fs.readFileSync(path.join(root,file)),data=JSON.parse(bytes);audit.inputs[file]=hash(bytes);
-  for(const r of data.records||[]){const errors=validateRecord(r,context);if(errors.length){audit.rejected.push({file,teamId:r.teamId,claim:r.claim,errors});continue;}records.push({...r,evidenceType:'primary-tactical-analysis'});}
+  for(const r of data.records||[]){const errors=validateRecord(r,context);if(errors.length){audit.rejected.push({file,teamId:r.teamId,claim:r.claim,errors});continue;}
+   const checked=reviews.get(r.id),fingerprint=recordFingerprint(r);
+   const mechanisms=reviewedMechanisms(r,review);
+   if(!checked||checked.fingerprint!==fingerprint)audit.rejected.push({recordId:r.id,reason:'MISSING_OR_STALE_MECHANISM_REVIEW'});
+   assert(mechanisms.every(id=>review.mechanisms[id]),'Unknown reviewed tactical mechanism');
+   records.push({...r,mechanisms,evidenceType:'primary-tactical-analysis'});}
   audit.coverage.push(...(data.coverage||[]).map(r=>({...r,file})));
  }
  const commentaryFile='data/sources/tactical-commentary-evidence-2026-27.json';
@@ -85,15 +99,15 @@ function build({root=ROOT}={}){
  const all=[...unique.values()].sort((a,b)=>a.teamId.localeCompare(b.teamId)||a.availableFrom.localeCompare(b.availableFrom)||a.id.localeCompare(b.id));
  const publicRecords=all.map(r=>({id:r.id,teamId:r.teamId,season:r.season,kind:r.kind,category:r.category,claim:r.claim,scope:r.scope,
   matchDate:day(r.matchDate),from:r.from,availableFrom:r.availableFrom,fixtureIds:r.fixtureIds||[],competition:r.competition||null,
-  shotCount:Number.isInteger(r.shotCount)?r.shotCount:null,evidenceType:r.evidenceType}));
+  shotCount:Number.isInteger(r.shotCount)?r.shotCount:null,evidenceType:r.evidenceType,mechanisms:r.mechanisms||[]}));
  const coverage=[...context.teams.values()].map(t=>({teamId:t.id,observations:publicRecords.filter(r=>r.teamId===t.id&&r.kind==='weakness').length,
   offensiveObservations:publicRecords.filter(r=>r.teamId===t.id&&r.kind==='strength').length}));
  const verifiedAsOf=SOURCES.map(file=>day(read(root,file).verifiedAt)).filter(Boolean).sort().at(-1);
  const completedMatchdays=Object.fromEntries(['serie-a','champions-league'].map(competition=>[competition,Math.max(0,...[...context.fixtures.values()].filter(f=>f.competition===competition&&f.status==='finished').map(f=>f.matchday||0))]));
- const output={schemaVersion:1,season:SEASON,informationalOnly:true,verifiedAsOf,completedMatchdays,records:publicRecords,coverage};
+ const output={schemaVersion:2,season:SEASON,informationalOnly:true,verifiedAsOf,completedMatchdays,mechanisms:review.mechanisms,records:publicRecords,coverage};
  audit.records=all;audit.summary={records:all.length,editorial:all.filter(r=>r.evidenceType==='primary-tactical-analysis').length,contextual:all.filter(r=>r.evidenceType==='reconciled-commentary').length,teams:coverage.length,teamsWithObservations:coverage.filter(t=>t.observations).length};
  save(root,OUTPUT,output);save(root,AUDIT,audit);
  console.log(JSON.stringify({output:OUTPUT,...audit.summary,rejected:audit.rejected.length}));return {output,audit};
 }
-module.exports={build,catalog,validateRecord,commentaryRecords,OUTPUT,AUDIT};
+module.exports={build,catalog,validateRecord,commentaryRecords,recordFingerprint,reviewedMechanisms,OUTPUT,AUDIT};
 if(require.main===module)build();

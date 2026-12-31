@@ -42,4 +42,7 @@ for(const [file,value]of [[sourcePath,source],[normalPath,normal]]){
  const bytes=JSON.stringify(value,null,2)+'\n';if(fs.readFileSync(file,'utf8')===bytes)continue;
  fs.writeFileSync(file+'.team-xg.tmp',bytes);fs.renameSync(file+'.team-xg.tmp',file);
 }
-console.log('PASS: observed team xG integrated for five completed fixtures; unrelated fixtures, player stats, forecasts, odds and lineups unchanged');
+// Existing future readings embed their own history, independently of the global archive.
+require('./refresh-reading-history-xg.cjs').refresh({matchday:16});
+require('./build-reading-shared-data.cjs').build();
+console.log('PASS: observed team xG integrated for five completed fixtures; reading histories synchronized; unrelated fixtures, player stats, forecasts, odds and lineups unchanged');

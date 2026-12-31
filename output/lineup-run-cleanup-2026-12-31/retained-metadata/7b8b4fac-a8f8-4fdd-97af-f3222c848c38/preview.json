@@ -1,0 +1,1066 @@
+{
+  "before": {
+    "home": "Viking",
+    "away": "Feyenoord",
+    "expectedGoals": {
+      "home": 2.71,
+      "away": 1.73,
+      "total": 4.44,
+      "method": "Distribuzione dei punteggi condizionata al rating europeo; forma dei punteggi da attacco/difesa, matchup e xGOT. Stima sperimentale non validata.",
+      "components": {
+        "home": {
+          "attackStrength": 1.594,
+          "defenceWeakness": 0.876,
+          "lineup": {
+            "attack": 1,
+            "defenceWeakness": 1,
+            "resolved": 0,
+            "status": "N/D"
+          }
+        },
+        "away": {
+          "attackStrength": 1.272,
+          "defenceWeakness": 0.943,
+          "lineup": {
+            "attack": 1,
+            "defenceWeakness": 1,
+            "resolved": 0,
+            "status": "N/D"
+          }
+        },
+        "recentForm": {
+          "home": {
+            "goalsFor": 4.135390381011727,
+            "goalsAgainst": 1.9065738874058182,
+            "decay": 0.82,
+            "opponentAdjusted": false
+          },
+          "away": {
+            "goalsFor": 1.9497112939163346,
+            "goalsAgainst": 2.5436775984415196,
+            "decay": 0.82,
+            "opponentAdjusted": false
+          }
+        },
+        "objectiveFactors": {
+          "home": 1,
+          "away": 1
+        },
+        "headToHead": {
+          "home": 1,
+          "away": 1,
+          "sample": 0,
+          "requested": 5,
+          "status": "unavailable",
+          "usedInModel": false,
+          "record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "goals": {
+            "for": 0,
+            "against": 0,
+            "averageTotal": null
+          }
+        },
+        "xgot": {
+          "status": "experimental-user-authorized",
+          "weight": 0.1,
+          "statisticallyValidated": false,
+          "activation": "explicit-user-request",
+          "sample": [
+            20,
+            20
+          ],
+          "factors": [
+            1.0908303674544828,
+            0.9219025027007544
+          ],
+          "latestHistoryDate": "2026-11-09",
+          "historyMatchIds": [
+            "5104924",
+            "5104960",
+            "5104963",
+            "5104975",
+            "5104979",
+            "5987800",
+            "5987807",
+            "5104991",
+            "5104993",
+            "6106400",
+            "5105008",
+            "5105015",
+            "5105018",
+            "6106417",
+            "5105026",
+            "6106285",
+            "5104930",
+            "5105035",
+            "6106420",
+            "5105042",
+            "4815507",
+            "4815520",
+            "4815526",
+            "4815541",
+            "5781696",
+            "5781708",
+            "5781721",
+            "5781727",
+            "5781737",
+            "6106264",
+            "5781749",
+            "5781750",
+            "5781759",
+            "6106309",
+            "5781774",
+            "6106300",
+            "5781783",
+            "5781787",
+            "6106306",
+            "5781797"
+          ],
+          "variant": "execution",
+          "applied": true,
+          "unadjusted": {
+            "home": 2.89,
+            "away": 1.63
+          }
+        },
+        "xg": {
+          "weight": 0,
+          "status": "fallback-goals",
+          "homeRaw": null,
+          "awayRaw": null,
+          "source": null
+        },
+        "europeanReading": {
+          "applied": true,
+          "modelId": "champions-opta-reading:ee35e718f6647283ce805942178b3b78087c63d52586ec48ce29e474cc58b459",
+          "method": "minimum-relative-entropy-outcome-conditioning-v1",
+          "statisticallyValidated": false,
+          "baseline": {
+            "home": 2.92,
+            "away": 1.62,
+            "total": 4.54
+          },
+          "baselineProbabilities": [
+            0.6398500971277115,
+            0.16528482356889412,
+            0.19486507930339433
+          ],
+          "targetProbabilities": [
+            0.5641837468628413,
+            0.19338503980318808,
+            0.24243121333397055
+          ]
+        }
+      }
+    },
+    "probabilities": {
+      "home": 56.41837468628413,
+      "draw": 19.33850398031881,
+      "away": 24.243121333397056
+    },
+    "score": "2-1",
+    "teamProjections": [
+      {
+        "teamId": "viking",
+        "venue": "home",
+        "attackChannels": {
+          "left": 33.3,
+          "central": 33.3,
+          "right": 33.3,
+          "dominant": "left"
+        },
+        "shotsTotal": {
+          "min": 9,
+          "central": 15.9,
+          "max": 21,
+          "interval": "p20-p80",
+          "sd": 6.92,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "home-for",
+              "weightPct": 45,
+              "mean": 18.28,
+              "matches": 29
+            },
+            {
+              "source": "away-opponent-against",
+              "weightPct": 35,
+              "mean": 11.85,
+              "matches": 25
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 20.17,
+              "matches": 8
+            }
+          ]
+        },
+        "shotsOnTarget": {
+          "min": 3,
+          "central": 5.8,
+          "max": 8,
+          "interval": "p20-p80",
+          "sd": 2.93,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "home-for",
+              "weightPct": 45,
+              "mean": 7.42,
+              "matches": 29
+            },
+            {
+              "source": "away-opponent-against",
+              "weightPct": 35,
+              "mean": 4.42,
+              "matches": 25
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 8.71,
+              "matches": 8
+            }
+          ]
+        },
+        "corners": {
+          "min": 3,
+          "central": 6.5,
+          "max": 9,
+          "interval": "p20-p80",
+          "sd": 4.05,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "home-for",
+              "weightPct": 45,
+              "mean": 7.48,
+              "matches": 29
+            },
+            {
+              "source": "away-opponent-against",
+              "weightPct": 35,
+              "mean": 3.89,
+              "matches": 25
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 8.71,
+              "matches": 8
+            }
+          ]
+        },
+        "legacyVolumeProjection": null,
+        "ownOffensiveInteraction": {
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "cornersAdjustmentPct": 0,
+          "capDiagnostics": {
+            "shots": {
+              "capHit": false
+            },
+            "shotsOnTarget": {
+              "capHit": false
+            },
+            "corners": {
+              "capHit": false
+            }
+          },
+          "method": "inactive"
+        },
+        "opponentMatchupInteraction": {
+          "abilityToExploit": null,
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "metricEvidence": null,
+          "method": "inactive"
+        },
+        "fouls": {
+          "min": 10,
+          "central": 12.6,
+          "max": 15
+        },
+        "cards": {
+          "min": 1,
+          "central": 1.9,
+          "max": 3
+        },
+        "expectedGoals": 2.71,
+        "basis": "Volumi prodotti e concessi per sede, normalizzati per campionato, e ultime otto gare. Intervallo p20–p80.",
+        "europeanDiscipline": {
+          "cards": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 56,
+            "byOutcome": [
+              44,
+              4,
+              8
+            ],
+            "factor": 1.0017828114524883,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              1.865,
+              1.725,
+              2.017857142857143
+            ],
+            "priorMatches": 6
+          },
+          "fouls": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 56,
+            "byOutcome": [
+              44,
+              4,
+              8
+            ],
+            "factor": 0.9995986506994545,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              12.610714285714284,
+              12.553571428571427,
+              12.53826530612245
+            ],
+            "priorMatches": 6
+          }
+        }
+      },
+      {
+        "teamId": "feyenoord",
+        "venue": "away",
+        "attackChannels": {
+          "left": 33.3,
+          "central": 33.3,
+          "right": 33.3,
+          "dominant": "left"
+        },
+        "shotsTotal": {
+          "min": 9,
+          "central": 14,
+          "max": 19,
+          "interval": "p20-p80",
+          "sd": 5.34,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "away-for",
+              "weightPct": 45,
+              "mean": 14.98,
+              "matches": 25
+            },
+            {
+              "source": "home-opponent-against",
+              "weightPct": 35,
+              "mean": 11.68,
+              "matches": 29
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 13.78,
+              "matches": 8
+            }
+          ]
+        },
+        "shotsOnTarget": {
+          "min": 2,
+          "central": 4.4,
+          "max": 7,
+          "interval": "p20-p80",
+          "sd": 2.46,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "away-for",
+              "weightPct": 45,
+              "mean": 5.6,
+              "matches": 25
+            },
+            {
+              "source": "home-opponent-against",
+              "weightPct": 35,
+              "mean": 3.65,
+              "matches": 29
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 4.45,
+              "matches": 8
+            }
+          ]
+        },
+        "corners": {
+          "min": 2,
+          "central": 5.7,
+          "max": 9,
+          "interval": "p20-p80",
+          "sd": 3.16,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "away-for",
+              "weightPct": 45,
+              "mean": 6.13,
+              "matches": 25
+            },
+            {
+              "source": "home-opponent-against",
+              "weightPct": 35,
+              "mean": 4.6,
+              "matches": 29
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 5.64,
+              "matches": 8
+            }
+          ]
+        },
+        "legacyVolumeProjection": null,
+        "ownOffensiveInteraction": {
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "cornersAdjustmentPct": 0,
+          "capDiagnostics": {
+            "shots": {
+              "capHit": false
+            },
+            "shotsOnTarget": {
+              "capHit": false
+            },
+            "corners": {
+              "capHit": false
+            }
+          },
+          "method": "inactive"
+        },
+        "opponentMatchupInteraction": {
+          "abilityToExploit": null,
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "metricEvidence": null,
+          "method": "inactive"
+        },
+        "fouls": {
+          "min": 6.1,
+          "central": 9.4,
+          "max": 12.1
+        },
+        "cards": {
+          "min": 0,
+          "central": 1.3,
+          "max": 3.1
+        },
+        "expectedGoals": 1.73,
+        "basis": "Volumi prodotti e concessi per sede, normalizzati per campionato, e ultime otto gare. Intervallo p20–p80.",
+        "europeanDiscipline": {
+          "cards": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 49,
+            "byOutcome": [
+              26,
+              13,
+              10
+            ],
+            "factor": 1.0343156007314989,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              1.5261479591836735,
+              1.2545649838882922,
+              0.9272959183673469
+            ],
+            "priorMatches": 6
+          },
+          "fouls": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 49,
+            "byOutcome": [
+              26,
+              13,
+              10
+            ],
+            "factor": 1.0115521029905843,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              10.061224489795919,
+              8.945220193340495,
+              8.309948979591837
+            ],
+            "priorMatches": 6
+          }
+        }
+      }
+    ],
+    "limits": [
+      "Formazioni canoniche non integrate",
+      "xG comparabili non disponibili",
+      "Obiettivi e precedenti non integrati"
+    ]
+  },
+  "after": {
+    "home": "Viking",
+    "away": "Feyenoord",
+    "expectedGoals": {
+      "home": 2.8,
+      "away": 1.8,
+      "total": 4.6,
+      "method": "Distribuzione dei punteggi condizionata al rating europeo; forma dei punteggi da attacco/difesa, matchup e xGOT. Stima sperimentale non validata.",
+      "components": {
+        "home": {
+          "attackStrength": 1.594,
+          "defenceWeakness": 0.876,
+          "lineup": {
+            "attack": 1.038,
+            "defenceWeakness": 1.006,
+            "resolved": 11,
+            "status": "usable"
+          }
+        },
+        "away": {
+          "attackStrength": 1.272,
+          "defenceWeakness": 0.943,
+          "lineup": {
+            "attack": 1.03,
+            "defenceWeakness": 1.004,
+            "resolved": 11,
+            "status": "usable"
+          }
+        },
+        "recentForm": {
+          "home": {
+            "goalsFor": 4.135390381011727,
+            "goalsAgainst": 1.9065738874058182,
+            "decay": 0.82,
+            "opponentAdjusted": false
+          },
+          "away": {
+            "goalsFor": 1.9497112939163346,
+            "goalsAgainst": 2.5436775984415196,
+            "decay": 0.82,
+            "opponentAdjusted": false
+          }
+        },
+        "objectiveFactors": {
+          "home": 1,
+          "away": 1
+        },
+        "headToHead": {
+          "home": 1,
+          "away": 1,
+          "sample": 0,
+          "requested": 5,
+          "status": "unavailable",
+          "usedInModel": false,
+          "record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "goals": {
+            "for": 0,
+            "against": 0,
+            "averageTotal": null
+          }
+        },
+        "xgot": {
+          "status": "experimental-user-authorized",
+          "weight": 0.1,
+          "statisticallyValidated": false,
+          "activation": "explicit-user-request",
+          "sample": [
+            20,
+            20
+          ],
+          "factors": [
+            1.0908303674544828,
+            0.9219025027007544
+          ],
+          "latestHistoryDate": "2026-11-09",
+          "historyMatchIds": [
+            "5104924",
+            "5104960",
+            "5104963",
+            "5104975",
+            "5104979",
+            "5987800",
+            "5987807",
+            "5104991",
+            "5104993",
+            "6106400",
+            "5105008",
+            "5105015",
+            "5105018",
+            "6106417",
+            "5105026",
+            "6106285",
+            "5104930",
+            "5105035",
+            "6106420",
+            "5105042",
+            "4815507",
+            "4815520",
+            "4815526",
+            "4815541",
+            "5781696",
+            "5781708",
+            "5781721",
+            "5781727",
+            "5781737",
+            "6106264",
+            "5781749",
+            "5781750",
+            "5781759",
+            "6106309",
+            "5781774",
+            "6106300",
+            "5781783",
+            "5781787",
+            "6106306",
+            "5781797"
+          ],
+          "variant": "execution",
+          "applied": true,
+          "unadjusted": {
+            "home": 3.01,
+            "away": 1.69
+          }
+        },
+        "xg": {
+          "weight": 0,
+          "status": "fallback-goals",
+          "homeRaw": null,
+          "awayRaw": null,
+          "source": null
+        },
+        "europeanReading": {
+          "applied": true,
+          "modelId": "champions-opta-reading:ee35e718f6647283ce805942178b3b78087c63d52586ec48ce29e474cc58b459",
+          "method": "minimum-relative-entropy-outcome-conditioning-v1",
+          "statisticallyValidated": false,
+          "baseline": {
+            "home": 3.04,
+            "away": 1.68,
+            "total": 4.72
+          },
+          "baselineProbabilities": [
+            0.6470029032240068,
+            0.1607021432941557,
+            0.19229495348183728
+          ],
+          "targetProbabilities": [
+            0.5640076345543839,
+            0.1934270573043661,
+            0.2425653081412501
+          ]
+        }
+      }
+    },
+    "probabilities": {
+      "home": 56.40076345543838,
+      "draw": 19.34270573043661,
+      "away": 24.25653081412501
+    },
+    "score": "3-1",
+    "teamProjections": [
+      {
+        "teamId": "viking",
+        "venue": "home",
+        "attackChannels": {
+          "left": 33.3,
+          "central": 33.3,
+          "right": 33.3,
+          "dominant": "left"
+        },
+        "shotsTotal": {
+          "min": 9,
+          "central": 15.9,
+          "max": 21,
+          "interval": "p20-p80",
+          "sd": 6.92,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "home-for",
+              "weightPct": 45,
+              "mean": 18.28,
+              "matches": 29
+            },
+            {
+              "source": "away-opponent-against",
+              "weightPct": 35,
+              "mean": 11.85,
+              "matches": 25
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 20.17,
+              "matches": 8
+            }
+          ]
+        },
+        "shotsOnTarget": {
+          "min": 3,
+          "central": 5.8,
+          "max": 8,
+          "interval": "p20-p80",
+          "sd": 2.93,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "home-for",
+              "weightPct": 45,
+              "mean": 7.42,
+              "matches": 29
+            },
+            {
+              "source": "away-opponent-against",
+              "weightPct": 35,
+              "mean": 4.42,
+              "matches": 25
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 8.71,
+              "matches": 8
+            }
+          ]
+        },
+        "corners": {
+          "min": 3,
+          "central": 6.5,
+          "max": 9,
+          "interval": "p20-p80",
+          "sd": 4.05,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "home-for",
+              "weightPct": 45,
+              "mean": 7.48,
+              "matches": 29
+            },
+            {
+              "source": "away-opponent-against",
+              "weightPct": 35,
+              "mean": 3.89,
+              "matches": 25
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 8.71,
+              "matches": 8
+            }
+          ]
+        },
+        "legacyVolumeProjection": null,
+        "ownOffensiveInteraction": {
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "cornersAdjustmentPct": 0,
+          "capDiagnostics": {
+            "shots": {
+              "capHit": false
+            },
+            "shotsOnTarget": {
+              "capHit": false
+            },
+            "corners": {
+              "capHit": false
+            }
+          },
+          "method": "inactive"
+        },
+        "opponentMatchupInteraction": {
+          "abilityToExploit": null,
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "metricEvidence": null,
+          "method": "inactive"
+        },
+        "fouls": {
+          "min": 10,
+          "central": 12.6,
+          "max": 15
+        },
+        "cards": {
+          "min": 1,
+          "central": 1.9,
+          "max": 3
+        },
+        "expectedGoals": 2.8,
+        "basis": "Volumi prodotti e concessi per sede, normalizzati per campionato, e ultime otto gare. Intervallo p20–p80.",
+        "europeanDiscipline": {
+          "cards": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 56,
+            "byOutcome": [
+              44,
+              4,
+              8
+            ],
+            "factor": 1.001657515101169,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              1.865,
+              1.725,
+              2.017857142857143
+            ],
+            "priorMatches": 6
+          },
+          "fouls": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 56,
+            "byOutcome": [
+              44,
+              4,
+              8
+            ],
+            "factor": 0.9995621062710895,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              12.610714285714284,
+              12.553571428571427,
+              12.53826530612245
+            ],
+            "priorMatches": 6
+          }
+        }
+      },
+      {
+        "teamId": "feyenoord",
+        "venue": "away",
+        "attackChannels": {
+          "left": 33.3,
+          "central": 33.3,
+          "right": 33.3,
+          "dominant": "left"
+        },
+        "shotsTotal": {
+          "min": 9,
+          "central": 14,
+          "max": 19,
+          "interval": "p20-p80",
+          "sd": 5.34,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "away-for",
+              "weightPct": 45,
+              "mean": 14.98,
+              "matches": 25
+            },
+            {
+              "source": "home-opponent-against",
+              "weightPct": 35,
+              "mean": 11.68,
+              "matches": 29
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 13.78,
+              "matches": 8
+            }
+          ]
+        },
+        "shotsOnTarget": {
+          "min": 2,
+          "central": 4.8,
+          "max": 7,
+          "interval": "p20-p80",
+          "sd": 2.7,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "away-for",
+              "weightPct": 45,
+              "mean": 5.6,
+              "matches": 25
+            },
+            {
+              "source": "home-opponent-against",
+              "weightPct": 35,
+              "mean": 3.65,
+              "matches": 29
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 4.45,
+              "matches": 8
+            }
+          ]
+        },
+        "corners": {
+          "min": 2,
+          "central": 5.7,
+          "max": 9,
+          "interval": "p20-p80",
+          "sd": 3.16,
+          "sampleSize": 62,
+          "dataStatus": "venue-history",
+          "inputs": [
+            {
+              "source": "away-for",
+              "weightPct": 45,
+              "mean": 6.13,
+              "matches": 25
+            },
+            {
+              "source": "home-opponent-against",
+              "weightPct": 35,
+              "mean": 4.6,
+              "matches": 29
+            },
+            {
+              "source": "recent-8",
+              "weightPct": 20,
+              "mean": 5.64,
+              "matches": 8
+            }
+          ]
+        },
+        "legacyVolumeProjection": null,
+        "ownOffensiveInteraction": {
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "cornersAdjustmentPct": 0,
+          "capDiagnostics": {
+            "shots": {
+              "capHit": false
+            },
+            "shotsOnTarget": {
+              "capHit": false
+            },
+            "corners": {
+              "capHit": false
+            }
+          },
+          "method": "inactive"
+        },
+        "opponentMatchupInteraction": {
+          "abilityToExploit": null,
+          "shotsAdjustmentPct": 0,
+          "shotsOnTargetAdjustmentPct": 0,
+          "metricEvidence": null,
+          "method": "inactive"
+        },
+        "fouls": {
+          "min": 6.1,
+          "central": 9.4,
+          "max": 12.1
+        },
+        "cards": {
+          "min": 0,
+          "central": 1.3,
+          "max": 3.1
+        },
+        "expectedGoals": 1.8,
+        "basis": "Volumi prodotti e concessi per sede, normalizzati per campionato, e ultime otto gare. Intervallo p20–p80.",
+        "europeanDiscipline": {
+          "cards": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 49,
+            "byOutcome": [
+              26,
+              13,
+              10
+            ],
+            "factor": 1.0372718537644585,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              1.5261479591836735,
+              1.2545649838882922,
+              0.9272959183673469
+            ],
+            "priorMatches": 6
+          },
+          "fouls": {
+            "status": "experimental-outcome-conditioned",
+            "sample": 49,
+            "byOutcome": [
+              26,
+              13,
+              10
+            ],
+            "factor": 1.0124390131777563,
+            "statisticallyValidated": false,
+            "conditionalRates": [
+              10.061224489795919,
+              8.945220193340495,
+              8.309948979591837
+            ],
+            "priorMatches": 6
+          }
+        }
+      }
+    ],
+    "limits": [
+      "xG comparabili non disponibili",
+      "Obiettivi e precedenti non integrati"
+    ]
+  },
+  "generatedAt": "2026-12-01T20:33:38.103Z",
+  "engineVersion": "4.16.0",
+  "inputLineups": [
+    {
+      "teamId": "viking",
+      "formation": "4-3-3",
+      "starters": [
+        "lubomir-belko",
+        "viljar-vevatne",
+        "gianni-stensness",
+        "henrik-falchener",
+        "henrik-heggheim",
+        "kristoffer-askildsen",
+        "tobias-moi",
+        "simen-kvia-egeskog",
+        "henrik-rorvik-bjordal",
+        "erik-botheim",
+        "zlatko-tripic"
+      ]
+    },
+    {
+      "teamId": "feyenoord",
+      "formation": "4-3-3",
+      "starters": [
+        "florian-kastenmeier",
+        "givairo-read",
+        "thijs-kraaijeveld",
+        "mika-medina",
+        "javi-lopez",
+        "gjivai-zechiel",
+        "charles-vanhoutte",
+        "oussama-targhalline",
+        "anis-hadj-moussa",
+        "shaqueel-van-persie",
+        "luciano-valente"
+      ]
+    }
+  ],
+  "provisional": true,
+  "promoted": false,
+  "published": false
+}
