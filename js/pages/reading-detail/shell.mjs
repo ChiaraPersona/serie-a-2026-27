@@ -1,3 +1,4 @@
+import {recentProductionMarkup} from './recent-production.mjs?v=20261230-serie-a-v2';
 import {icon} from '../../components/icon.mjs';
 import {imageSource} from '../../core/image-source.mjs?v=20261022-assets-v1';
 import {installForecasts} from './forecasts.mjs?v=20261201-coppa-forecast-labels-v2';
@@ -19,6 +20,7 @@ const definitions=[
   ['pronostici','Pronostici','02','List'],
   ['formazioni','Formazioni','03','Users'],
   ['giocatori','Giocatori','04','UserRound'],
+  ['produzione','Produzione recente','','TrendingUp'],
   ['disciplina','Disciplina','05','RectangleVertical'],
   ['tattica','Analisi tattica','06','Waypoints'],
   ['storico','Precedenti','07','History'],
@@ -27,7 +29,7 @@ const definitions=[
 ];
 
 export function readingSections(model,{matchExpectation=false}={}){
-  return definitions.filter(([key])=>!['verifica','fonti'].includes(key)&&(key!=='aspettativa'||matchExpectation)&&(key!=='pronostici'||model.competition==='champions'||model.forecasts?.length>0))
+  return definitions.filter(([key])=>!['verifica','fonti'].includes(key)&&(key!=='produzione'||model.competition==='serie-a')&&(key!=='aspettativa'||matchExpectation)&&(key!=='pronostici'||model.competition==='champions'||model.forecasts?.length>0))
     .map(([key,title,,path],i)=>[key,title,String(i+1).padStart(2,'0'),path]);
 }
 
@@ -132,6 +134,7 @@ export async function mountReadingShell(model,root=document.querySelector('#app'
     }
     if(['serie-a','coppa-italia'].includes(model.competition)&&visibleDefinitions.some(([key])=>key==='pronostici')){const forecasts=installForecasts(model,groups.get('pronostici').lastElementChild,shell,options.store);undo.push(forecasts.undo);}
     undo.push(installScenario(model,groups.get('scenario').lastElementChild));
+    if(model.competition==='serie-a')groups.get('produzione').lastElementChild.innerHTML=await recentProductionMarkup(model,evidence,readArtifact);
     undo.push(installPeople(model,evidence,Object.fromEntries([...groups].map(([key,group])=>[key,group.lastElementChild])),shell));
     if(model.competition==='champions'&&!groups.get('disciplina').querySelector('.prediction-booked-panel')){
       const bookings=document.createElement('div');bookings.innerHTML=bookingsMarkup(model,evidence);

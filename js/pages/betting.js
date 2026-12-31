@@ -1,4 +1,4 @@
-import {delaysMarkup} from './betting-delays.mjs';
+import {delaysMarkup} from './betting-delays.mjs?v=20261230-goal-xg-ranking-v2';
 import {icon} from '../components/icon.mjs';
 const release=new URL(import.meta.url).searchParams.get("v")||"development";
 const [{settleLeg:settleStrictLeg,settleArchivedLeg},{createPersonalBetslipStore},{hasVerifiedPlayableQuote,isUnquotedIndividualForecast,sharedForecastsForMatch,isCanonicalModelForecast,uniqueForecastContracts,publicForecastLabel,meetsMinimumPublicOdds,isExcludedStraightDraw},{loadChampionsWorkspaceMd3Derived},{championsAuditDisplay},{settleMd3Leg},{archiveContractStats}]=await Promise.all([
