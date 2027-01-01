@@ -30,6 +30,12 @@ document.addEventListener("keydown",event=>{
 });
 matchMedia("(max-width:760px)").addEventListener("change",()=>setMenuOpen(false));
 
+const readingParams=new URLSearchParams(location.search);
+const readingRoot=['readings','champions'].includes(page)&&readingParams.get('match')&&readingParams.get('layout')!=='legacy'?document.querySelector('#app'):null;
+const previousVisibility=readingRoot?.style.visibility||'';
+// Renderers reuse the old markup while asynchronously assembling the detail.
+// Expose it only after the complete render, including its error/fallback path.
+if(readingRoot)readingRoot.style.visibility='hidden';
 try{
   const pageModule=await loadPage(page,RELEASE);
   await pageModule.createPage(dependencies).render();
@@ -37,4 +43,6 @@ try{
 }catch(error){
   document.querySelector("#app").innerHTML=`<section class="empty"><h1>Dati non disponibili</h1><p>${utils.esc(error.message)}</p></section>`;
   console.error(error);
+}finally{
+  if(readingRoot)readingRoot.style.visibility=previousVisibility;
 }
