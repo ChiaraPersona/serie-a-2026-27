@@ -12,6 +12,8 @@
   const {teamMatchHistoryMarkup}=await import(`${base}js/components/team-match-history.mjs?v=20261105`);
   const {loadXgotStatistics,xgotTeamMarkup}=await import(`${base}js/components/xgot-statistics.mjs?v=20261106-xgot`);
   const {transferSeasonTotals}=await import(`${base}js/components/transfer-season-statistics.mjs?v=20270101`);
+  const {attackDirectionProfile,attackDistributionsMarkup,installAttackDistributions}=await import(`${base}js/components/serie-a-attack-directions.mjs?v=20270101-pitches-v3`);
+  let attackDistributions;
   let numbering,officialNumbers,probableNumbers;
   const numberFor=(team,lineup,name)=>{
     const date=lineup.status==='official'?numberingMatches.find(m=>m.id===lineup.matchId)?.date:lineup.source?.retrievedAt;
@@ -21,7 +23,7 @@
     return shirtNumberAt(numbering,team.id,person?.playerId,date);
   };
   let numberingMatches=[];
-  const release = "20261016-team-editorial-v2";
+  const release = "20270101-attack-distributions-v1";
   const esc = value => String(value ?? "").replace(/[&<>\"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
   const contrastInk = color => {
     const hex = String(color || "").replace("#", "");
@@ -364,11 +366,9 @@
     return `<section class="team-season-column team-season-column--compact" data-team-season="2026/27"><header class="team-editorial-heading"><h2 id="team-statistics-title">Statistiche squadra · 2026/27</h2></header><div class="team-statistics-groups">${groups.map(([label, rows], index) => `<section><h3>${label}</h3><table><thead><tr><th scope="col">Statistica</th><th scope="col">${index === 0 ? "Valore" : "Totale"}</th>${index ? '<th scope="col">/ partita</th>' : ""}</tr></thead><tbody>${rows.map(([name, total, rate]) => `<tr><th scope="row">${name}</th><td>${formatted(total)}</td>${index ? `<td>${formatted(rate)}</td>` : ""}</tr>`).join("")}</tbody></table></section>`).join("")}</div></section>`;
   }
 
-  const attackChannelLabel = channel => channel === "left" ? "Fascia sinistra" : channel === "right" ? "Fascia destra" : "Zona centrale";
-  function teamAttackChannels(profile) {
-    const channels = profile?.attackChannels;
-    if (!channels) return '<section class="team-attack-channels"><h3 id="team-attack-channels-title">Direzioni d’attacco</h3><p class="muted">Dati non disponibili.</p></section>';
-    return `<section class="team-attack-channels" aria-labelledby="team-attack-channels-title"><h3 id="team-attack-channels-title">Direzioni d'attacco</h3><div class="team-attack-channel-bars">${[["left", "Sinistra"], ["central", "Centro"], ["right", "Destra"]].map(([key, label]) => `<div><span>${label}</span><i aria-hidden="true"><b style="width:${channels[key]}%"></b></i><strong>${channels[key]}%</strong></div>`).join("")}</div>${dashboardLayout ? "" : `<p>Distribuzione indicativa dal profilo tattico ${profile.characteristicsSeason === "2026-27" ? "2026/27" : "2025/26"} · Canale prevalente: <strong>${attackChannelLabel(channels.dominant)}</strong></p>`}</section>`;
+  function teamAttackChannels(teamId) {
+    const observed=attackDirectionProfile(attackDistributions,teamId);
+    return `<section class="team-attack-channels" aria-labelledby="team-attack-channels-title"><h3 id="team-attack-channels-title">Direzioni d’attacco e tiri</h3>${attackDistributionsMarkup(observed,{observedAt:attackDistributions?.observedAt})}</section>`;
   }
 
   function teamPage(team, objectiveDataset, standings, teams, matches, teamStyleProfiles) {
@@ -394,14 +394,14 @@
     root.innerHTML = dashboardLayout ? `${teamNavigation(team, teams)}${identityHero}
     ${editorialSeason(team, currentStats, standings, objectiveSection)}${dashboardLayout ? "" : objectiveSection}
 <section class="team-editorial-statistics" data-editorial-section="statistics" aria-labelledby="team-statistics-title">${compactTeamStats(currentStats)}</section>
-    <section class="team-tactics-section" data-editorial-section="tactics" id="team-tactics-heading" aria-label="Formazione e analisi tattica"><div class="team-analysis-grid">${lineupSection || '<p>Formazione non disponibile.</p>'}${styleSection}${teamAttackChannels(tacticalProfile)}</div></section>
+    <section class="team-tactics-section" data-editorial-section="tactics" id="team-tactics-heading" aria-label="Formazione e analisi tattica"><div class="team-analysis-grid">${lineupSection || '<p>Formazione non disponibile.</p>'}${styleSection}${teamAttackChannels(team.id)}</div></section>
     <section class="detail-section team-roster-section" data-editorial-section="leaders" id="squad-roster-heading" aria-label="Protagonisti 2026/27">${squadLeaderboards(team, currentLeaderboardRows)}</section>
 ${fullSeasonRoster(team, combinedPlayerStats)}
     <section class="team-editorial-comparator" data-editorial-section="comparator" aria-label="Comparatore calciatori">${squadComparator(team, combinedPlayerStats)}</section>` : `${teamNavigation(team, teams)}${identityHero}
     ${editorialSeason(team, currentStats, standings, objectiveSection)}${dashboardLayout ? "" : objectiveSection}
     <section class="team-tactics-section" data-editorial-section="tactics" aria-labelledby="team-tactics-heading"><header class="team-dashboard-heading team-editorial-heading"><h2 id="team-tactics-heading">Formazione e stile di gioco</h2></header><div class="team-analysis-grid">${lineupSection || '<p>Formazione non disponibile.</p>'}${styleSection}</div></section>
     ${fullSeasonRoster(team, combinedPlayerStats)}
-    <section class="team-editorial-statistics" data-editorial-section="statistics" aria-labelledby="team-statistics-title">${teamAttackChannels(tacticalProfile)}${teamSeasonStatsColumn(currentStats)}</section>
+    <section class="team-editorial-statistics" data-editorial-section="statistics" aria-labelledby="team-statistics-title">${teamAttackChannels(team.id)}${teamSeasonStatsColumn(currentStats)}</section>
     <section class="detail-section team-roster-section" data-editorial-section="leaders" aria-labelledby="squad-roster-heading"><header class="team-roster-heading team-editorial-heading"><h2 id="squad-roster-heading">Protagonisti · 2026/27</h2></header>${squadLeaderboards(team, currentLeaderboardRows)}</section>
     <section class="team-editorial-comparator" data-editorial-section="comparator" aria-label="Comparatore calciatori">${editorialDisclosure("team-comparator-disclosure", "Confronta i calciatori", squadComparator(team, combinedPlayerStats))}</section>`;
     root.querySelectorAll("details").forEach(panel => {
@@ -478,7 +478,7 @@ ${fullSeasonRoster(team, combinedPlayerStats)}
     try {
       const teamId = document.body.dataset.team;
       if (!teamId) throw new Error("Squadra non specificata");
-      const [team, objectiveDataset, teams, matches, teamStyleProfiles,numberData,officialData,probableData] = await Promise.all([
+      const [team, objectiveDataset, teams, matches, teamStyleProfiles,numberData,officialData,probableData,distributions] = await Promise.all([
         load(`data/teams/${teamId}.json`),
         load("data/team-objectives.json"),
         load("data/normalized/teams.json"),
@@ -486,10 +486,13 @@ ${fullSeasonRoster(team, combinedPlayerStats)}
         load("data/normalized/team-style-profiles.json"),
         load("data/sources/team-pages/shirt-numbers-2026-27.json"),
         load("data/sources/official-lineups-2026-27.json"),
-        load("data/sources/probable-lineups-md7-2026-27.json")
+        load("data/sources/probable-lineups-md7-2026-27.json"),
+        load("data/generated/serie-a-attack-directions-2026-27.json").catch(()=>null)
       ]);
       numbering=numberData;officialNumbers=officialData;probableNumbers=probableData;numberingMatches=matches;
+      attackDistributions=distributions;
       teamPage(team, objectiveDataset, calculateStandings(teams, matches), teams, matches, teamStyleProfiles);
+      installAttackDistributions(root);
       const history=await load('data/generated/serie-a-team-history.json');
       root.querySelector('[data-editorial-section="statistics"]').insertAdjacentHTML('beforeend',xgotTeamMarkup(await loadXgotStatistics(),team.id));
       root.querySelector('[data-editorial-section="statistics"]').insertAdjacentHTML('afterend',teamMatchHistoryMarkup(history,team.id,{name:team.name}));

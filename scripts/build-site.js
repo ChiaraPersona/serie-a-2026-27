@@ -4,6 +4,7 @@ const {applyStyleLinks} = require('./site-styles');
 const {iconLinks} = require('./site-icons');
 const presentationOnly = process.argv.includes('--presentation-only');
 const root = path.resolve(__dirname, "..");
+if(!process.argv.includes('--champions-page-only')&&!process.argv.includes('--champions-pages-only')&&!process.argv.includes('--cup-page-only')&&!process.argv.includes('--betting-page-only'))require('./build-serie-a-attack-directions.cjs').build();
 if(!process.argv.includes('--champions-page-only')&&!process.argv.includes('--champions-pages-only')&&!process.argv.includes('--cup-page-only')&&!process.argv.includes('--team-pages-only'))require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-reading-production.mjs')],{cwd:root,stdio:'inherit'});
 require('./build-sofascore-widgets.cjs').build();
 require('./build-home-browser-data.cjs').build();

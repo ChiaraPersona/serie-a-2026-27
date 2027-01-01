@@ -13,7 +13,7 @@ const mainApp = fs.readdirSync(path.join(root, "js"), { recursive: true })
   .filter(file => file.endsWith(".js"))
   .map(file => fs.readFileSync(path.join(root, "js", file), "utf8"))
   .join("\n");
-const styles = ["styles", "base", "layout", "components", "home", "matches", "team", "players", "responsive"]
+const styles = ["styles", "base", "layout", "components", "home", "matches", "team", "players", "responsive", "attack-distributions"]
   .map(name => fs.readFileSync(path.join(root, `css/${name}.css`), "utf8"))
   .join("\n");
 const teamStatsShell = fs.readFileSync(path.join(root, "statistiche-squadre.html"), "utf8");
@@ -144,8 +144,8 @@ assert.ok(!teamPageSource.includes('<h2>Fonti</h2>') && !teamPageSource.includes
 assert.ok(!fs.existsSync(path.join(root, "fonti.html")), "Pagina Fonti rimossa");
 for (const contract of ['data-team-season="2026/27"', "Statistiche 2026/27", "teamSeasonStatsColumn", "teamSeasonList", "Produzione offensiva", "Solidità difensiva"]) assert.ok(teamInterface.includes(contract), `Statistiche essenziali: manca ${contract}`);
 for (const contract of [".team-season-comparison", ".team-season-columns", ".team-season-column", ".team-season-list", ".team-season-splits", ".team-season-empty"]) assert.ok(styles.includes(contract), `Confronto statistiche squadra: stile ${contract} assente`);
-for (const contract of ["teamAttackChannels", "Direzioni d'attacco", "team-attack-channel-bars", "Canale prevalente:"]) assert.ok(teamInterface.includes(contract), `Direzioni d'attacco nelle statistiche squadra: manca ${contract}`);
-for (const contract of [".team-attack-channels", ".team-attack-channel-bars"]) assert.ok(styles.includes(contract), `Direzioni d'attacco nelle statistiche squadra: stile ${contract} assente`);
+for (const contract of ["teamAttackChannels", "Direzioni d’attacco e tiri", "attackDistributionsMarkup", "attackDirectionProfile", "data/generated/serie-a-attack-directions-2026-27.json"]) assert.ok(teamInterface.includes(contract), `Direzioni d'attacco nelle statistiche squadra: manca ${contract}`);
+for (const contract of [".team-attack-channels", ".attack-distributions"]) assert.ok(styles.includes(contract), `Direzioni d'attacco nelle statistiche squadra: stile ${contract} assente`);
 for (const contract of ['class="prediction-channels"', "Lati d'attacco", "Canale prevalente:", "prediction-v2-channels"]) assert.ok(readingsInterface.includes(contract), `Lati d'attacco nelle Letture: manca ${contract}`);
 assert.strictEqual(tacticalProfiles.profiles.filter(profile => profile.attackChannels).length, 20, "Le direzioni d'attacco devono coprire tutte le 20 squadre");
 for (const profile of tacticalProfiles.profiles) {
