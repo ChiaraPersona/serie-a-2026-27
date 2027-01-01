@@ -16,6 +16,7 @@ const teams = read("data/normalized/teams.json");
 const teamDetails = read("data/sources/team-pages/team-details-2026-27.json");
 const fantasyRoster = read("data/sources/fantacalcio-quotations-2026-27.json");
 const { mergeVerifiedRoster } = require("./verified-roster-supplements.cjs");
+const { applyOfficialTransfers, hasDeparted, registry: transferRegistry } = require("./official-transfers.cjs");
 const verifiedRosterSupplements = read("data/sources/team-pages/verified-roster-supplements-2026-27.json");
 const shirtNumbers = read("data/sources/team-pages/shirt-numbers-2026-27.json");
 const shirtNumberByPlayer = new Map(shirtNumbers.players.map(player => [`${player.teamId}:${player.playerId}`, player.shirtNumber]));
@@ -59,10 +60,10 @@ const fantasyRosterSource = teamId => ({
 const officializeSquad = (teamId, payload) => {
   if (!payload) return null;
   const byId = new Map((payload.players || []).map(player => [player.id, player]));
-  const official = fantasyRoster.players.filter(player => player.teamId === teamId && player.status === "active");
+  const official = fantasyRoster.players.filter(player => player.teamId === teamId && player.status === "active" && !hasDeparted(teamId, player.playerId));
   const missing = official.filter(player => !player.playerId || !byId.has(player.playerId));
   if (missing.length) throw new Error(`${teamId}: profili Fantacalcio mancanti: ${missing.map(player => player.name).join(", ")}`);
-  return { ...payload, rosterSource: fantasyRosterSource(teamId), players: mergeVerifiedRoster(teamId, official.map(player => byId.get(player.playerId)), verifiedRosterSupplements) };
+  return { ...payload, rosterSource: fantasyRosterSource(teamId), players: applyOfficialTransfers(teamId, mergeVerifiedRoster(teamId, official.map(player => byId.get(player.playerId)), verifiedRosterSupplements)) };
 };
 const generatedSquads = new Map(teams.map(team => {
   const teamId = team.id;
@@ -409,6 +410,7 @@ const index = { schemaVersion: 1, season: "2026/27", previousSeason: "2025/26", 
 for (const team of builtTeams) {
   write(`data/teams/${team.id}.json`, team);
   const supplementalIds = new Set((verifiedRosterSupplements.teams?.[team.id]?.players || []).map(player => player.id));
+  for (const move of transferRegistry.transfers.filter(move => move.toTeamId === team.id)) supplementalIds.add(move.playerId);
   for (const player of team.squad.filter(player => supplementalIds.has(player.id))) {
     write(`data/players/${team.id}/${player.id}.json`, player);
   }

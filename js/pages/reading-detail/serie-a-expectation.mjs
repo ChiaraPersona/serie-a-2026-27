@@ -1,5 +1,5 @@
 // Editorial MD12 snapshot. No operational model inputs.
-import {matchNarrativeMarkup} from './match-narrative.mjs?v=20261213-joint-budget';
+import {matchNarrativeMarkup} from './match-narrative.mjs?v=20270101-narrative-problems-v1';
 const expectations = {
   "atalanta-inter-2026-27-md-12": {
     "date": "2026-11-22",

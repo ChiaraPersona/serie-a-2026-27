@@ -1,6 +1,5 @@
 import {esc,number,finite,missing} from './format.mjs?v=20261022-assets-v1';
 import {historyMarkup,selectHistoryRows} from './head-to-head.mjs?v=20261121-clean-reading-copy';
-import {tacticalMatchupsMarkup} from './tactical-matchups.mjs?v=20261231-recurring-weaknesses-v4';
 export function attackMarkup(channels){
  if(!channels)return missing('Ripartizione delle direzioni d’attacco non disponibile.');
  return `<div class="rd-channels">${[['left','Sinistra'],['central','Centro'],['right','Destra']].map(([key,label])=>`<div><span>${label}</span><i aria-hidden="true"><b style="width:${finite(channels[key])?Math.max(0,Math.min(100,channels[key])):0}%"></b></i><strong>${number(channels[key])}${finite(channels[key])?'%':''}</strong></div>`).join('')}</div>`;
@@ -59,7 +58,7 @@ function timeline(model,evidence,side){
 }
 export function installTacticsHistory(model,evidence,containers){
  const oldTactics=[...containers.tattica.childNodes],oldHistory=[...containers.storico.childNodes];
- const tactical=document.createElement('div');tactical.innerHTML=tacticsMarkup(model,evidence)+tacticalMatchupsMarkup(model,evidence);
+ const tactical=document.createElement('div');tactical.innerHTML=tacticsMarkup(model,evidence);
  containers.tattica.replaceChildren(tactical);
  const history=document.createElement('div');
  history.innerHTML=historyMarkup(evidence.historyRows||selectHistoryRows(model,evidence.analysis.history));

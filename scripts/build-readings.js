@@ -15,6 +15,8 @@ const cupOpponentsOutputFile = path.join(root, "data", "normalized", "coppa-oppo
 const teams = storageReadJson(path.join(root, "data", "teams", "index.json")).teams;
 const injuries = storageReadJson(path.join(root, "data", "sources", "fantacalcio-injuries-2026-27.json"));
 const odds = storageReadJson(path.join(root, "data", "normalized", "odds", "sisal", "serie-a.json"));
+const {validateExpectation}=require('./reading-expectation.cjs');
+const expectationTactics=storageReadJson(path.join(root,'data/generated/current-tactical-evidence-2026-27.json'));
 const allTeams = [...teams, ...cupOpponents.teams];
 const teamIdByName = new Map(allTeams.flatMap(team => [team.name, team.shortName, team.officialName].filter(Boolean).map(name => [name, team.id])));
 const cupMatches = cup.matches.filter(match => match.stage === "round-16").map(match => ({
@@ -66,6 +68,7 @@ for (const reading of readings) {
   }
   if (reading.prototype !== undefined && typeof reading.prototype !== "boolean") throw new Error(`Flag prototipo non valido: ${reading.id}`);
   if (!matchIds.has(reading.matchId)) throw new Error(`Partita non trovata per ${reading.id}: ${reading.matchId}`);
+  validateExpectation(reading,matchById.get(reading.matchId),matches,expectationTactics);
   if (!reading.sections || moduleIds.some(moduleId => !reading.sections[moduleId])) {
     throw new Error(`Sette sezioni obbligatorie non complete: ${reading.id}`);
   }

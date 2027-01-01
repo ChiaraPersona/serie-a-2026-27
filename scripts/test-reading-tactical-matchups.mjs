@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {buildTacticalMatchups,tacticalMatchupsMarkup,tacticalSample,currentTacticalRecords} from '../js/pages/reading-detail/tactical-matchups.mjs';
+import {buildTacticalMatchups,documentedProblemMarkup as tacticalMatchupsMarkup,tacticalSample,currentTacticalRecords} from '../js/pages/reading-detail/tactical-matchups.mjs';
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const fixtures=read('data/normalized/matches.json').filter(f=>f.competition==='serie-a'),styles=read('data/normalized/team-style-profiles.json'),teams=read('data/teams/index.json').teams;
 const make=f=>({competition:'serie-a',fixture:f,home:{id:f.homeTeam,name:teams.find(t=>t.id===f.homeTeam)?.name||f.homeTeam},away:{id:f.awayTeam,name:teams.find(t=>t.id===f.awayTeam)?.name||f.awayTeam}});
@@ -92,7 +92,7 @@ for(const f of cl.fixtures){
  const m={competition:'champions',fixture:f,home:side(f.homeTeam),away:side(f.awayTeam)},ev={analysis:{styles,matches:cl.fixtures},championsTactics:tactical,currentTactics};
  const data=buildTacticalMatchups(m,ev);
  assert.equal(data.directions.length,2);for(const d of data.directions)for(const h of d.hypotheses){assert(d.observations.some(o=>o.key===h.key));assert(h.opponentEvidenceIds.length);}
- assert(tacticalMatchupsMarkup(m,ev).includes('Problemi documentati'));
+ assert.equal(!!tacticalMatchupsMarkup(m,ev),data.directions.some(d=>d.observations.length>0));
  for(const d of data.directions)if(d.sample.to)assert(d.sample.to<f.date);
  champions++;
 }

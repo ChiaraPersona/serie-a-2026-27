@@ -1,8 +1,8 @@
 import {bookingsMarkup} from './bookings.mjs?v=20261201-coppa-clean-v7';
 import {createReadingView} from './view-model.mjs?v=20261022-assets-v1';
-import {mountReadingShell} from './shell.mjs?v=20261201-coppa-forecast-labels-v11';
+import {mountReadingShell} from './shell.mjs?v=20270101-narrative-problems-v1';
 import {selectHistoryRows} from './head-to-head.mjs?v=20261121-clean-reading-copy';
-import {recentFormMarkup} from './tactics-history.mjs?v=20261121-clean-reading-copy';
+import {recentFormMarkup} from './tactics-history.mjs?v=20270101-narrative-problems-v1';
 import {teamMatchHistoryMarkup} from '../../components/team-match-history.mjs?v=20261119-history-results-v6';
 import {publishedReadingForecasts} from './forecasts.mjs?v=20261201-coppa-forecast-labels-v2';
 

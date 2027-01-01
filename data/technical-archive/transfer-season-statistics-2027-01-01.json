@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2027-01-01",
+  "usage": "descriptive-only",
+  "scope": "Statistiche della stagione in corso prima del trasferimento; campionati su anno solare mantenuti come 2026. Nessun input previsionale viene ricalcolato.",
+  "players": [
+    {
+      "playerId": "paulos-johannes-abraham",
+      "primaryEntryId": "hammarby-allsvenskan-2026",
+      "entries": [
+        {
+          "id": "hammarby-allsvenskan-2026",
+          "teamId": "hammarby",
+          "team": "Hammarby",
+          "competitionId": "allsvenskan",
+          "competition": "Allsvenskan",
+          "season": "2026",
+          "country": "Svezia",
+          "through": "2026-11-29",
+          "totals": {
+            "appearances": 30,
+            "starts": 29,
+            "minutes": 2393,
+            "goals": 18,
+            "assists": 6,
+            "shots": 92,
+            "shotsOnTarget": 46,
+            "yellowCards": 1,
+            "redCards": 0,
+            "cards": 1,
+            "foulsCommitted": 38,
+            "foulsWon": 46,
+            "per90": {
+              "goals": 0.68,
+              "assists": 0.23,
+              "shots": 3.46,
+              "shotsOnTarget": 1.73,
+              "cards": 0.04,
+              "foulsCommitted": 1.43,
+              "foulsWon": 1.73
+            },
+            "perGame": {
+              "goals": 0.6,
+              "assists": 0.2,
+              "shots": 3.07,
+              "shotsOnTarget": 1.53,
+              "cards": 0.03,
+              "foulsCommitted": 1.27,
+              "foulsWon": 1.53
+            }
+          },
+          "sources": [
+            {
+              "provider": "FotMob",
+              "url": "https://www.fotmob.com/players/1136003/paulos-abraham",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "appearances",
+                "starts",
+                "minutes",
+                "goals",
+                "assists",
+                "shots",
+                "yellowCards",
+                "redCards"
+              ]
+            },
+            {
+              "provider": "FootyMetrics",
+              "url": "https://www.footymetrics.com/players/31014/paulos-abraham",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "shotsOnTarget",
+                "foulsCommitted",
+                "foulsWon"
+              ]
+            }
+          ],
+          "reconciliation": {
+            "minutes": {
+              "selected": 2393,
+              "provider": "FotMob",
+              "alternative": 2394,
+              "alternativeProvider": "FootyMetrics",
+              "policy": "Usare il minutaggio del riepilogo principale senza medie tra rilevazioni."
+            },
+            "assists": {
+              "selected": 6,
+              "alternative": 7,
+              "alternativeProvider": "FootyStats/UFI",
+              "policy": "FotMob e FootyMetrics concordano su 6; le definizioni alternative non vengono sommate."
+            },
+            "shots": {
+              "selected": 92,
+              "shotsOnTarget": 46,
+              "policy": "Totali espliciti FootyMetrics, tiri confermati FotMob. Non ricostruire totali da medie arrotondate."
+            }
+          },
+          "coverage": "Campionato completo; coppe e nazionale escluse."
+        }
+      ]
+    },
+    {
+      "playerId": "andre-luiz-santos-dias",
+      "primaryEntryId": "corinthians-brasileirao-2026",
+      "entries": [
+        {
+          "id": "corinthians-brasileirao-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "brasileirao-serie-a",
+          "competition": "Brasileirão Série A",
+          "season": "2026",
+          "country": "Brasile",
+          "through": "2026-12-02",
+          "totals": {
+            "appearances": 26,
+            "starts": 18,
+            "minutes": 1607,
+            "goals": 4,
+            "assists": 2,
+            "shots": 19,
+            "shotsOnTarget": 6,
+            "yellowCards": 2,
+            "redCards": 2,
+            "cards": 4,
+            "foulsCommitted": 29,
+            "foulsWon": 23,
+            "per90": {
+              "goals": 0.22,
+              "assists": 0.11,
+              "shots": 1.06,
+              "shotsOnTarget": 0.34,
+              "cards": 0.22,
+              "foulsCommitted": 1.62,
+              "foulsWon": 1.29
+            },
+            "perGame": {
+              "goals": 0.15,
+              "assists": 0.08,
+              "shots": 0.73,
+              "shotsOnTarget": 0.23,
+              "cards": 0.15,
+              "foulsCommitted": 1.12,
+              "foulsWon": 0.88
+            }
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "appearances",
+                "starts",
+                "minutes",
+                "goals",
+                "assists",
+                "shots",
+                "shotsOnTarget",
+                "yellowCards",
+                "redCards",
+                "foulsCommitted",
+                "foulsWon"
+              ]
+            },
+            {
+              "provider": "CBF",
+              "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/694372",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "goals",
+                "yellowCards",
+                "redCards"
+              ],
+              "note": "Le 31 partite in elenco non sono adottate come presenze: comprendono gare senza ingresso."
+            }
+          ],
+          "reconciliation": {
+            "minutes": {
+              "selected": 1607,
+              "provider": "Placar",
+              "alternatives": {
+                "Minutelab": 1580,
+                "BDFutbol": 1582,
+                "Driblou": 1592
+              },
+              "policy": "Un unico riepilogo completo per tiri, SOT, impiego e falli; nessuna media tra provider. FotMob fermo ad aprile non adottato per il totale stagionale."
+            }
+          },
+          "coverage": "Campionato nazionale; Paulista, coppe e nazionale escluse. Cartellini: gialli più rossi riportati; scomposizione dei rossi non disponibile."
+        },
+        {
+          "id": "corinthians-paulista-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "paulista",
+          "competition": "Campeonato Paulista",
+          "season": "2026",
+          "country": "Brasile",
+          "totals": {
+            "appearances": 8,
+            "starts": 8,
+            "minutes": 705,
+            "goals": 2,
+            "assists": 0,
+            "shots": 10,
+            "shotsOnTarget": 5,
+            "yellowCards": 3,
+            "redCards": null,
+            "cards": null,
+            "foulsCommitted": 16,
+            "foulsWon": 10,
+            "per90": {
+              "goals": 0.26,
+              "assists": 0,
+              "shots": 1.28,
+              "shotsOnTarget": 0.64,
+              "cards": null,
+              "foulsCommitted": 2.04,
+              "foulsWon": 1.28
+            },
+            "perGame": {
+              "goals": 0.25,
+              "assists": 0,
+              "shots": 1.25,
+              "shotsOnTarget": 0.63,
+              "cards": null,
+              "foulsCommitted": 2,
+              "foulsWon": 1.25
+            }
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Campionato statale, separato dal Brasileirão."
+        },
+        {
+          "id": "corinthians-libertadores-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "libertadores",
+          "competition": "Copa Libertadores",
+          "season": "2026",
+          "country": "Sudamerica",
+          "totals": {
+            "appearances": 6,
+            "starts": 5,
+            "minutes": 419,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "yellowCards": 1,
+            "redCards": null,
+            "cards": null,
+            "foulsCommitted": 6,
+            "foulsWon": 8,
+            "per90": {
+              "goals": 0,
+              "assists": 0,
+              "shots": 0.43,
+              "shotsOnTarget": 0.21,
+              "cards": null,
+              "foulsCommitted": 1.29,
+              "foulsWon": 1.72
+            },
+            "perGame": {
+              "goals": 0,
+              "assists": 0,
+              "shots": 0.33,
+              "shotsOnTarget": 0.17,
+              "cards": null,
+              "foulsCommitted": 1,
+              "foulsWon": 1.33
+            }
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Coppa internazionale separata."
+        },
+        {
+          "id": "corinthians-copa-brasil-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "copa-do-brasil",
+          "competition": "Copa do Brasil",
+          "season": "2026",
+          "country": "Brasile",
+          "totals": {
+            "appearances": 3,
+            "starts": 3,
+            "minutes": 181,
+            "goals": 0,
+            "assists": 0,
+            "shots": null,
+            "shotsOnTarget": null,
+            "cards": null,
+            "foulsCommitted": 3,
+            "foulsWon": 2,
+            "per90": {
+              "goals": 0,
+              "assists": 0,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": 1.49,
+              "foulsWon": 0.99
+            },
+            "perGame": {
+              "goals": 0,
+              "assists": 0,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": 1,
+              "foulsWon": 0.67
+            }
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Coppa nazionale separata. Tiri e SOT non riportati, non assunti zero."
+        },
+        {
+          "id": "corinthians-supercopa-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "supercopa-do-brasil",
+          "competition": "Supercopa do Brasil",
+          "season": "2026",
+          "country": "Brasile",
+          "totals": {
+            "appearances": 1,
+            "starts": 1,
+            "minutes": 76,
+            "goals": 0,
+            "assists": null,
+            "shots": null,
+            "shotsOnTarget": null,
+            "cards": null,
+            "foulsCommitted": null,
+            "foulsWon": null,
+            "per90": {
+              "goals": 0,
+              "assists": null,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            },
+            "perGame": {
+              "goals": 0,
+              "assists": null,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            }
+          },
+          "sources": [
+            {
+              "provider": "Minutelab",
+              "url": "https://minutelab.com.br/jogadores/andre-luiz-santos-dias-f80d39",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Supercoppa separata; metriche non disponibili N/D."
+        }
+      ]
+    },
+    {
+      "playerId": "lorenzo-lucca",
+      "primaryEntryId": "napoli-serie-a-2026-27",
+      "entries": [
+        {
+          "id": "napoli-serie-a-2026-27",
+          "teamId": "napoli",
+          "team": "Napoli",
+          "competitionId": "serie-a",
+          "competition": "Serie A",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-12-20",
+          "totals": {
+            "appearances": 12,
+            "starts": 2,
+            "minutes": 329,
+            "goals": 0,
+            "assists": 0,
+            "shots": 14,
+            "shotsOnTarget": 5,
+            "foulsCommitted": 9,
+            "foulsWon": 5,
+            "cards": 0,
+            "per90": {
+              "goals": 0,
+              "assists": 0,
+              "shots": 3.83,
+              "shotsOnTarget": 1.37,
+              "cards": 0,
+              "foulsCommitted": 2.46,
+              "foulsWon": 1.37
+            },
+            "perGame": {
+              "goals": 0,
+              "assists": 0,
+              "shots": 1.17,
+              "shotsOnTarget": 0.42,
+              "cards": 0,
+              "foulsCommitted": 0.75,
+              "foulsWon": 0.42
+            }
+          },
+          "coverage": "Solo campionato con il Napoli prima del trasferimento; dati aggregati dai referti canonici.",
+          "matchIds": [
+            "genoa-napoli-2026-27-md-01",
+            "napoli-como-2026-27-md-02",
+            "inter-napoli-2026-27-md-03",
+            "napoli-bologna-2026-27-md-04",
+            "fiorentina-napoli-2026-27-md-05",
+            "napoli-frosinone-2026-27-md-06",
+            "venezia-napoli-2026-27-md-07",
+            "monza-napoli-2026-27-md-09",
+            "juventus-napoli-2026-27-md-10",
+            "napoli-lazio-2026-27-md-11",
+            "sassuolo-napoli-2026-27-md-13",
+            "napoli-lecce-2026-27-md-14"
+          ],
+          "sources": [
+            {
+              "matchId": "genoa-napoli-2026-27-md-01",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/8-22-2026-gen-vs-nap-112084",
+              "retrievedAt": "2026-09-27"
+            },
+            {
+              "matchId": "napoli-como-2026-27-md-02",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/8-30-2026-nap-vs-com-112088",
+              "retrievedAt": "2026-09-27"
+            },
+            {
+              "matchId": "inter-napoli-2026-27-md-03",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/9-5-2026-int-vs-nap-112098",
+              "retrievedAt": "2026-09-27"
+            },
+            {
+              "matchId": "napoli-bologna-2026-27-md-04",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/9-13-2026-nap-vs-bol-112107",
+              "retrievedAt": "2026-09-27"
+            },
+            {
+              "matchId": "fiorentina-napoli-2026-27-md-05",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/9-20-2026-fio-vs-nap-112118",
+              "retrievedAt": "2026-09-27"
+            },
+            {
+              "matchId": "napoli-frosinone-2026-27-md-06",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/10-10-2026-nap-vs-fro-112127",
+              "retrievedAt": "2026-10-11"
+            },
+            {
+              "matchId": "venezia-napoli-2026-27-md-07",
+              "file": "data/normalized/matches.json",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "url": "https://www.statmuse.com/fc/match/-112144",
+              "retrievedAt": "2026-10-18"
+            },
+            {
+              "matchId": "monza-napoli-2026-27-md-09",
+              "file": "data/normalized/matches.json",
+              "url": "https://www.statmuse.com/fc/match/-112166",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "retrievedAt": "2026-10-29"
+            },
+            {
+              "matchId": "juventus-napoli-2026-27-md-10",
+              "file": "data/normalized/matches.json",
+              "url": "https://www.statmuse.com/fc/match/-112167",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "retrievedAt": "2026-11-02"
+            },
+            {
+              "matchId": "napoli-lazio-2026-27-md-11",
+              "file": "data/normalized/matches.json",
+              "url": "https://www.statmuse.com/fc/match/-112177",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "retrievedAt": "2026-11-08"
+            },
+            {
+              "matchId": "sassuolo-napoli-2026-27-md-13",
+              "file": "data/normalized/matches.json",
+              "url": "https://www.statmuse.com/fc/match/-112202",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "retrievedAt": "2026-11-30"
+            },
+            {
+              "matchId": "napoli-lecce-2026-27-md-14",
+              "file": "data/normalized/matches.json",
+              "url": "https://www.statmuse.com/fc/match/-112208",
+              "provider": "StatMuse",
+              "sourceType": "match-report-stats",
+              "retrievedAt": "2026-12-05"
+            }
+          ]
+        }
+      ],
+      "canonicalMatchAggregation": {
+        "file": "data/normalized/matches.json",
+        "teamId": "napoli",
+        "competition": "serie-a",
+        "season": "2026-27",
+        "cutoff": "2027-01-01",
+        "note": "Aggregare solo presenze con playerId canonico e gare concluse; mantenere gli ID dei referti e le relative coperture."
+      }
+    },
+    {
+      "playerId": "federico-cassa",
+      "primaryEntryId": "catanzaro-serie-b-2026-27",
+      "entries": [
+        {
+          "id": "catanzaro-serie-b-2026-27",
+          "teamId": "catanzaro",
+          "team": "Catanzaro",
+          "competitionId": "serie-b",
+          "competition": "Serie B",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-12-27",
+          "totals": {
+            "appearances": 0,
+            "starts": 0,
+            "minutes": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "cards": null,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "per90": {
+              "goals": null,
+              "assists": null,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            },
+            "perGame": {
+              "goals": null,
+              "assists": null,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            }
+          },
+          "sources": [
+            {
+              "provider": "Corriere dello Sport",
+              "url": "https://www.corrieredellosport.it/giocatore/calcio/federico-cassa/617164",
+              "retrievedAt": "2027-01-01"
+            },
+            {
+              "provider": "Calcio Catanzaro",
+              "url": "https://www.calciocatanzaro.it/2026/12/28/catanzaro-cassa-saluta-risolto-in-anticipo-il-prestito-dal-bologna/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Zero presenze e zero minuti verificati al Catanzaro. Nessun valore per 90 minuti calcolabile. Giocatore trasferito fuori Serie A, mantenuto solo nell'archivio."
+        }
+      ]
+    },
+    {
+      "playerId": "simone-panada",
+      "primaryEntryId": "venezia-serie-a-2026-27",
+      "entries": [
+        {
+          "id": "venezia-serie-a-2026-27",
+          "teamId": "venezia",
+          "team": "Venezia",
+          "competitionId": "serie-a",
+          "competition": "Serie A",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-12-20",
+          "totals": {
+            "appearances": 0,
+            "starts": 0,
+            "minutes": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "cards": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "per90": {
+              "goals": null,
+              "assists": null,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            },
+            "perGame": {
+              "goals": null,
+              "assists": null,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            }
+          },
+          "sources": [
+            {
+              "provider": "Venezia FC",
+              "url": "https://www.veneziafc.it/news/index",
+              "retrievedAt": "2027-01-01"
+            },
+            {
+              "provider": "Wikipedia - riscontro",
+              "url": "https://it.wikipedia.org/wiki/Venezia_Football_Club_2026-2027",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Nessuna presenza di campionato; le due presenze sono in Coppa Italia."
+        },
+        {
+          "id": "venezia-coppa-italia-2026-27",
+          "teamId": "venezia",
+          "team": "Venezia",
+          "competitionId": "coppa-italia",
+          "competition": "Coppa Italia",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-09-02",
+          "totals": {
+            "appearances": 2,
+            "starts": 0,
+            "minutes": 39,
+            "goals": 0,
+            "assists": 0,
+            "shots": null,
+            "shotsOnTarget": null,
+            "cards": null,
+            "foulsCommitted": null,
+            "foulsWon": null,
+            "per90": {
+              "goals": 0,
+              "assists": 0,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            },
+            "perGame": {
+              "goals": 0,
+              "assists": 0,
+              "shots": null,
+              "shotsOnTarget": null,
+              "cards": null,
+              "foulsCommitted": null,
+              "foulsWon": null
+            }
+          },
+          "sources": [
+            {
+              "provider": "Zerozero",
+              "url": "https://www.zerozero.pt/jogador/simone-panada/716692?epoca_id=156",
+              "retrievedAt": "2027-01-01"
+            },
+            {
+              "provider": "Gioscore",
+              "url": "https://gioscore.com/football/player/simone-panada/24837946",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "reconciliation": {
+            "minutes": {
+              "selected": 39,
+              "alternatives": {
+                "FBref/Betimate": 40
+              },
+              "policy": "39 minuti nel riepilogo concorde Zerozero/Gioscore. Nessuna media."
+            }
+          },
+          "coverage": "Coppa Italia separata dal campionato; metriche non verificate N/D. Fuori dalle rose attuali di Serie A."
+        }
+      ]
+    }
+  ]
+}

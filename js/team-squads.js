@@ -11,6 +11,7 @@
   const {imageSource}=await import(`${base}js/core/image-source.mjs?v=20261022-assets-v1`);
   const {teamMatchHistoryMarkup}=await import(`${base}js/components/team-match-history.mjs?v=20261105`);
   const {loadXgotStatistics,xgotTeamMarkup}=await import(`${base}js/components/xgot-statistics.mjs?v=20261106-xgot`);
+  const {transferSeasonTotals}=await import(`${base}js/components/transfer-season-statistics.mjs?v=20270101`);
   let numbering,officialNumbers,probableNumbers;
   const numberFor=(team,lineup,name)=>{
     const date=lineup.status==='official'?numberingMatches.find(m=>m.id===lineup.matchId)?.date:lineup.source?.retrievedAt;
@@ -224,10 +225,11 @@
     };
     return new Map(team.squad.map(player => {
       const previous = seasonTotals(player);
-      const current = currentByPlayer.get(player.id) || null;
+      const current = currentByPlayer.get(player.id) || transferSeasonTotals(player) || null;
       const currentPlayed = current?.appearances || 0;
       const minutes = addCovered(previous.minutes, current?.minutes, currentPlayed);
       const totals = {
+        ...(current?.sampleLabel ? { sampleLabel: `${current.sampleLabel} · storico 2025/26 ${previous.appearances == null ? 'N/D' : 'incluso'}` } : {}),
         appearances: addCovered(previous.appearances, current?.appearances, 0),
         minutes,
         goals: addCovered(previous.goals, current?.goals, currentPlayed),
@@ -243,13 +245,16 @@
     }));
   }
 
-  const periodDescription = period => period === "2026/27" ? "Serie A 2026/27 · partite concluse con questa squadra. I dati non disponibili restano N/D." : period === "2025/26" ? "Stagione 2025/26 dei calciatori della rosa attuale, anche con altri club e nelle competizioni disponibili." : "Totali 2025/26 + Serie A 2026/27. Il periodo storico può includere altri club e competizioni.";
+  const periodDescription = period => period === "2026/27" ? "Stagione attuale: Serie A 2026/27; per i nuovi acquisti è indicato il campionato precedente, anche estero nel 2026. I dati non disponibili restano N/D." : period === "2025/26" ? "Stagione 2025/26 dei calciatori della rosa attuale, anche con altri club e nelle competizioni disponibili." : "Totali 2025/26 + Serie A 2026/27. Il periodo storico può includere altri club e competizioni.";
   const periodControl = (id, period = "2026/27") => `<label class="team-period-control" for="${id}">Periodo statistico<select id="${id}" data-team-period>${["2026/27", "2025/26", "combined"].map(key => `<option value="${key}"${key === period ? " selected" : ""}>${key === "combined" ? "2025/26 + 2026/27" : key}</option>`).join("")}</select></label>`;
   function squadStatsForPeriod(team, matches, period, combined) {
     if (period === "combined") return combined;
     const current = period === "2026/27" ? new Map(currentSquadLeaderboardRows(team, matches).map(row => [row.player.id, {...row.totals, per90:row.per90}])) : null;
     return new Map(team.squad.map(player => {
-      if (current) return [player.id, current.get(player.id) || player.currentSeasonStatistics?.totals || {}];
+      if (current) {
+        const currentTeamStats = current.get(player.id);
+        return [player.id, currentTeamStats || transferSeasonTotals(player) || player.currentSeasonStatistics?.totals || {}];
+      }
       const previous = seasonTotals(player);
       return [player.id, {...previous, cards: cards(previous), per90: previous.per90 || {}}];
     }));
@@ -294,6 +299,7 @@
 
   function compactSquadTable(players, statsByPlayer, sorting = {}) {
     players = players.filter(player => {
+      if (player.transfer) return true;
       const stats = statsByPlayer.get(player.id);
       return stats && ["appearances", "minutes", "goals", "assists", "shots", "shotsOnTarget", "cards", "foulsCommitted", "foulsWon"].some(key => typeof stats[key] === "number" && Number.isFinite(stats[key]));
     });
@@ -302,7 +308,7 @@
     const sortHeader = (label, key, description) => `<th scope="col" aria-sort="${sorting.key === key ? (sorting.direction === 1 ? "ascending" : "descending") : "none"}"><button type="button" class="roster-sort" data-roster-sort="${key}" aria-label="Ordina per ${description}">${label}<span aria-hidden="true">${sorting.key === key ? (sorting.direction === 1 ? " ↑" : " ↓") : ""}</span></button></th>`;
     return `<div class="table-wrap squad-table-wrap" role="region" aria-label="Statistiche calciatori: totali e valori per 90 minuti; scorri per vedere tutte le colonne" tabindex="0"><table class="squad-table squad-table--compact"><colgroup><col class="squad-col-player"><col class="squad-col-played"><col class="squad-col-minutes">${columns.map(() => '<col class="squad-col-stat"><col class="squad-col-stat">').join("")}</colgroup><thead><tr><th scope="col" rowspan="2">Calciatore</th><th scope="colgroup" colspan="2">Presenze</th>${columns.map(([label]) => `<th scope="colgroup" colspan="2">${label}</th>`).join("")}</tr><tr>${sortHeader("PG", "appearances", "presenze")}${sortHeader("Min", "minutes", "minuti")}${columns.map(([label, key]) => sortHeader("Tot.", key, label + " totali") + sortHeader("/90", key + "Per90", label + " per 90 minuti")).join("")}</tr></thead><tbody>${players.map(player => {
       const entry = statsByPlayer.get(player.id) || {};
-      return `<tr data-player-id="${esc(player.id)}"><td><span class="player-label"><strong>${esc(player.name)}</strong><small class="roster-player-role">${value(displayRole(player))}</small></span></td><td>${value(entry.appearances)}</td><td>${value(entry.minutes)}</td>${columns.map(([, key]) => `<td>${value(key === "cards" ? entry.cards ?? cards(entry) : entry[key])}</td><td>${value(entry.per90?.[key])}</td>`).join("")}</tr>`;
+      return `<tr data-player-id="${esc(player.id)}"><td><span class="player-label"><strong>${esc(player.name)}</strong><small class="roster-player-role">${value(displayRole(player))}</small>${entry.sampleLabel ? `<small class="roster-player-role" data-transfer-statistics-scope>${esc(entry.sampleLabel)}</small>` : ""}</span></td><td>${value(entry.appearances)}</td><td>${value(entry.minutes)}</td>${columns.map(([, key]) => `<td>${value(key === "cards" ? entry.cards ?? cards(entry) : entry[key])}</td><td>${value(entry.per90?.[key])}</td>`).join("")}</tr>`;
     }).join("")}</tbody></table></div><p class="roster-scroll-hint">Scorri per vedere tutte le statistiche</p>`;
   }
 
@@ -328,7 +334,7 @@
     const entry = player => statsByPlayer.get(player.id) || (dashboardLayout ? {} : seasonTotals(player));
     if (dashboardLayout) {
       const comparisonMetrics = [["Partite giocate", "appearances", false], ...metrics];
-      const card = player => `<article><div class="player-comparison-details"><h3>${esc(player.name)}</h3><p>${esc(team.name)} · ${esc(player.role || displayRole(player))}</p></div></article>`;
+      const card = player => `<article><div class="player-comparison-details"><h3>${esc(player.name)}</h3><p>${esc(entry(player).sampleLabel || team.name)} · ${esc(player.role || displayRole(player))}</p></div></article>`;
       return `<div class="player-comparator-head">${chosen.map(card).join('<span class="comparison-vs">VS</span>')}</div><div class="comparison-bars">${comparisonMetrics.map(([label,key,hasPer90]) => {
         const values = chosen.map(player => { const stats = entry(player); return mode === "per90" && hasPer90 ? stats.per90?.[key] : key === "cards" ? stats.cards ?? cards(stats) : stats[key]; });
         const max = Math.max(0, ...values.filter(number => typeof number === "number" && Number.isFinite(number)));

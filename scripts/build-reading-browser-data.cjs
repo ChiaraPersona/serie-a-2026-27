@@ -8,6 +8,7 @@ const {isArchived}=require('./retire-finished-readings.cjs');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const write=(f,data)=>{const file=path.join(root,'data/generated/readings',f),text=JSON.stringify(data)+'\n';fs.mkdirSync(path.dirname(file),{recursive:true});if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==text)fs.writeFileSync(file,text);};
 const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>k in o).map(k=>[k,o[k]]));
+const publicReading=({internalExpectationEvidence,...reading})=>reading;
 function build({matchday=null,refreshArchived=false,fixtureIds=null}={}){
  const teamHistory=require('./build-serie-a-team-history.cjs').build();
  const matches=read('data/normalized/matches.json').filter(m=>m.competition==='serie-a'),teams=read('data/normalized/teams.json');
@@ -18,6 +19,11 @@ function build({matchday=null,refreshArchived=false,fixtureIds=null}={}){
  const technical=fs.existsSync(path.join(root,technicalFile))?read(technicalFile):null;
  if(spatial&&!technical)throw Error('Contesto tecnico mancante: eseguire scripts/build-serie-a-technical-context.cjs prima delle proiezioni Lettura.');
  const readings=read('data/normalized/readings.json'),predictions=read('data/normalized/predictions.json'),directory=read('data/teams/index.json');
+ const {validateExpectation}=require('./reading-expectation.cjs'),expectationTactics=read('data/generated/current-tactical-evidence-2026-27.json');
+ for(const reading of readings.filter(r=>r.matchExpectation)){
+  const fixture=matches.find(m=>m.id===reading.matchId);
+  if(fixture&&(matchday===null||fixture.matchday===matchday)&&(!fixtureIds||fixtureIds.includes(fixture.id)))validateExpectation(reading,fixture,matches,expectationTactics);
+ }
  const duelSquads=new Map(teams.map(t=>[t.id,read(`data/generated/team-pages/${t.id}-squad.json`)]));
  const objectives=read('data/team-objectives.json'),styles=read('data/normalized/team-style-profiles.json'),h2h=read('data/generated/head-to-head/first-leg-2026-27.json'),referees=read('data/generated/reading-referee-profiles-2025-26.json');
  write('index.json',{teams:teams.map(t=>pick(t,['id','name','shortName','logo','colors'])),matches:matches.map(m=>pick(m,['id','competition','homeTeam','awayTeam','matchday','date','matchdayDate','dateStatus','kickoff','status','score'])),fixtureIds:matches.filter(m=>!isArchived(m,matches)).map(m=>m.id)});
@@ -34,7 +40,7 @@ function build({matchday=null,refreshArchived=false,fixtureIds=null}={}){
   const previousFile=`data/generated/readings/matches/${id}.json`;
   if(!refreshArchived&&matchday===null&&match.status==='finished'&&fs.existsSync(path.join(root,previousFile))&&fs.existsSync(path.join(root,`data/generated/readings/catalogs/${id}.json`))){
    const officialFixtures=artifact('data/sources/official-lineups-2026-27.json')?.fixtures.filter(f=>f.matchId===id);
-   if(canReuse({previous:read(previousFile),match,readings:readings.filter(r=>r.matchId===id),predictions:predictions.predictions.filter(p=>p.matchId===id),forecastDataset,officialFixtures})){
+   if(canReuse({previous:read(previousFile),match,readings:readings.filter(r=>r.matchId===id).map(publicReading),predictions:predictions.predictions.filter(p=>p.matchId===id),forecastDataset,officialFixtures})){
     const previous=read(previousFile);
     previous.artifacts['data/generated/serie-a-team-history.json']={...teamHistory,teams:Object.fromEntries(ids.map(teamId=>[teamId,(teamHistory.teams[teamId]||[]).filter(row=>!match.date||row.date.slice(0,10)<match.date.slice(0,10)).slice(0,10)]))};
     write(`matches/${id}.json`,previous);reused++;continue;
@@ -65,7 +71,7 @@ function build({matchday=null,refreshArchived=false,fixtureIds=null}={}){
   add('data/normalized/card-settlement-records.json',d=>({...d,records:d.records.filter(r=>r.matchId===id||r.fixtureId===id||r.key?.includes(id))}));
   if(day===6&&source)artifacts['data/normalized/schedina-md06.json']={matchday:day,marketCatalog:{matches:(catalog?.matches||[]).filter(m=>m.matchId===id)}};
   const history=historyMatches.filter(m=>m.id===id||m.status==='finished'&&m.score&&m.date<match.date&&ids.some(t=>m.homeTeam===t||m.awayTeam===t));
-  write(`matches/${id}.json`,{teams,matches:history,readings:readings.filter(r=>r.matchId===id),objectiveProfiles:objectives,teamDirectory:{...directory,officialLineups:Object.fromEntries(Object.entries(directory.officialLineups||{}).filter(([key])=>key.startsWith(id+':')))},teamStyleProfiles:{...styles,profiles:styles.profiles.filter(p=>ids.includes(p.teamId))},predictionDataset:{predictions:predictions.predictions.filter(p=>p.matchId===id).map(p=>withReadingDuels(p,duelSquads))},headToHeadData:{fixtures:h2h.fixtures.filter(f=>f.fixtureId===id||[f.homeTeamId,f.awayTeamId].sort().join('|')===ids.slice().sort().join('|'))},refereeProfiles:{...referees,profiles:referees.profiles.filter(p=>p.refereeSlug===match.refereeAssignment?.referee?.slug)},forecastDataset,finishedIds,artifacts});
+  write(`matches/${id}.json`,{teams,matches:history,readings:readings.filter(r=>r.matchId===id).map(publicReading),objectiveProfiles:objectives,teamDirectory:{...directory,officialLineups:Object.fromEntries(Object.entries(directory.officialLineups||{}).filter(([key])=>key.startsWith(id+':')))},teamStyleProfiles:{...styles,profiles:styles.profiles.filter(p=>ids.includes(p.teamId))},predictionDataset:{predictions:predictions.predictions.filter(p=>p.matchId===id).map(p=>withReadingDuels(p,duelSquads))},headToHeadData:{fixtures:h2h.fixtures.filter(f=>f.fixtureId===id||[f.homeTeamId,f.awayTeamId].sort().join('|')===ids.slice().sort().join('|'))},refereeProfiles:{...referees,profiles:referees.profiles.filter(p=>p.refereeSlug===match.refereeAssignment?.referee?.slug)},forecastDataset,finishedIds,artifacts});
  }
  require('./build-reading-shared-data.cjs').build();
  if(matchday===null)require('./build-coppa-readings.cjs').build();

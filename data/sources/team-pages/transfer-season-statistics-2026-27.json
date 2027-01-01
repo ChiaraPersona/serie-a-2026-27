@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2027-01-01",
+  "usage": "descriptive-only",
+  "scope": "Statistiche della stagione in corso prima del trasferimento; campionati su anno solare mantenuti come 2026. Nessun input previsionale viene ricalcolato.",
+  "players": [
+    {
+      "playerId": "paulos-johannes-abraham",
+      "primaryEntryId": "hammarby-allsvenskan-2026",
+      "entries": [
+        {
+          "id": "hammarby-allsvenskan-2026",
+          "teamId": "hammarby",
+          "team": "Hammarby",
+          "competitionId": "allsvenskan",
+          "competition": "Allsvenskan",
+          "season": "2026",
+          "country": "Svezia",
+          "through": "2026-11-29",
+          "totals": {
+            "appearances": 30,
+            "starts": 29,
+            "minutes": 2393,
+            "goals": 18,
+            "assists": 6,
+            "shots": 92,
+            "shotsOnTarget": 46,
+            "yellowCards": 1,
+            "redCards": 0,
+            "cards": 1,
+            "foulsCommitted": 38,
+            "foulsWon": 46
+          },
+          "sources": [
+            {
+              "provider": "FotMob",
+              "url": "https://www.fotmob.com/players/1136003/paulos-abraham",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "appearances",
+                "starts",
+                "minutes",
+                "goals",
+                "assists",
+                "shots",
+                "yellowCards",
+                "redCards"
+              ]
+            },
+            {
+              "provider": "FootyMetrics",
+              "url": "https://www.footymetrics.com/players/31014/paulos-abraham",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "shotsOnTarget",
+                "foulsCommitted",
+                "foulsWon"
+              ]
+            }
+          ],
+          "reconciliation": {
+            "minutes": {
+              "selected": 2393,
+              "provider": "FotMob",
+              "alternative": 2394,
+              "alternativeProvider": "FootyMetrics",
+              "policy": "Usare il minutaggio del riepilogo principale senza medie tra rilevazioni."
+            },
+            "assists": {
+              "selected": 6,
+              "alternative": 7,
+              "alternativeProvider": "FootyStats/UFI",
+              "policy": "FotMob e FootyMetrics concordano su 6; le definizioni alternative non vengono sommate."
+            },
+            "shots": {
+              "selected": 92,
+              "shotsOnTarget": 46,
+              "policy": "Totali espliciti FootyMetrics, tiri confermati FotMob. Non ricostruire totali da medie arrotondate."
+            }
+          },
+          "coverage": "Campionato completo; coppe e nazionale escluse."
+        }
+      ]
+    },
+    {
+      "playerId": "andre-luiz-santos-dias",
+      "primaryEntryId": "corinthians-brasileirao-2026",
+      "entries": [
+        {
+          "id": "corinthians-brasileirao-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "brasileirao-serie-a",
+          "competition": "Brasileirão Série A",
+          "season": "2026",
+          "country": "Brasile",
+          "through": "2026-12-02",
+          "totals": {
+            "appearances": 26,
+            "starts": 18,
+            "minutes": 1607,
+            "goals": 4,
+            "assists": 2,
+            "shots": 19,
+            "shotsOnTarget": 6,
+            "yellowCards": 2,
+            "redCards": 2,
+            "cards": 4,
+            "foulsCommitted": 29,
+            "foulsWon": 23
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "appearances",
+                "starts",
+                "minutes",
+                "goals",
+                "assists",
+                "shots",
+                "shotsOnTarget",
+                "yellowCards",
+                "redCards",
+                "foulsCommitted",
+                "foulsWon"
+              ]
+            },
+            {
+              "provider": "CBF",
+              "url": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/694372",
+              "retrievedAt": "2027-01-01",
+              "fields": [
+                "goals",
+                "yellowCards",
+                "redCards"
+              ],
+              "note": "Le 31 partite in elenco non sono adottate come presenze: comprendono gare senza ingresso."
+            }
+          ],
+          "reconciliation": {
+            "minutes": {
+              "selected": 1607,
+              "provider": "Placar",
+              "alternatives": {
+                "Minutelab": 1580,
+                "BDFutbol": 1582,
+                "Driblou": 1592
+              },
+              "policy": "Un unico riepilogo completo per tiri, SOT, impiego e falli; nessuna media tra provider. FotMob fermo ad aprile non adottato per il totale stagionale."
+            }
+          },
+          "coverage": "Campionato nazionale; Paulista, coppe e nazionale escluse. Cartellini: gialli più rossi riportati; scomposizione dei rossi non disponibile."
+        },
+        {
+          "id": "corinthians-paulista-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "paulista",
+          "competition": "Campeonato Paulista",
+          "season": "2026",
+          "country": "Brasile",
+          "totals": {
+            "appearances": 8,
+            "starts": 8,
+            "minutes": 705,
+            "goals": 2,
+            "assists": 0,
+            "shots": 10,
+            "shotsOnTarget": 5,
+            "yellowCards": 3,
+            "redCards": null,
+            "cards": null,
+            "foulsCommitted": 16,
+            "foulsWon": 10
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Campionato statale, separato dal Brasileirão."
+        },
+        {
+          "id": "corinthians-libertadores-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "libertadores",
+          "competition": "Copa Libertadores",
+          "season": "2026",
+          "country": "Sudamerica",
+          "totals": {
+            "appearances": 6,
+            "starts": 5,
+            "minutes": 419,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "yellowCards": 1,
+            "redCards": null,
+            "cards": null,
+            "foulsCommitted": 6,
+            "foulsWon": 8
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Coppa internazionale separata."
+        },
+        {
+          "id": "corinthians-copa-brasil-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "copa-do-brasil",
+          "competition": "Copa do Brasil",
+          "season": "2026",
+          "country": "Brasile",
+          "totals": {
+            "appearances": 3,
+            "starts": 3,
+            "minutes": 181,
+            "goals": 0,
+            "assists": 0,
+            "shots": null,
+            "shotsOnTarget": null,
+            "cards": null,
+            "foulsCommitted": 3,
+            "foulsWon": 2
+          },
+          "sources": [
+            {
+              "provider": "Placar",
+              "url": "https://placar.com.br/jogador/andre/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Coppa nazionale separata. Tiri e SOT non riportati, non assunti zero."
+        },
+        {
+          "id": "corinthians-supercopa-2026",
+          "teamId": "corinthians",
+          "team": "Corinthians",
+          "competitionId": "supercopa-do-brasil",
+          "competition": "Supercopa do Brasil",
+          "season": "2026",
+          "country": "Brasile",
+          "totals": {
+            "appearances": 1,
+            "starts": 1,
+            "minutes": 76,
+            "goals": 0,
+            "assists": null,
+            "shots": null,
+            "shotsOnTarget": null,
+            "cards": null,
+            "foulsCommitted": null,
+            "foulsWon": null
+          },
+          "sources": [
+            {
+              "provider": "Minutelab",
+              "url": "https://minutelab.com.br/jogadores/andre-luiz-santos-dias-f80d39",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Supercoppa separata; metriche non disponibili N/D."
+        }
+      ]
+    },
+    {
+      "playerId": "lorenzo-lucca",
+      "primaryEntryId": "napoli-serie-a-2026-27",
+      "entries": [],
+      "canonicalMatchAggregation": {
+        "file": "data/normalized/matches.json",
+        "teamId": "napoli",
+        "competition": "serie-a",
+        "season": "2026-27",
+        "cutoff": "2027-01-01",
+        "note": "Aggregare solo presenze con playerId canonico e gare concluse; mantenere gli ID dei referti e le relative coperture."
+      }
+    },
+    {
+      "playerId": "federico-cassa",
+      "primaryEntryId": "catanzaro-serie-b-2026-27",
+      "entries": [
+        {
+          "id": "catanzaro-serie-b-2026-27",
+          "teamId": "catanzaro",
+          "team": "Catanzaro",
+          "competitionId": "serie-b",
+          "competition": "Serie B",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-12-27",
+          "totals": {
+            "appearances": 0,
+            "starts": 0,
+            "minutes": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "cards": null,
+            "foulsCommitted": 0,
+            "foulsWon": 0
+          },
+          "sources": [
+            {
+              "provider": "Corriere dello Sport",
+              "url": "https://www.corrieredellosport.it/giocatore/calcio/federico-cassa/617164",
+              "retrievedAt": "2027-01-01"
+            },
+            {
+              "provider": "Calcio Catanzaro",
+              "url": "https://www.calciocatanzaro.it/2026/12/28/catanzaro-cassa-saluta-risolto-in-anticipo-il-prestito-dal-bologna/",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Zero presenze e zero minuti verificati al Catanzaro. Nessun valore per 90 minuti calcolabile. Giocatore trasferito fuori Serie A, mantenuto solo nell'archivio."
+        }
+      ]
+    },
+    {
+      "playerId": "simone-panada",
+      "primaryEntryId": "venezia-serie-a-2026-27",
+      "entries": [
+        {
+          "id": "venezia-serie-a-2026-27",
+          "teamId": "venezia",
+          "team": "Venezia",
+          "competitionId": "serie-a",
+          "competition": "Serie A",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-12-20",
+          "totals": {
+            "appearances": 0,
+            "starts": 0,
+            "minutes": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "cards": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0
+          },
+          "sources": [
+            {
+              "provider": "Venezia FC",
+              "url": "https://www.veneziafc.it/news/index",
+              "retrievedAt": "2027-01-01"
+            },
+            {
+              "provider": "Wikipedia - riscontro",
+              "url": "https://it.wikipedia.org/wiki/Venezia_Football_Club_2026-2027",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "coverage": "Nessuna presenza di campionato; le due presenze sono in Coppa Italia."
+        },
+        {
+          "id": "venezia-coppa-italia-2026-27",
+          "teamId": "venezia",
+          "team": "Venezia",
+          "competitionId": "coppa-italia",
+          "competition": "Coppa Italia",
+          "season": "2026/27",
+          "country": "Italia",
+          "through": "2026-09-02",
+          "totals": {
+            "appearances": 2,
+            "starts": 0,
+            "minutes": 39,
+            "goals": 0,
+            "assists": 0,
+            "shots": null,
+            "shotsOnTarget": null,
+            "cards": null,
+            "foulsCommitted": null,
+            "foulsWon": null
+          },
+          "sources": [
+            {
+              "provider": "Zerozero",
+              "url": "https://www.zerozero.pt/jogador/simone-panada/716692?epoca_id=156",
+              "retrievedAt": "2027-01-01"
+            },
+            {
+              "provider": "Gioscore",
+              "url": "https://gioscore.com/football/player/simone-panada/24837946",
+              "retrievedAt": "2027-01-01"
+            }
+          ],
+          "reconciliation": {
+            "minutes": {
+              "selected": 39,
+              "alternatives": {
+                "FBref/Betimate": 40
+              },
+              "policy": "39 minuti nel riepilogo concorde Zerozero/Gioscore. Nessuna media."
+            }
+          },
+          "coverage": "Coppa Italia separata dal campionato; metriche non verificate N/D. Fuori dalle rose attuali di Serie A."
+        }
+      ]
+    }
+  ]
+}

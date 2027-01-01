@@ -2,9 +2,24 @@ import {esc,number,finite} from './format.mjs?v=20261022-assets-v1';
 
 // Text is derived only from this fixture's serialized forecast and prior matches.
 // It never changes model outputs and never uses the target match result.
+export function editorialNarrative(model){
+ const fixture=model?.fixture;
+ if(!fixture||!model.home?.name||!model.away?.name)return null;
+ const editorial=model.analysis?.reading?.matchExpectation;
+ // Fixture-bound editorial copy, validated against prematch evidence by the
+ // readings builder. A moved fixture requires a new editorial review.
+ if(editorial?.fixtureId===fixture.id&&editorial.fixtureDate===fixture.date&&
+  editorial.homeTeamId===model.home.id&&editorial.awayTeamId===model.away.id&&
+  editorial.competition===model.competition&&editorial.reviewedAt<fixture.date&&
+  Array.isArray(editorial.paragraphs)&&editorial.paragraphs.length&&
+  editorial.paragraphs.every(t=>typeof t==='string'&&t.trim()))return editorial;
+ return null;
+}
 export function matchNarrativeParagraphs(model){
  const fixture=model?.fixture,p=model?.prediction;
  if(!fixture||!model.home?.name||!model.away?.name)return [];
+ const editorial=editorialNarrative(model);
+ if(editorial)return editorial.paragraphs.slice();
  const sides=[model.home,model.away],projections=p?.teamProjections||[];
  const paragraphs=[];
  const goals=sides.map((s,i)=>p?.expectedGoals?.[i?'away':'home']??projections.find(t=>t.teamId===s.id)?.expectedGoals);
@@ -35,5 +50,16 @@ export function matchNarrativeParagraphs(model){
  return paragraphs;
 }
 export function matchNarrativeMarkup(model){
- return matchNarrativeParagraphs(model).map((text,i)=>`<p data-match-narrative>${i===0?`<strong>${esc(text)}</strong>`:esc(text)}</p>`).join('');
+ const paragraphs=matchNarrativeParagraphs(model),editorial=editorialNarrative(model);
+ const authored=!!editorial;
+ return paragraphs.map((text,i)=>{
+  // Emphasis is an editorial choice, never an automatic whole-paragraph lead
+  // or a keyword/number heuristic. Escape every fragment, including highlights.
+  const selected=authored?(editorial.emphasis?.[i]||[]):i===0?[text]:[];
+  const spans=selected.map(t=>({text:t,start:text.indexOf(t)})).filter(s=>s.text&&s.start>=0).sort((a,b)=>a.start-b.start);
+  let html='',end=0;
+  for(const s of spans){if(s.start<end)continue;html+=esc(text.slice(end,s.start))+'<strong>'+esc(s.text)+'</strong>';end=s.start+s.text.length;}
+  const integrated=editorial?.tacticalCoverage?.some(c=>c.paragraph===i&&text.includes(c.excerpt));
+  return `<p data-match-narrative${integrated?' data-documented-problem':''}>${html+esc(text.slice(end))}</p>`;
+ }).join('');
 }

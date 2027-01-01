@@ -114,8 +114,18 @@ export function buildTacticalMatchups(model,evidence){
    lineupStatus:evidence.lineups?.find(l=>l.side?.id===defender.id)?.status||null};
  })};
 }
-export function tacticalMatchupsMarkup(model,evidence){
- const data=buildTacticalMatchups(model,evidence);
- const item=f=>`<div class="rd-matchup-finding" data-matchup-status="observed" data-current-evidence="true"><span class="rd-matchup-status">Problema documentato</span><h5>${esc(f.title)}</h5><p>${esc(f.text)}</p><p class="rd-matchup-limit">${esc(f.limit)}</p></div>`;
- return `<section class="rd-matchups" data-tactical-matchups="${esc(data.fixtureId)}" aria-label="Problemi documentati"><header><h3>Problemi documentati</h3></header><div class="rd-matchup-grid">${data.directions.map(d=>`<article class="rd-matchup-team"><h4>${esc(d.defender.name)}</h4>${d.referenceOnly?'<p class="rd-matchup-limit">Data della partita N/D: questi riscontri descrivono la squadra al '+esc(d.referenceAsOf)+'. Da rivedere quando la gara sarà calendarizzata.</p>':''}${d.observations.map(item).join('')||'<p class="rd-matchup-empty"><strong>Problemi tattici documentati N/D.</strong></p>'}${d.continuityLimited?'<p class="rd-matchup-limit">Assetto in transizione o continuità non verificata: le tendenze precedenti potrebbero non descrivere la squadra attuale.</p>':''}</article>`).join('')}</div></section>`;
+export function documentedProblemMarkup(model,evidence,editorial=null){
+ // Authored paragraphs take priority. Keep evidence not yet covered in the
+ // same prose flow; never invent a problem to fill an empty team column.
+ return buildTacticalMatchups(model,evidence).directions.flatMap(d=>{
+  const remaining=d.observations.filter(o=>!editorial?.tacticalCoverage?.some(c=>
+   c.teamId===d.defender.id&&c.key===o.key&&o.evidenceIds.every(id=>c.evidenceIds.includes(id))&&
+   editorial.paragraphs[c.paragraph]?.includes(c.excerpt)));
+  if(!remaining.length)return [];
+  const ids=new Set(remaining.flatMap(o=>o.evidenceIds));
+  const claims=currentTacticalRecords(model,evidence,d.defender,'weakness').filter(r=>ids.has(r.id)).map(r=>r.claim);
+  const reference=d.referenceOnly?' Data della partita N/D: questi riscontri descrivono la squadra al '+d.referenceAsOf+'. Da rivedere quando la gara sarà calendarizzata.':'';
+  const continuity=d.continuityLimited?' Assetto in transizione o continuità non verificata: le tendenze precedenti potrebbero non descrivere la squadra attuale.':'';
+  return [`<p data-documented-problem>${esc(d.defender.name)}: ${esc(claims.join(' ')+reference+continuity)}</p>`];
+ }).join('');
 }

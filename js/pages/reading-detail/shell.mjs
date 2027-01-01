@@ -1,11 +1,13 @@
 import {recentProductionMarkup} from './recent-production.mjs?v=20261230-serie-a-v2';
+import {documentedProblemMarkup} from './tactical-matchups.mjs?v=20270101-narrative-problems-v1';
+import {editorialNarrative} from './match-narrative.mjs?v=20270101-narrative-problems-v1';
 import {icon} from '../../components/icon.mjs';
 import {imageSource} from '../../core/image-source.mjs?v=20261022-assets-v1';
 import {installForecasts} from './forecasts.mjs?v=20261201-coppa-forecast-labels-v2';
 import {installScenario} from './scenario.mjs?v=20261210-european-md15';
 import {loadEvidence,readArtifact} from './evidence.mjs?v=20261231-recurring-weaknesses-v4';
 import {installPeople} from './people.mjs?v=20261201-coppa-season';
-import {installTacticsHistory} from './tactics-history.mjs?v=20261231-recurring-weaknesses-v4';
+import {installTacticsHistory} from './tactics-history.mjs?v=20270101-narrative-problems-v1';
 import {loadHistoryRows} from './head-to-head.mjs?v=20261121-clean-reading-copy';
 import {mountRefereeHistory} from './referee-history.mjs?v=20261104-tactical-profiles-v3';
 import {teamMatchHistoryMarkup} from '../../components/team-match-history.mjs?v=20261119-history-results-v6';
@@ -83,7 +85,8 @@ export async function prepareReadingShell(model){
 export async function mountReadingShell(model,root=document.querySelector('#app'),options={}){
   if(!root||root.querySelector('.rd-shell'))return;
   const {evidence,resultsHref,refereeHistory,refereeTeams=[],liveRegistry}=options.prepared||await prepareReadingShell(model);
-  const visibleDefinitions=readingSections(model,options);
+  const problemMarkup=documentedProblemMarkup(model,evidence,editorialNarrative(model));
+  const visibleDefinitions=readingSections(model,{...options,matchExpectation:options.matchExpectation||!!problemMarkup});
   const original=[...root.childNodes];
   const oldHero=root.querySelector('.reading-match-hero');
   if(!oldHero)return;
@@ -155,6 +158,10 @@ export async function mountReadingShell(model,root=document.querySelector('#app'
       groups.get('storico').lastElementChild.append(node);undo.push(()=>node.remove());
     }
     if(options.extend){root.replaceChildren(shell);document.body.dataset.readingDetailTheme=model.theme;await options.extend({shell,groups,evidence});}
+    if(problemMarkup){
+      const prose=document.createElement('div');prose.innerHTML=problemMarkup;
+      groups.get('aspettativa').lastElementChild.append(...prose.childNodes);
+    }
     // An unavailable informational archive must not prevent the existing reading from mounting.
     try{undo.push(mountRefereeHistory(model,groups.get('disciplina').lastElementChild,refereeHistory,[...(evidence.directory?.teams||[]),...refereeTeams]));}catch(error){console.warn('Storico arbitrale non disponibile',error);}
     // Keep the existing booking markets in the referee column without recreating them.
