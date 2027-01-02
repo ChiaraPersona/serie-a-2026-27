@@ -1,9 +1,10 @@
+import {loadExtraCounts} from './extra-count-forecasts.mjs';
 import {recentProductionMarkup} from './recent-production.mjs?v=20261230-serie-a-v2';
 import {documentedProblemMarkup} from './tactical-matchups.mjs?v=20270101-narrative-problems-v1';
 import {editorialNarrative} from './match-narrative.mjs?v=20270101-narrative-problems-v1';
 import {icon} from '../../components/icon.mjs';
 import {imageSource} from '../../core/image-source.mjs?v=20261022-assets-v1';
-import {installForecasts} from './forecasts.mjs?v=20261201-coppa-forecast-labels-v2';
+import {installForecasts} from './forecasts.mjs?v=20270102-extra-count-v1';
 import {installScenario} from './scenario.mjs?v=20261210-european-md15';
 import {loadEvidence,readArtifact} from './evidence.mjs?v=20270101-attack-distributions-v1';
 import {installPeople} from './people.mjs?v=20261201-coppa-season';
@@ -30,8 +31,8 @@ const definitions=[
   ['fonti','Fonti e metodo','09','FileText']
 ];
 
-export function readingSections(model,{matchExpectation=false}={}){
-  return definitions.filter(([key])=>!['verifica','fonti'].includes(key)&&(key!=='produzione'||model.competition==='serie-a')&&(key!=='aspettativa'||matchExpectation)&&(key!=='pronostici'||model.competition==='champions'||model.forecasts?.length>0))
+export function readingSections(model,{matchExpectation=false,extraCounts=null}={}){
+  return definitions.filter(([key])=>!['verifica','fonti'].includes(key)&&(key!=='produzione'||model.competition==='serie-a')&&(key!=='aspettativa'||matchExpectation)&&(key!=='pronostici'||model.competition==='champions'||model.forecasts?.length>0||extraCounts?.evaluations?.length>0))
     .map(([key,title,,path],i)=>[key,title,String(i+1).padStart(2,'0'),path]);
 }
 
@@ -79,14 +80,14 @@ export function heroMarkup(model){
 export async function prepareReadingShell(model){
   const [evidence,resultsHref,refereeHistory,refereeTeams]=await Promise.all([loadEvidence(model),readingResultsDestination(model),readArtifact('data/generated/reading-referee-history.json').catch(error=>{console.warn('Storico arbitrale non disponibile',error);return null}),readArtifact('data/normalized/champions-league-2026-27.json').then(d=>(d.teamBranding||[]).map(t=>({name:t.team,logo:t.logo}))).catch(()=>[])]);
   const liveRegistry=['serie-a','champions'].includes(model.competition)?await readArtifact('data/generated/sofascore-widget-fixtures.json').catch(error=>{console.warn('Risultato live non disponibile',error);return null}):null;
-  return {evidence:{...evidence,historyRows:await loadHistoryRows(model,evidence,readArtifact)},resultsHref,refereeHistory,refereeTeams,liveRegistry};
+  return {extraCounts:await loadExtraCounts(model,evidence,readArtifact),evidence:{...evidence,historyRows:await loadHistoryRows(model,evidence,readArtifact)},resultsHref,refereeHistory,refereeTeams,liveRegistry};
 }
 
 export async function mountReadingShell(model,root=document.querySelector('#app'),options={}){
   if(!root||root.querySelector('.rd-shell'))return;
-  const {evidence,resultsHref,refereeHistory,refereeTeams=[],liveRegistry}=options.prepared||await prepareReadingShell(model);
+  const {evidence,resultsHref,refereeHistory,refereeTeams=[],liveRegistry,extraCounts}=options.prepared||await prepareReadingShell(model);
   const problemMarkup=documentedProblemMarkup(model,evidence,editorialNarrative(model));
-  const visibleDefinitions=readingSections(model,{...options,matchExpectation:options.matchExpectation||!!problemMarkup});
+  const visibleDefinitions=readingSections(model,{...options,extraCounts,matchExpectation:options.matchExpectation||!!problemMarkup});
   const original=[...root.childNodes];
   const oldHero=root.querySelector('.reading-match-hero');
   if(!oldHero)return;
@@ -135,7 +136,7 @@ export async function mountReadingShell(model,root=document.querySelector('#app'
       shell.append(group);
       const link=document.createElement('a');link.href='#'+group.id;link.textContent=title;link.dataset.sectionLink=key;linkStrip.append(link);
     }
-    if(['serie-a','coppa-italia'].includes(model.competition)&&visibleDefinitions.some(([key])=>key==='pronostici')){const forecasts=installForecasts(model,groups.get('pronostici').lastElementChild,shell,options.store);undo.push(forecasts.undo);}
+    if(['serie-a','coppa-italia'].includes(model.competition)&&visibleDefinitions.some(([key])=>key==='pronostici')){const forecasts=installForecasts(model,groups.get('pronostici').lastElementChild,shell,options.store,extraCounts);undo.push(forecasts.undo);}
     undo.push(installScenario(model,groups.get('scenario').lastElementChild));
     if(model.competition==='serie-a')groups.get('produzione').lastElementChild.innerHTML=await recentProductionMarkup(model,evidence,readArtifact);
     undo.push(installPeople(model,evidence,Object.fromEntries([...groups].map(([key,group])=>[key,group.lastElementChild])),shell));

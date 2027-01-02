@@ -36,6 +36,10 @@ const internalDirectories = ['data/predictions/model-prospective-v1/','data/gene
   'data/normalized/xgot-history-seasons/', 'data/normalized/xgot-extended-seasons/', 'data/normalized/xgot-current-seasons/'];
 // Build inputs and superseded artifacts: browser consumers use the retained UI/v2 files.
 const internalFiles = new Set([
+  'data/normalized/serie-a-extra-count-forecasts.json',
+  'data/sources/serie-a-extra-count-market-policy.json',
+  'data/sources/serie-a-extra-count-observations.json',
+  'data/sources/sisal-extra-count-rules.json',
  'data/sources/sofascore-widget-fixtures-2026-27.json',
  'lettura-live-prototype.html', 'lettura-scoreaxis-prototype.html',
  'widget-size-prototype.html', 'js/sofascore-prototype.js',

@@ -1,3 +1,4 @@
+import {extraCountRows,extraCountNote} from './extra-count-forecasts.mjs';
 import {esc,number,pct,finite,missing} from './format.mjs?v=20261022-assets-v1';
 import {isCanonicalModelForecast,isPublishedForecast,hasVerifiedPlayableQuote,sharedForecastsForMatch,publicForecastLabel,meetsMinimumPublicOdds} from '../shared-forecast-contract.mjs?v=20261102-champions-no-draw';
 import {createPersonalBetslipStore} from '../personal-betslip-store.mjs?v=20261102-champions-no-draw';
@@ -6,7 +7,7 @@ import {settleLeg} from '../betting-settlement.mjs?v=20261213-md15-results';
 export function forecastPresentation(leg){
  const contract=leg.betSelection||{},market=contract.market||{},subject=market.subject||{},player=leg.player&&typeof leg.player==='object'?leg.player:{};
  const modifiers=market.modifiers||leg.modifiers||{};
- return {id:leg.selectionId,label:publicForecastLabel(leg)||leg.selection||market.selection||'Selezione',family:leg.marketFamily||leg.suggestionAnalysis?.familyLabel||market.family||market.name||leg.market||'Mercato',
+ return {id:leg.selectionId,label:(publicForecastLabel(leg)||leg.selection||market.selection||'Selezione').replace(/tiri in porta\s*\(pali e traverse inclusi\)/gi,'SOT'),family:leg.marketFamily||leg.suggestionAnalysis?.familyLabel||market.family||market.name||leg.market||'Mercato',
   playerId:leg.playerId||player.canonicalPlayerId||(['player','player-plus-substitute'].includes(subject.type)?subject.id:null),
   playerName:player.canonicalName||leg.playerName||subject.name||'',team:leg.teamId||player.team||subject.teamId||'',
   probability:contract.evaluation?.modelProbabilityPct,odds:contract.quote?.decimal,ev:contract.evaluation?.expectedValuePct,
@@ -20,20 +21,33 @@ export function publishedReadingForecasts(catalog,matchId,match=null){
 export function canPickReading(model,leg){
  return model.fixture.status!=='finished'&&['serie-a','champions','coppa-italia'].includes(model.competition)&&isPublishedForecast(leg)&&(isCanonicalModelForecast(leg)||hasVerifiedPlayableQuote(leg));
 }
-export function compactForecastMarkup(model){
+export function compactForecastMarkup(model,extraCounts=null){
  const individual=leg=>leg.marketScope==='player'||!!forecastPresentation(leg).playerId||['player','player-plus-substitute','duo','player-duo'].includes(leg.betSelection?.market?.subject?.type);
- const rows=model.forecasts.filter(meetsMinimumPublicOdds).sort((a,b)=>Number(individual(a))-Number(individual(b))).map(leg=>{const v=forecastPresentation(leg),enabled=canPickReading(model,leg),result=model.competition==='champions'&&model.fixture.status==='finished'?(leg.settlement||settleLeg(leg,model.fixture)):null;return `<tr${result?` data-outcome="${esc(result.status)}"`:''} data-forecast-id="${esc(v.id)}" data-shared-forecast-id="${esc(v.id)}"><td class="rd-forecast-name">${esc(v.label)}${result?`<span class="rd-outcome" data-outcome="${esc(result.status)}">${esc(result.label||'Da verificare')}</span>`:''}${leg.publication&&model.competition!=='coppa-italia'?`<small class="rd-footnote" data-publication-status="${esc(leg.publication.status)}">${leg.publication.status==='APPROVED'?'Approvata':leg.betSelection?.evaluation?.kind==='SHARED_DISCRETE_COUNT_PRELIMINARY'?'Probabilità preliminare':'Preliminare'}</small>`:''}</td><td>${pct(v.probability)}</td><td>${v.quoted?number(v.odds,2):'—'}</td><td><button type="button" data-rd-pick="${esc(v.id)}" aria-label="${esc(enabled?'Aggiungi '+v.label:model.fixture.status==='finished'?'Partita conclusa: '+v.label:'Solo consultazione: '+v.label)}" aria-pressed="false" ${enabled?'':'disabled'}>+</button></td></tr>`}).join('');
- return `<table class="rd-compact-forecast-table"><thead><tr><th scope="col">Nome pronostico</th><th scope="col">Probabilità</th><th scope="col">Quota</th><th scope="col" aria-label="Selezione">+</th></tr></thead><tbody>${rows}</tbody></table>`;
+ const riskMarket=leg=>{
+ const market=leg.betSelection?.market||{};
+ const metric=market.metric||leg.betSelection?.forecastIdentity?.metric||leg.suggestionAnalysis?.family;
+ return ['fouls','foulsCommitted','foulsWon','foulsDrawn','foulsSuffered','tackles','tacklesWon','fouls-committed','fouls-won'].includes(metric)
+ || /^(?:U\/O (?:FALLI COMMESSI|FALLI SUBITI|SOMMA FALLI COMMESSI E SUBITI) GIOCATORE|CONTRASTI GIOCATORE|GIOCATORE COMMETTE ALMENO Y FALLI NEL TEMPO)$/.test(String(market.name||leg.market||'').toUpperCase());
+ };
+ const groups=[['Squadre e partita','match'],['Giocatori','players'],['Rischio alto','risk']];
+ return groups.map(([title,group])=>{
+ const legs=model.forecasts.filter(meetsMinimumPublicOdds).filter(leg=>group==='risk'?riskMarket(leg):!riskMarket(leg)&&individual(leg)===(group==='players'));
+ const extraRows=extraCountRows(extraCounts,group);
+ const note=extraCountNote(extraCounts,group)||(group==='risk'?'<p class="rd-risk-note">Falli e contrasti. La validità in caso di sostituzione dipende dalle condizioni del singolo mercato.</p>':'');
+ if(!legs.length&&!extraRows)return group==='risk'?`<section class="rd-forecast-group rd-forecast-risk" aria-label="${title}"><h3>${title}</h3>${note}<p class="rd-risk-empty">N/D · Nessun pronostico disponibile su falli e contrasti.</p></section>`:'';
+ const rows=legs.map(leg=>{const v=forecastPresentation(leg),enabled=canPickReading(model,leg),result=model.competition==='champions'&&model.fixture.status==='finished'?(leg.settlement||settleLeg(leg,model.fixture)):null;return `<tr${result?` data-outcome="${esc(result.status)}"`:''} data-forecast-id="${esc(v.id)}" data-shared-forecast-id="${esc(v.id)}"><td class="rd-forecast-name">${esc(v.label)}${result?`<span class="rd-outcome" data-outcome="${esc(result.status)}">${esc(result.label||'Da verificare')}</span>`:''}${leg.publication&&model.competition!=='coppa-italia'?`<small class="rd-footnote" data-publication-status="${esc(leg.publication.status)}">${leg.publication.status==='APPROVED'?'Approvata':leg.betSelection?.evaluation?.kind==='SHARED_DISCRETE_COUNT_PRELIMINARY'?'Probabilità preliminare':'Preliminare'}</small>`:''}</td><td>${pct(v.probability)}</td><td>${v.quoted?number(v.odds,2):'—'}</td><td><button type="button" data-rd-pick="${esc(v.id)}" aria-label="${esc(enabled?'Aggiungi '+v.label:model.fixture.status==='finished'?'Partita conclusa: '+v.label:'Solo consultazione: '+v.label)}" aria-pressed="false" ${enabled?'':'disabled'}>+</button></td></tr>`}).join('');
+ return `<section class="rd-forecast-group${group==='risk'?' rd-forecast-risk':''}" aria-label="${title}"><h3>${title}</h3>${note}<table class="rd-compact-forecast-table"><thead><tr><th scope="col">Nome pronostico</th><th scope="col">Probabilità</th><th scope="col">Quota</th><th scope="col" aria-label="Selezione">+</th></tr></thead><tbody>${rows}${extraRows}</tbody></table></section>`;
+ }).join('');
 }
 
-export function installForecasts(model,container,shell,providedStore){
+export function installForecasts(model,container,shell,providedStore,extraCounts=null){
  const cup=model.competition==='coppa-italia';
  const originals=[...container.childNodes],context={competition:model.competition,season:'2026-27',matchday:cup?1:model.fixture.matchday,...(cup?{round:'round-of-16',forecastPolicy:'SERIE_A_CURRENT',label:'Coppa Italia · Ottavi di finale'}:{})};
  const store=providedStore||createPersonalBetslipStore();
  if(!providedStore){store.setContext(context);const saved=store.getSnapshot().selections;store.reconcile(cup?[...saved.filter(s=>(s.matchId||s.betSelection?.identity?.matchId)!==model.fixture.id),...model.forecasts]:saved);}
  const root=document.createElement('div');root.className='rd-forecasts';
  const href=cup?'schedina.html?competizione=coppa-italia&turno=ottavi':`schedina.html?giornata=${encodeURIComponent(model.fixture.matchday)}${model.competition==='champions'?'&competizione=champions':''}`;
- root.innerHTML=compactForecastMarkup(model);
+ root.innerHTML=compactForecastMarkup(model,extraCounts);
  container.replaceChildren(root);
  const trigger=document.createElement('button');trigger.type='button';trigger.className='rd-slip-trigger';trigger.setAttribute('aria-haspopup','dialog');
  const dialog=document.createElement('dialog');dialog.className='rd-slip';dialog.setAttribute('aria-labelledby','rd-slip-title');

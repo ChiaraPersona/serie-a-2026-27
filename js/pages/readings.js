@@ -4,7 +4,7 @@ import {setReadingArtifacts} from './reading-detail/projected-artifacts.mjs?v=20
 import {isReadingPilot} from './reading-detail/view-model.mjs?v=20261022-assets-v1';
 import {cardType} from './disciplinary.mjs?v=20261022-assets-v1';
 import {sharedForecastsForMatch} from './shared-forecast-contract.mjs?v=20261102-champions-no-draw';
-import {compactForecastMarkup,publishedReadingForecasts,installForecasts} from './reading-detail/forecasts.mjs?v=20261031-team-event-dedup';
+import {compactForecastMarkup,publishedReadingForecasts,installForecasts} from './reading-detail/forecasts.mjs?v=20270102-extra-count-v1';
 import {createPersonalBetslipStore} from './personal-betslip-store.mjs?v=20261102-champions-no-draw';
 const isFiniteNumber=value=>typeof value==="number"&&Number.isFinite(value);
 const decimal=(value,digits=1)=>isFiniteNumber(value)?value.toLocaleString("it-IT",{minimumFractionDigits:digits,maximumFractionDigits:digits}):"N/D";
@@ -238,7 +238,7 @@ function renderTacticalBaselines(match,dataset,teams){
     let finishReading=null;
   if(isReadingPilot('serie-a',activeReadingMatch?.id,location.search)&&typeof document.createElement==='function'){
     try{
-      const [{adaptSerieAReading},{mountReadingShell,prepareReadingShell},{serieAMatchExpectationMarkup}]=await Promise.all([import('./reading-detail/serie-a-adapter.mjs?v=20261022-assets-v1'),import('./reading-detail/shell.mjs?v=20270101-pitches-v3'),import('./reading-detail/serie-a-expectation.mjs?v=20270101-narrative-problems-v1')]);
+      const [{adaptSerieAReading},{mountReadingShell,prepareReadingShell},{serieAMatchExpectationMarkup}]=await Promise.all([import('./reading-detail/serie-a-adapter.mjs?v=20261022-assets-v1'),import('./reading-detail/shell.mjs?v=20270102-extra-count-v1'),import('./reading-detail/serie-a-expectation.mjs?v=20270101-narrative-problems-v1')]);
       const analysis={match:activeReadingMatch,matches,teamDirectory,styles:teamStyleProfiles,referees:refereeProfiles,reading:activeReading,history:headToHeadData?.fixtures?.find(f=>f.fixtureId===activeReadingMatch.id),lineups:[activeReadingMatch.homeTeam,activeReadingMatch.awayTeam].map(id=>{const team=teamDirectory.teams.find(t=>t.id===id);return {team,lineup:fixtureLineupForMatch(activeReadingMatch,team,teamDirectory)}})};
       const model=adaptSerieAReading({match:activeReadingMatch,teams,teamDirectory,prediction:activePrediction,marketCatalog:forecastDataset?.marketCatalog,formation:formationPresentation(activeReadingMatch,teamDirectory),analysis});
       const prepared=await prepareReadingShell(model);

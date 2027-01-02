@@ -790,3 +790,22 @@ body[data-page] main .rd-shell .rd-player-mode button{padding:10px 16px;font-siz
 @media(max-width:480px){.rd-shell .rd-spatial-toolbar{flex-wrap:nowrap;gap:6px}.rd-shell .rd-spatial-toolbar>.rd-spatial-directions{flex-wrap:nowrap;gap:4px}.rd-shell .rd-spatial-toolbar button{padding:8px 6px;font-size:11px;white-space:nowrap}.rd-shell .rd-spatial-toolbar>.rd-spatial-map-controls{flex-shrink:0}}
 
 /* Descriptive tactical findings replace the shot map. */
+
+/* Forecast list groups. */
+.rd-forecast-group + .rd-forecast-group{margin-top:28px}
+.rd-forecast-group>h3{margin:0 0 12px;font:600 15px/1.4 var(--ds-font-body);color:var(--ds-color-text)}
+
+@media(min-width:1024px){
+ .rd-forecasts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+ .rd-forecast-group{min-width:0}
+ .rd-forecast-group + .rd-forecast-group{margin-top:0}
+ .rd-forecasts .rd-compact-forecast-table :is(th,td):nth-child(2){width:82px}
+ .rd-forecasts .rd-compact-forecast-table :is(th,td):nth-child(3){width:52px}
+ .rd-forecasts .rd-compact-forecast-table :is(th,td):last-child{width:44px}
+}
+
+.rd-forecast-risk{padding-top:18px;border-top:1px solid var(--ds-color-border)}
+.rd-risk-note,.rd-risk-empty{font:400 12px/1.6 var(--ds-font-body);color:var(--ds-color-text-muted);margin:0 0 12px}
+@media(min-width:1024px){.rd-forecast-risk{grid-column:1/-1}}
+
+.rd-extra-status{display:block;margin-top:4px;font:400 11px/1.5 var(--ds-font-body);color:var(--ds-color-text-muted)}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2027-01-02T11:11:49Z",
+  "provider": "sisal",
+  "url": "https://www.sisal.it/content/dam/new-dam/italy/canali/sisal-it/doc-pdf/scommesse/info-scommesse/calcio.pdf",
+  "verification": "Live official PDF, 572 pages; relevant complete rule blocks inspected through web extraction. Direct local PDF download timed out; no local PDF copy claimed.",
+  "rules": {
+    "23531": {"name": "U/O FALLI COMMESSI GIOCATORE", "metric": "foulsCommitted", "scope": "player", "period": "REGULATION", "comparison": "GT", "noParticipation": "VOID", "substitution": "COUNTS_UNTIL_EXIT", "replacementIncluded": false, "page": 402},
+    "28039": {"name": "U/O FALLI SUBITI GIOCATORE", "metric": "foulsWon", "scope": "player", "period": "REGULATION", "comparison": "GT", "noParticipation": "VOID", "substitution": "COUNTS_UNTIL_EXIT", "replacementIncluded": false, "page": 402},
+    "23548": {"name": "CONTRASTI GIOCATORE", "metric": "tackles", "scope": "player", "period": "REGULATION", "comparison": "GTE", "selection": "SI", "noParticipation": "VOID", "substitution": "COUNTS_UNTIL_EXIT", "replacementIncluded": false, "page": 144, "definition": "Ground tackle removing the ball from an opponent in controlled possession. Not tackles won alone, interceptions or aerial duels."},
+    "23560": {"name": "U/O PARATE SQUADRA X", "metric": "saves", "scope": "team", "period": "REGULATION", "comparison": "GT", "substitution": "TEAM_TOTAL_UNCHANGED", "replacementIncluded": null, "page": 409},
+    "30881": {"name": "U/O SOMMA FALLI COMMESSI E SUBITI GIOCATORE", "metric": "foulsCombined", "scope": "player", "period": "REGULATION", "comparison": "GT", "noParticipation": "VOID", "substitution": "COUNTS_UNTIL_EXIT", "replacementIncluded": false, "page": 439, "calculation": "ABSTAIN_JOINT_DISTRIBUTION_NOT_AVAILABLE"},
+    "28775": {"name": "GIOCATORE COMMETTE ALMENO Y FALLI NEL TEMPO", "calculation": "ABSTAIN_PERIOD_SPECIFIC_DATA_NOT_AVAILABLE"}
+  },
+  "goalkeeperSaves": {"heading": "U/O PARATE PORTIERE", "page": 409, "period": "REGULATION", "noParticipation": "VOID", "substitution": "COUNTS_UNTIL_EXIT", "replacementIncluded": false},
+  "interpretation": "No general void-on-substitution rule for these standard full-match individual markets. Different DUO and period contracts must be reconciled separately. Statistical observations do not constitute bookmaker-certified settlement."
+}
