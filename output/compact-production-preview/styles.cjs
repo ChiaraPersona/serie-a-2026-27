@@ -1,0 +1,1 @@
+const fs=require('fs');const {applyStyleLinks}=require('../../scripts/site-styles');for(const file of ['lettura.html','champions-league.html'])fs.writeFileSync(file,applyStyleLinks(fs.readFileSync(file,'utf8')));

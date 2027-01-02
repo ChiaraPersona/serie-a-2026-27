@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=process.cwd(),run=(args,input)=>cp.execFileSync('git',args,{cwd:root,input,encoding:'utf8'}).trim();
+const cssFile='css/reading-detail.css',currentCss=fs.readFileSync(cssFile,'utf8'),marker='/* Forecast list groups. */';
+if(!currentCss.includes(marker))throw Error('Missing forecast CSS marker');
+const base=cp.execFileSync('git',['show','HEAD:'+cssFile],{cwd:root,encoding:'utf8'}),selectedCss=base+'\n'+currentCss.slice(currentCss.indexOf(marker));
+const selected=new Map([[path.resolve(cssFile),selectedCss],[path.resolve('js/pages/reading-detail/recent-production.mjs'),cp.execFileSync('git',['show','HEAD:js/pages/reading-detail/recent-production.mjs'],{cwd:root,encoding:'utf8'})]]),generated=new Map();
+const originalRead=fs.readFileSync,originalWrite=fs.writeFileSync;
+fs.readFileSync=function(file,...args){const key=typeof file==='string'?path.resolve(file):null;if(key&&(selected.has(key)||generated.has(key))){const value=selected.get(key)??generated.get(key);return args[0]==='utf8'?value:Buffer.from(value)}return originalRead.call(this,file,...args)};
+fs.writeFileSync=function(file,value,...args){const key=path.resolve(file);if(key.startsWith(path.resolve('css/pages')+path.sep)){generated.set(key,String(value));return}throw Error('Unexpected generation write '+file)};
+const {applyStyleLinks}=require(path.join(root,'scripts/site-styles'));
+const html=new Map(['lettura.html','champions-league.html'].map(f=>[f,applyStyleLinks(originalRead.call(fs,f,'utf8'))]));
+fs.readFileSync=originalRead;fs.writeFileSync=originalWrite;
+const files=['js/pages/reading-detail/forecasts.mjs','js/pages/reading-detail/shell.mjs','js/pages/readings.js','js/pages/reading-detail/extra-count-forecasts.mjs','data/generated/extra-count-forecasts','data/normalized/serie-a-extra-count-forecasts.json','data/sources/serie-a-extra-count-market-policy.json','data/sources/serie-a-extra-count-observations.json','data/sources/sisal-extra-count-rules.json','docs/extra-count-forecasts.md','scripts/build-extra-count-forecasts.cjs','scripts/check-extra-count-forecasts.cjs','scripts/predictions/extra-count-markets.cjs','scripts/test-extra-count-forecasts.cjs','scripts/package-pages.cjs'];
+run(['add','--',...files]);
+const stage=(file,text)=>{const blob=run(['hash-object','-w','--stdin'],text.replace(/\r\n/g,'\n'));run(['update-index','--add','--cacheinfo','100644',blob,file.replaceAll('\\','/')]);};
+stage(cssFile,selectedCss);for(const [f,t]of generated)stage(path.relative(root,f),t);for(const [f,t]of html)stage(f,t);
+console.log(run(['diff','--cached','--stat']));
