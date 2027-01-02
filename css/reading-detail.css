@@ -7,7 +7,7 @@
 .rd-production-heading h3{margin:0;font-size:21px;color:var(--rd-accent)}
 .rd-production-heading>span{font-size:11px;color:var(--rd-muted)}
 .rd-shell .rd-production-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0}
-.rd-shell .rd-production-table :is(th,td){background:transparent!important;box-shadow:none;border:0;text-align:center;padding:8px 12px;vertical-align:middle}
+.rd-shell .rd-production-table :is(th,td){background:transparent!important;box-shadow:none;border:0;text-align:center;padding:8px 12px;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}
 .rd-shell .rd-production-table tr>:first-child{width:44%;text-align:left;padding-left:12px}
 .rd-shell .rd-production-table tr>:last-child{width:28%}
 .rd-shell .rd-production-table thead th{font-size:11px;font-weight:500;line-height:1.3;color:var(--rd-muted);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--rd-line)}
@@ -236,9 +236,8 @@ body[data-reading-detail-theme="champions"] .rd-live-link:hover{background:#1b3c
   .rd-matchup:has(.rd-result){grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}
   .rd-team img{width:68px;height:68px;margin-bottom:4px}.rd-team-name{font-size:27px;line-height:1.16}.rd-team{gap:7px}.rd-side{font-size:9px}.rd-versus>.rd-vs{font-size:12px}.rd-result{font-size:8px}.rd-result b{font-size:27px;letter-spacing:0;word-spacing:-3px}
   .rd-match-meta{font-size:11px;gap:7px 12px}.rd-match-meta>span::before{margin-right:12px}.rd-editorial-note{align-items:flex-start;margin-top:25px}.rd-editorial-note p{font-size:11px;max-width:180px;text-align:right;line-height:1.5}.rd-editorial-note>span{font-size:10px;white-space:nowrap}
-  .rd-hero{padding-bottom:15px}.rd-nav{margin-bottom:28px;padding-block:4px}.rd-nav a{font-size:11px;padding-inline:11px}
+  .rd-nav{margin-bottom:32px}.rd-nav a{padding-inline:11px}
   .rd-nav.is-condensed{flex-direction:column;align-items:stretch;gap:0}.rd-nav-links{width:100%}
-  .rd-section{margin-bottom:var(--ds-space-5)}.rd-section-heading{gap:9px;margin-bottom:var(--ds-space-4);padding-bottom:var(--ds-space-3)}.rd-section-heading h2{font-size:var(--ds-title-section)}.rd-section-heading svg{width:18px;height:18px}
   .rd-shell .rd-original-summary{grid-template-columns:1fr 1fr!important;padding:16px!important;gap:15px!important}.rd-shell .rd-original-summary .reading-exact-scores{grid-column:1/-1}.rd-shell .rd-original-summary .reading-formation-status{grid-column:1/-1}
   .rd-shell .reading-score-list>div{padding:9px!important}.rd-shell .reading-score-list strong{font-size:23px!important}.rd-shell .reading-score-list small{font-size:9px!important}
   .rd-shell :is(.prediction-v2-team-card,.prediction-v2-matchup-card,.prediction-v2-player-card){padding:16px!important}
@@ -514,11 +513,10 @@ body[data-reading-detail-theme="champions"] .rf-dashboard{--rf-blue:#9ac5ee;--rf
 .rd-forecasts .rd-compact-forecast-table button:disabled{opacity:.5;cursor:default}
 .rd-forecasts .rd-forecast-destination{display:inline-block;margin-top:var(--ds-space-3);font:500 12px/1.5 var(--ds-font-body);color:var(--ds-color-accent)}
 @media(max-width:600px){
- .rd-forecasts .rd-compact-forecast-table :is(th,td){padding:8px 3px;font-size:11px}
+ .rd-forecasts .rd-compact-forecast-table :is(th,td){padding:8px 3px}
  .rd-forecasts .rd-compact-forecast-table :is(th,td):nth-child(2){width:72px}
  .rd-forecasts .rd-compact-forecast-table :is(th,td):nth-child(3){width:43px}
  .rd-forecasts .rd-compact-forecast-table :is(th,td):last-child{width:40px}
- .rd-forecasts .rd-compact-forecast-table .rd-forecast-name{font-size:12px}
 }
 
 /* MD3 operative decimals and bench labels need a full team column on phones. */
@@ -543,7 +541,6 @@ body[data-reading-detail-theme="champions"] .rd-shell .rd-back a{padding:0;borde
 /* Champions validation labels remain distinct from the forecast name. */
 body[data-reading-detail-theme="champions"] .rd-compact-forecast-table [data-publication-status]{display:block;margin-top:4px;font-size:10px;line-height:1.4;color:var(--rd-muted)}
 
-@media(max-width:767px){.rd-shell .rd-diverging-top b{font-size:16px}}
 
 .rd-shell .rd-recent-form>h3{font-family:Inter,system-ui,sans-serif;font-size:10px;line-height:1.35;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:#967126}@media(max-width:767px){.rd-shell .rd-recent-form>h3{font-size:9px}}
 
@@ -624,7 +621,7 @@ body[data-reading-detail-theme="champions"] .rf-history tbody tr:hover td{backgr
 .rd-shell .rd-tactical-sheet .rd-tactical-directions h4{margin:0 0 14px;font-size:12px}
 .rd-shell .rd-tactical-sheet .rd-channels{margin:0;gap:12px}
 
-@media(max-width:700px){.rd-shell .rd-tactical-comparison:has(.rd-tactical-sheet){grid-template-columns:minmax(0,1fr);gap:40px}.rd-shell .rd-tactical-sheet{padding:0;gap:18px}.rd-shell .rd-tactical-sheet+.rd-tactical-sheet{padding-top:18px}.rd-shell .rd-tactical-sheet .rd-tactical-team h3{font-size:24px}.rd-shell .rd-tactical-sheet .rd-tactical-metrics dt{min-height:0}.rd-shell .rd-tactical-sheet .rd-tactical-metrics dd{font-size:17px}}
+@media(max-width:700px){.rd-shell .rd-tactical-comparison:has(.rd-tactical-sheet){grid-template-columns:minmax(0,1fr);gap:32px}.rd-shell .rd-tactical-sheet{padding:0;gap:20px}.rd-shell .rd-tactical-sheet+.rd-tactical-sheet{padding-top:18px}.rd-shell .rd-tactical-sheet .rd-tactical-metrics dt{min-height:0}}
 
 /* Keep the reading controls and figures in Inter. */
 body .rd-shell :is(.rd-team-name,.rd-section-heading h2){
@@ -638,7 +635,7 @@ body .rd-shell :is(.rd-team-name,.rd-section-heading h2){
 /* Hide the former fixture summary even when an older shell module is cached. */
 .rd-shell .rd-nav > [class~="rd-mini"]{display:none!important}
 
-@media(max-width:420px){.rd-shell .rd-tactical-sheet .rd-tactical-metrics{column-gap:28px}.rd-shell .rd-tactical-sheet .rd-tactical-metrics>div{gap:6px}.rd-shell .rd-tactical-sheet .rd-tactical-metrics dt{font-size:11px}.rd-shell .rd-tactical-sheet .rd-tactical-metrics dd{font-size:16px}}
+@media(max-width:420px){.rd-shell .rd-tactical-sheet .rd-tactical-metrics{column-gap:20px}.rd-shell .rd-tactical-sheet .rd-tactical-metrics>div{gap:6px}}
 
 /* Recent history follows the player statistics table presentation. */
 .rd-shell .team-match-history{padding:0;border:0;border-radius:0;background:transparent;color:#243a3b;box-shadow:none}
@@ -724,8 +721,6 @@ body[data-reading-detail-theme="champions"] .rd-shell .team-history-scroll .team
 .rd-shell .rf-column-main .rf-match b{font-size:11px}
 @media(max-width:600px){
  .rd-shell .rf-dashboard .rf-column-main{padding:15px 10px}
- .rd-shell .rf-column-main :is(th,td){padding:9px 2px;font-size:9px}
- .rd-shell .rf-column-main th{font-size:8px}
  .rd-shell .rf-column-main .rf-match{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:2px}
  .rd-shell .rf-column-main .rf-match>span{flex-direction:column;align-items:flex-start}
  .rd-shell .rf-column-main .rf-match b{font-size:10px}

@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('./output-snapshot-fs.cjs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const dir='output/md17-results-cagliari-genoa-2027-01-02',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),id='cagliari-genoa-2026-27-md-17';
+const matches=read('data/normalized/matches.json'),before=read(dir+'/matches-before.json'),baseline=read(dir+'/baseline.json'),m=matches.find(m=>m.id===id);
+assert.equal(m.status,'finished');assert.deepEqual(m.score,{home:2,away:1});assert.deepEqual(m.halfTimeScore,{home:1,away:1});
+assert.deepEqual(matches.filter(m=>m.id!==id),before.filter(m=>m.id!==id));
+for(const [p,h]of Object.entries(baseline.protectedHashes))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),h,p);
+for(const side of ['home','away']){assert.equal(m.playerStats[side].length,16);assert.equal(m.playerStats[side].filter(p=>p.starter).length,11);assert(m.playerStats[side].every(p=>p.playerId&&p.shots===null&&p.shotsOnTarget===null&&p.foulsCommitted===null&&p.hitWoodwork===null));}
+const {calculateStandings}=require('./standings'),teams=read('data/normalized/teams.json'),prev=calculateStandings(teams,before),next=calculateStandings(teams,matches);assert.equal(next.reduce((n,t)=>n+t.points,0)-prev.reduce((n,t)=>n+t.points,0),3);assert.equal(next.reduce((n,t)=>n+t.played,0)-prev.reduce((n,t)=>n+t.played,0),2);
+assert.deepEqual(read('data/generated/matches/md17.json').find(x=>x.id===id).score,m.score);
+(async()=>{const {settleLeg}=await import('../js/pages/betting-settlement.mjs');globalThis.officialStarterPolicy.configure(read('data/normalized/official-starter-registry.json'));const catalog=read('data/normalized/schedina-md17.json').marketCatalog;const audit=catalog.matches.filter(x=>(x.matchId||x.id)===id).flatMap(x=>x.selections.map(leg=>({leg,result:settleLeg(leg,m)})));assert(audit.length);fs.writeFileSync(dir+'/individual-audit.json',JSON.stringify(audit,null,2)+'\n');console.log(JSON.stringify({markets:audit.length,statuses:audit.reduce((a,x)=>(a[x.result.status]=(a[x.result.status]||0)+1,a),{}),missingIndividualCounts:'N/D; no inferred zeros',certifiedProviderSettlement:false}));console.log('PASS result, 32 participants, standings, unchanged unrelated fixtures and frozen forecasts/quotes');})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -48826,5 +48826,207 @@
       "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata."
     },
     "catalogOrder": 124
+  },
+  {
+    "matchId": "roma-frosinone-2026-27-md-17",
+    "fixture": "Roma – Frosinone",
+    "startsAt": "2027-01-02T17:00:00.000Z",
+    "market": "TIRI TOTALI GIOCATORE (DUO)",
+    "variant": "Giorgi Kvernadze e suo eventuale sostituto 2+ tiri",
+    "marketScope": "player",
+    "marketFamily": "Tiri totali DUO",
+    "threshold": 1.5,
+    "selection": "OVER",
+    "label": "Giorgi Kvernadze e suo eventuale sostituto 2+ tiri",
+    "odds": 1.25,
+    "modelProbabilityPct": null,
+    "individualModelProbabilityPct": 63.94,
+    "fairOdds": null,
+    "expectedValuePct": null,
+    "evidenceLabel": "Prediction Engine V2 4.16.0 sul singolo · contratto Sisal DUO",
+    "providerMarketId": "855780033",
+    "providerSelectionId": "5553178371",
+    "marketUpdatedAt": "2026-12-29T14:27:11.821Z",
+    "compatibility": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+    "evStatus": "DUO_PROBABILITY_NOT_VALIDATED",
+    "overlapKey": "player-forecast:roma-frosinone-2026-27-md-17:giorgi-kvernadze:shots",
+    "semanticKeys": [
+      "prediction-v2-player:roma-frosinone-2026-27-md-17:giorgi-kvernadze:shots"
+    ],
+    "selectionId": "forecast:v2:roma-frosinone-2026-27-md-17:giorgi-kvernadze:shots:2",
+    "playerId": "giorgi-kvernadze",
+    "playerName": "Giorgi Kvernadze",
+    "teamId": "frosinone",
+    "lineupEligibility": {
+      "eligible": true,
+      "status": "probable-starter",
+      "source": "SOS Fanta",
+      "sourceUpdatedAt": "2026-12-30T10:02:39.969Z",
+      "playerId": "giorgi-kvernadze",
+      "playerName": "Giorgi Kvernadze"
+    },
+    "catalogOrigin": "prediction-v2-player-forecast",
+    "betSelection": {
+      "schemaVersion": 1,
+      "selectionId": "forecast:v2:roma-frosinone-2026-27-md-17:giorgi-kvernadze:shots:2",
+      "identity": {
+        "status": "VERIFIED_PROVIDER_IDS",
+        "matchId": "roma-frosinone-2026-27-md-17",
+        "provider": "sisal",
+        "providerMarketId": "855780033",
+        "providerSelectionId": "5553178371"
+      },
+      "market": {
+        "name": "TIRI TOTALI GIOCATORE (DUO)",
+        "variant": "Giorgi Kvernadze e suo eventuale sostituto 2+ tiri",
+        "scope": "player",
+        "family": "Tiri totali DUO",
+        "threshold": 1.5,
+        "selection": "OVER",
+        "subject": {
+          "type": "named-player-with-substitute",
+          "id": "giorgi-kvernadze",
+          "name": "Giorgi Kvernadze",
+          "teamId": "frosinone"
+        },
+        "bookmakerSemantics": {
+          "marketName": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS",
+          "variantName": "KVERNADZE G. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S.",
+          "selectionName": "OVER",
+          "marketCode": "28507",
+          "providerPlayerId": "731289",
+          "duo": true,
+          "substituteIncluded": true,
+          "postsAndCrossbarIncluded": false,
+          "extraTimeIncluded": false,
+          "subjectType": "named-player-and-substitute"
+        }
+      },
+      "quote": {
+        "decimal": 1.25,
+        "verifiedAt": "2026-12-30T10:08:03.930Z",
+        "marketUpdatedAt": "2026-12-29T14:27:11.821Z",
+        "availability": "AVAILABLE_AT_SNAPSHOT",
+        "providerStatus": "open",
+        "source": {
+          "provider": "sisal",
+          "url": "https://www.sisal.it/scommesse-matchpoint/quote/calcio/serie-a?cluster=27&cde=1000001",
+          "snapshotPath": "data/normalized/odds/sisal/serie-a.json",
+          "rawFile": "data/raw/odds/sisal/serie-a/2026-12-30T10-08-03-930Z.json.gz",
+          "acquisition": "public-page-browser-cdp"
+        }
+      },
+      "operational": {
+        "classification": "INTERESSANTE",
+        "classificationReason": "Profilo presente nella lettura V2; giocabilità fondata sul contratto Sisal DUO verificato, non su un EV DUO.",
+        "reliability": {
+          "level": "Alta",
+          "reason": "storico 2.6 /90 su 2545 minuti; current 3.2 /90 su 1085 minuti; peso current effettivo 32% dopo agreement"
+        },
+        "playability": {
+          "status": "PLAYABLE",
+          "code": null,
+          "reason": null
+        }
+      },
+      "evaluation": {
+        "modelProbabilityPct": null,
+        "fairOdds": null,
+        "expectedValuePct": null,
+        "status": "DUO_PROBABILITY_UNAVAILABLE",
+        "kind": "SISAL_DUO_PLAYER_THRESHOLD",
+        "prudentProbabilityPct": null,
+        "conservativeExpectedValuePct": null,
+        "probabilitySemantics": "DUO_CONTRACT_UNAVAILABLE",
+        "fairOddsBasis": null,
+        "expectedValueBasis": null,
+        "individualReference": {
+          "modelProbabilityPct": 63.94,
+          "probabilitySemantics": "INDIVIDUAL_PLAYER_V2",
+          "modelVersion": "starter-substitute-joint-budget-v1",
+          "status": "PRELIMINARY_USER_AUTHORIZED",
+          "statisticallyValidated": false,
+          "modelTarget": "player:giorgi-kvernadze:shots:2+",
+          "appliedToDuo": false
+        },
+        "provenance": {
+          "source": "predictions.shooters.allPlayers.shotProbabilities.over15",
+          "modelVersion": "4.16.0",
+          "playerMarketModelVersion": 2,
+          "predictionGeneratedAt": "2026-12-30T11:33:41.566Z",
+          "modelTarget": "player:giorgi-kvernadze:shots:2+"
+        }
+      },
+      "compatibility": {
+        "status": "BOOKMAKER_CONTRACT_VERIFIED_MODEL_PROBABILITY_UNAVAILABLE",
+        "reason": "Contratto Sisal DUO riconciliato per partita, provider player ID, codice mercato e soglia; la probabilità V2 individuale non è applicata al DUO.",
+        "modelTarget": "player:giorgi-kvernadze:shots:2+",
+        "bookmakerTarget": "U/O TIRI TOTALI GIOCATORE (DUO) INC TS · KVERNADZE G. U/O 1.5 SOMMA TIRI TOTALI E SUO SOST. INCL. T.S."
+      },
+      "overlap": {
+        "overlapKey": "player-forecast:roma-frosinone-2026-27-md-17:giorgi-kvernadze:shots",
+        "semanticKeys": [
+          "prediction-v2-player:roma-frosinone-2026-27-md-17:giorgi-kvernadze:shots"
+        ]
+      },
+      "warnings": [
+        "DUO_PROBABILITY_NOT_VALIDATED",
+        "INDIVIDUAL_V2_NOT_APPLIED_TO_DUO"
+      ],
+      "risks": []
+    },
+    "forecastEvidence": {
+      "sources": [
+        "primary-shots"
+      ],
+      "role": "Attaccante",
+      "detailedRole": "Ala sinistra",
+      "expectedMinutes": 71.7,
+      "projectedShots": 2.1753,
+      "projectedShotsOnTarget": 0.6594,
+      "stability": "high",
+      "matchupEvidence": [
+        "canale left: 43%",
+        "10.5 tiri concessi/gara nel campione di sede",
+        "profilo W sperimentale o non attivo"
+      ],
+      "outsiderScore": null,
+      "outsiderConfidence": null,
+      "individualModelProbabilityPct": 63.94,
+      "individualModelTarget": "player:giorgi-kvernadze:shots:2+",
+      "appliedToDuo": false
+    },
+    "suggestionAnalysis": {
+      "version": 3,
+      "suggested": true,
+      "rank": 9,
+      "family": "shots",
+      "familyLabel": "Tiri totali",
+      "criteria": "APPROVED_BASELINE_PLUS_STRUCTURED_READING_V2_NO_EV_GATE",
+      "reasons": [],
+      "conservativeExpectedValuePct": null,
+      "canonicalThresholdIdentity": "shots:player:giorgi-kvernadze:over",
+      "resultThesisIdentity": null,
+      "rankingMode": "reading-v2-structured",
+      "rankingTuple": null,
+      "heuristicDisclosure": "Soglia letta dalla previsione individuale V2; quota riferita al contratto Sisal DUO. Probabilità DUO ed EV non disponibili.",
+      "quoteAvailability": "AVAILABLE_AT_SNAPSHOT",
+      "baselineApproved": false
+    },
+    "scenarioAnalysis": {
+      "version": 1,
+      "classification": "NOT_DETERMINABLE",
+      "label": "Non determinabile dai dati disponibili",
+      "prevalentOutcome": "1",
+      "compatibleOutcomes": null,
+      "pushOutcomes": [],
+      "basis": "NOT_MODELLED",
+      "eventKey": null,
+      "eventProbabilityPct": null,
+      "scoreMask": null,
+      "reason": "La probabilità specifica non è disponibile; la relazione con lo scenario prevalente non viene stimata."
+    },
+    "catalogOrder": 118,
+    "isOutsider": false
   }
 ]
