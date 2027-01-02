@@ -1240,6 +1240,24 @@
       "provider": "ESPN",
       "sourceType": "match-report-stats",
       "retrievedAt": "2027-01-02"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014",
+      "provider": "ESPN",
+      "sourceType": "match-report-stats",
+      "retrievedAt": "2027-01-02"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875042",
+      "provider": "ESPN",
+      "sourceType": "match-report-stats",
+      "retrievedAt": "2027-01-02"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875057",
+      "provider": "ESPN",
+      "sourceType": "match-report-stats",
+      "retrievedAt": "2027-01-02"
     }
   ],
   "matches": [
@@ -147626,8 +147644,8 @@
           "player": "Djibril Sow",
           "team": "genoa",
           "minute": 24,
-          "assist": null,
-          "assistPlayerId": null,
+          "assist": "Hamed Traoré",
+          "assistPlayerId": "hamed-traore",
           "ownGoal": false,
           "penalty": false
         },
@@ -147636,8 +147654,8 @@
           "player": "Alessandro Sugamele",
           "team": "cagliari",
           "minute": 28,
-          "assist": null,
-          "assistPlayerId": null,
+          "assist": "Michel Adopo",
+          "assistPlayerId": "michel-adopo",
           "ownGoal": false,
           "penalty": false
         },
@@ -147646,8 +147664,8 @@
           "player": "Alessandro Sugamele",
           "team": "cagliari",
           "minute": 47,
-          "assist": null,
-          "assistPlayerId": null,
+          "assist": "Alessandro Romano",
+          "assistPlayerId": "alessandro-romano",
           "ownGoal": false,
           "penalty": false
         }
@@ -147659,8 +147677,55 @@
           "team": "cagliari",
           "minute": 32,
           "card": "yellow",
+          "sourceEventType": "yellow-card",
           "period": "firstHalf",
-          "postMatchEvent": false
+          "sourceClock": {
+            "value": 1909,
+            "displayValue": "32'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875057"
+          },
+          "postMatchEvent": false,
+          "playerName": "Adam Obert",
+          "teamId": "cagliari",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "samuel-wiafe",
+          "player": "Samuel Wiafe",
+          "team": "genoa",
+          "minute": 85,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "secondHalf",
+          "sourceClock": {
+            "value": 5052,
+            "displayValue": "85'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875057"
+          },
+          "postMatchEvent": false,
+          "playerName": "Samuel Wiafe",
+          "teamId": "genoa",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
         },
         {
           "playerId": "elia-caprile",
@@ -147668,112 +147733,121 @@
           "team": "cagliari",
           "minute": 89,
           "card": "yellow",
+          "sourceEventType": "yellow-card",
           "period": "secondHalf",
-          "postMatchEvent": false
+          "sourceClock": {
+            "value": 5329,
+            "displayValue": "89'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875057"
+          },
+          "postMatchEvent": false,
+          "playerName": "Elia Caprile",
+          "teamId": "cagliari",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
         }
       ],
       "substitutions": [
         {
           "team": "genoa",
           "minute": 50,
-          "playerOutId": "djibril-sow",
+          "playerIn": "Alexsandro Amorim",
           "playerInId": "alexsandro-amorim",
           "playerOut": "Djibril Sow",
-          "playerIn": "Alexsandro Amorim"
+          "playerOutId": "djibril-sow"
         },
         {
           "team": "genoa",
           "minute": 62,
-          "playerOutId": "leo-stigard",
+          "playerIn": "El Shaarawy",
           "playerInId": "el-shaarawy",
           "playerOut": "Leo Østigard",
-          "playerIn": "El Shaarawy"
+          "playerOutId": "leo-stigard"
         },
         {
           "team": "genoa",
           "minute": 62,
-          "playerOutId": "hamed-traore",
+          "playerIn": "Tommaso Baldanzi",
           "playerInId": "tommaso-baldanzi",
           "playerOut": "Hamed Traoré",
-          "playerIn": "Tommaso Baldanzi"
+          "playerOutId": "hamed-traore"
         },
         {
           "team": "cagliari",
           "minute": 64,
-          "playerOutId": "alessandro-romano",
+          "playerIn": "Nicola Grandu",
           "playerInId": "nicola-grandu",
           "playerOut": "Alessandro Romano",
-          "playerIn": "Nicola Grandu"
+          "playerOutId": "alessandro-romano"
         },
         {
           "team": "cagliari",
           "minute": 76,
-          "playerOutId": "daniel-maldini",
+          "playerIn": "Paul Mendy",
           "playerInId": "paul-mendy",
           "playerOut": "Daniel Maldini",
-          "playerIn": "Paul Mendy"
+          "playerOutId": "daniel-maldini"
         },
         {
           "team": "genoa",
           "minute": 80,
-          "playerOutId": "mario-mitaj",
+          "playerIn": "Ethan Meichtry",
           "playerInId": "ethan-meichtry",
           "playerOut": "Mario Mitaj",
-          "playerIn": "Ethan Meichtry"
+          "playerOutId": "mario-mitaj"
         },
         {
           "team": "genoa",
           "minute": 80,
-          "playerOutId": "mikael-ellertsson",
+          "playerIn": "David Puczka",
           "playerInId": "david-puczka",
           "playerOut": "Mikael Ellertsson",
-          "playerIn": "David Puczka"
+          "playerOutId": "mikael-ellertsson"
         },
         {
           "team": "cagliari",
           "minute": 87,
-          "playerOutId": "jacopo-fazzini",
+          "playerIn": "Alieu Fadera",
           "playerInId": "alieu-fadera",
           "playerOut": "Jacopo Fazzini",
-          "playerIn": "Alieu Fadera"
+          "playerOutId": "jacopo-fazzini"
         },
         {
           "team": "cagliari",
           "minute": 87,
-          "playerOutId": "adam-obert",
+          "playerIn": "Giuseppe Aurelio",
           "playerInId": "giuseppe-aurelio",
           "playerOut": "Adam Obert",
-          "playerIn": "Giuseppe Aurelio"
+          "playerOutId": "adam-obert"
         },
         {
           "team": "cagliari",
           "minute": 87,
-          "playerOutId": "michel-adopo",
+          "playerIn": "Roberto Gagliardini",
           "playerInId": "roberto-gagliardini",
           "playerOut": "Michel Adopo",
-          "playerIn": "Roberto Gagliardini"
+          "playerOutId": "michel-adopo"
         }
       ],
       "didNotPlay": {
         "home": [
           {
-            "playerId": "alen-sherri",
-            "player": "Alen Sherri",
-            "team": "cagliari"
-          },
-          {
-            "playerId": "boris-radunovic",
-            "player": "Boris Radunovic",
+            "playerId": "yael-trepy",
+            "player": "Yael Trepy",
             "team": "cagliari"
           },
           {
             "playerId": "riyad-idrissi",
             "player": "Riyad Idrissi",
-            "team": "cagliari"
-          },
-          {
-            "playerId": "yael-trepy",
-            "player": "Yael Trepy",
             "team": "cagliari"
           },
           {
@@ -147787,30 +147861,40 @@
             "team": "cagliari"
           },
           {
-            "playerId": "ivan-sulev",
-            "player": "Ivan Sulev",
+            "playerId": null,
+            "player": "Demi Akarakiri",
+            "team": "cagliari"
+          },
+          {
+            "playerId": null,
+            "player": "Enoch Mawassa Nkazi",
+            "team": "cagliari"
+          },
+          {
+            "playerId": "alen-sherri",
+            "player": "Alen Sherri",
+            "team": "cagliari"
+          },
+          {
+            "playerId": "boris-radunovic",
+            "player": "Boris Radunovic",
             "team": "cagliari"
           },
           {
             "playerId": "yanis-massolin",
             "player": "Yanis Massolin",
             "team": "cagliari"
+          },
+          {
+            "playerId": "ivan-sulev",
+            "player": "Ivan Sulev",
+            "team": "cagliari"
           }
         ],
         "away": [
           {
-            "playerId": "daniele-sommariva",
-            "player": "Daniele Sommariva",
-            "team": "genoa"
-          },
-          {
-            "playerId": "franz-stolz",
-            "player": "Franz Stolz",
-            "team": "genoa"
-          },
-          {
-            "playerId": "ehizibue",
-            "player": "Ehizibue",
+            "playerId": "morten-frendrup",
+            "player": "Morten Frendrup",
             "team": "genoa"
           },
           {
@@ -147819,18 +147903,8 @@
             "team": "genoa"
           },
           {
-            "playerId": "elias-havel",
-            "player": "Elias Havel",
-            "team": "genoa"
-          },
-          {
             "playerId": "stefano-sabelli",
             "player": "Stefano Sabelli",
-            "team": "genoa"
-          },
-          {
-            "playerId": "morten-frendrup",
-            "player": "Morten Frendrup",
             "team": "genoa"
           },
           {
@@ -147839,8 +147913,28 @@
             "team": "genoa"
           },
           {
+            "playerId": "franz-stolz",
+            "player": "Franz Stolz",
+            "team": "genoa"
+          },
+          {
+            "playerId": "daniele-sommariva",
+            "player": "Daniele Sommariva",
+            "team": "genoa"
+          },
+          {
             "playerId": "lorenzo-venturino",
             "player": "Lorenzo Venturino",
+            "team": "genoa"
+          },
+          {
+            "playerId": "elias-havel",
+            "player": "Elias Havel",
+            "team": "genoa"
+          },
+          {
+            "playerId": "ehizibue",
+            "player": "Ehizibue",
             "team": "genoa"
           }
         ]
@@ -147851,30 +147945,68 @@
           "shotsOnTarget": 4,
           "fouls": 13,
           "corners": 3,
-          "possessionPct": 46.1,
+          "possessionPct": 45.9,
           "yellowCards": 2,
           "redCards": 0,
           "offsides": 2,
           "saves": 3,
           "passes": 406,
-          "accuratePasses": 322,
-          "hitWoodwork": null,
-          "expectedGoals": null
+          "accuratePasses": 321,
+          "hitWoodwork": 0,
+          "expectedGoals": null,
+          "secondYellowCards": 0,
+          "straightRedCards": 0,
+          "disciplinaryAggregation": {
+            "value": {
+              "yellowCards": 2,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "knownComponents": {
+              "yellowCards": 2,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "coverage": "COMPLETE",
+            "eventCount": 2,
+            "observedEventCount": 2,
+            "sanctionCount": 2,
+            "unknownEvents": 0
+          }
         },
         "away": {
           "shots": 13,
           "shotsOnTarget": 4,
           "fouls": 14,
           "corners": 3,
-          "possessionPct": 53.9,
+          "possessionPct": 54.1,
           "yellowCards": 1,
           "redCards": 0,
           "offsides": 1,
           "saves": 2,
-          "passes": 469,
-          "accuratePasses": 380,
-          "hitWoodwork": null,
-          "expectedGoals": null
+          "passes": 472,
+          "accuratePasses": 384,
+          "hitWoodwork": 1,
+          "expectedGoals": null,
+          "secondYellowCards": 0,
+          "straightRedCards": 0,
+          "disciplinaryAggregation": {
+            "value": {
+              "yellowCards": 1,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "knownComponents": {
+              "yellowCards": 1,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "coverage": "COMPLETE",
+            "eventCount": 1,
+            "observedEventCount": 1,
+            "sanctionCount": 1,
+            "unknownEvents": 0
+          }
         }
       },
       "playerStats": {
@@ -147888,50 +148020,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": 3,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "ze-pedro",
-            "player": "Zé Pedro",
-            "team": "cagliari",
-            "starter": true,
-            "minutes": 90,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "alessandro-deiola",
-            "player": "Alessandro Deiola",
-            "team": "cagliari",
-            "starter": true,
-            "minutes": 90,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "juan-rodriguez",
@@ -147942,14 +148038,32 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alessandro-deiola",
+            "player": "Alessandro Deiola",
+            "team": "cagliari",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
           },
           {
             "playerId": "adam-obert",
@@ -147960,32 +148074,32 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
-            "playerId": "michel-adopo",
-            "player": "Michel Adopo",
+            "playerId": "ze-pedro",
+            "player": "Zé Pedro",
             "team": "cagliari",
             "starter": true,
-            "minutes": 87,
+            "minutes": 90,
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "harry-winks",
@@ -147996,32 +148110,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 4,
+            "foulsWon": 3,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "alessandro-romano",
-            "player": "Alessandro Romano",
-            "team": "cagliari",
-            "starter": true,
-            "minutes": 64,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "jacopo-fazzini",
@@ -148032,32 +148128,32 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 2,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
-            "playerId": "daniel-maldini",
-            "player": "Daniel Maldini",
+            "playerId": "alessandro-romano",
+            "player": "Alessandro Romano",
             "team": "cagliari",
             "starter": true,
-            "minutes": 76,
+            "minutes": 64,
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 1,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "alessandro-sugamele",
@@ -148068,68 +148164,50 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 2,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 3,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 3,
+            "foulsWon": 3,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
-            "playerId": "nicola-grandu",
-            "player": "Nicola Grandu",
+            "playerId": "daniel-maldini",
+            "player": "Daniel Maldini",
             "team": "cagliari",
-            "starter": false,
-            "minutes": 26,
+            "starter": true,
+            "minutes": 76,
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 3,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
-            "playerId": "paul-mendy",
-            "player": "Paul Mendy",
+            "playerId": "michel-adopo",
+            "player": "Michel Adopo",
             "team": "cagliari",
-            "starter": false,
-            "minutes": 14,
+            "starter": true,
+            "minutes": 87,
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "alieu-fadera",
-            "player": "Alieu Fadera",
-            "team": "cagliari",
-            "starter": false,
-            "minutes": 3,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "giuseppe-aurelio",
@@ -148140,14 +148218,68 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "nicola-grandu",
+            "player": "Nicola Grandu",
+            "team": "cagliari",
+            "starter": false,
+            "minutes": 26,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "paul-mendy",
+            "player": "Paul Mendy",
+            "team": "cagliari",
+            "starter": false,
+            "minutes": 14,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alieu-fadera",
+            "player": "Alieu Fadera",
+            "team": "cagliari",
+            "starter": false,
+            "minutes": 3,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
           },
           {
             "playerId": "roberto-gagliardini",
@@ -148158,14 +148290,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           }
         ],
         "away": [
@@ -148178,32 +148310,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": 2,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "alessandro-marcandalli",
-            "player": "Alessandro Marcandalli",
-            "team": "genoa",
-            "starter": true,
-            "minutes": 90,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "leo-stigard",
@@ -148214,14 +148328,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "johan-vasquez",
@@ -148232,68 +148346,32 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
-            "playerId": "mikael-ellertsson",
-            "player": "Mikael Ellertsson",
-            "team": "genoa",
-            "starter": true,
-            "minutes": 80,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "samuel-wiafe",
-            "player": "Samuel Wiafe",
+            "playerId": "alessandro-marcandalli",
+            "player": "Alessandro Marcandalli",
             "team": "genoa",
             "starter": true,
             "minutes": 90,
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "djibril-sow",
-            "player": "Djibril Sow",
-            "team": "genoa",
-            "starter": true,
-            "minutes": 50,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 1,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "hamed-traore",
@@ -148304,14 +148382,50 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 3,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "samuel-wiafe",
+            "player": "Samuel Wiafe",
+            "team": "genoa",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 3,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 2,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "djibril-sow",
+            "player": "Djibril Sow",
+            "team": "genoa",
+            "starter": true,
+            "minutes": 50,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 1,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
           },
           {
             "playerId": "mario-mitaj",
@@ -148322,14 +148436,32 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 2,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "mikael-ellertsson",
+            "player": "Mikael Ellertsson",
+            "team": "genoa",
+            "starter": true,
+            "minutes": 80,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
           },
           {
             "playerId": "lorenzo-lucca",
@@ -148340,14 +148472,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 3,
+            "foulsWon": 2,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "milutin-osmajic",
@@ -148358,50 +148490,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 3,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "alexsandro-amorim",
-            "player": "Alexsandro Amorim",
-            "team": "genoa",
-            "starter": false,
-            "minutes": 40,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
-          },
-          {
-            "playerId": "el-shaarawy",
-            "player": "El Shaarawy",
-            "team": "genoa",
-            "starter": false,
-            "minutes": 28,
-            "minutesStatus": "estimated-regulation-time",
-            "rating": null,
-            "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
-            "expectedGoals": null,
-            "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 1
           },
           {
             "playerId": "tommaso-baldanzi",
@@ -148412,14 +148508,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "ethan-meichtry",
@@ -148430,14 +148526,14 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
           },
           {
             "playerId": "david-puczka",
@@ -148448,31 +148544,2163 @@
             "minutesStatus": "estimated-regulation-time",
             "rating": null,
             "goals": 0,
-            "assists": null,
-            "shots": null,
-            "shotsOnTarget": null,
-            "foulsCommitted": null,
-            "foulsWon": null,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
             "expectedGoals": null,
             "saves": null,
-            "hitWoodwork": null
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alexsandro-amorim",
+            "player": "Alexsandro Amorim",
+            "team": "genoa",
+            "starter": false,
+            "minutes": 40,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "el-shaarawy",
+            "player": "El Shaarawy",
+            "team": "genoa",
+            "starter": false,
+            "minutes": 28,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
           }
         ]
       },
-      "sourceUrl": "https://www.italpress.com/pagelle-voti-tabellino-cagliari-genoa-gol-marcatori-serie-a/",
-      "attendance": null,
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875057",
+      "attendance": 0,
       "mvp": null,
       "coverage": {
         "teamStats": "partial",
         "playerStats": "partial",
         "participation": "available",
-        "bookings": "partial",
+        "bookings": "complete",
         "substitutions": "complete",
         "teamMarketSubjects": "canonical",
-        "note": "Risultato finale e partecipazioni verificati. Tiri, tiri in porta, falli e pali/traverse individuali N/D; ammonizioni individuali parziali. Minuti stimati sui 90 regolamentari. Nessuna liquidazione certificata."
+        "note": "Referto finale disponibile, inclusi pali/traverse verificati con cronaca completa e totale dei tiri riconciliato. Minuti stimati sui 90 regolamentari; xG e valutazioni non disponibili. Nessuna liquidazione certificata.",
+        "woodworkVerification": {
+          "status": "verified-attributed",
+          "method": "complete-commentary-all-shots-reconciled",
+          "shotEvents": 25,
+          "teamShots": 25,
+          "periodsComplete": true,
+          "woodworkEvents": 1
+        }
       },
       "rawSnapshot": "data/raw/results/serie-a/2027-01-02/cagliari-genoa-2026-27-md-17.json.gz",
-      "retrievedAt": "2027-01-02T15:05:15.164Z"
+      "retrievedAt": "2027-01-02T17:36:02.510Z"
+    },
+    {
+      "matchId": "fiorentina-lazio-2026-27-md-17",
+      "status": "finished",
+      "score": {
+        "home": 5,
+        "away": 2
+      },
+      "halfTimeScore": {
+        "home": 2,
+        "away": 1
+      },
+      "formations": {
+        "home": "4-3-3",
+        "away": "4-3-3"
+      },
+      "scorers": [
+        {
+          "playerId": "mateo-pellegrino",
+          "player": "Mateo Pellegrino",
+          "team": "fiorentina",
+          "minute": 5,
+          "assist": "Alieu Njie",
+          "assistPlayerId": "alieu-njie",
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "gnonto",
+          "player": "Gnonto",
+          "team": "fiorentina",
+          "minute": 12,
+          "assist": null,
+          "assistPlayerId": null,
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "davide-frattesi",
+          "player": "Davide Frattesi",
+          "team": "lazio",
+          "minute": 24,
+          "assist": "Nuno Tavares",
+          "assistPlayerId": "nuno-tavares",
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "mateo-pellegrino",
+          "player": "Mateo Pellegrino",
+          "team": "fiorentina",
+          "minute": 49,
+          "assist": null,
+          "assistPlayerId": null,
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "mateo-pellegrino",
+          "player": "Mateo Pellegrino",
+          "team": "fiorentina",
+          "minute": 53,
+          "assist": "Gnonto",
+          "assistPlayerId": "gnonto",
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "cher-ndour",
+          "player": "Cher Ndour",
+          "team": "fiorentina",
+          "minute": 64,
+          "assist": "Álex Jiménez",
+          "assistPlayerId": "alex-jimenez",
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "kenneth-taylor",
+          "player": "Kenneth Taylor",
+          "team": "lazio",
+          "minute": 84,
+          "assist": null,
+          "assistPlayerId": null,
+          "ownGoal": false,
+          "penalty": true
+        }
+      ],
+      "bookings": [
+        {
+          "playerId": "nicolo-fagioli",
+          "player": "Nicolò Fagioli",
+          "team": "fiorentina",
+          "minute": 20,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "firstHalf",
+          "sourceClock": {
+            "value": 1167,
+            "displayValue": "20'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014"
+          },
+          "postMatchEvent": false,
+          "playerName": "Nicolò Fagioli",
+          "teamId": "fiorentina",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "dodo",
+          "player": "Dodô",
+          "team": "fiorentina",
+          "minute": 36,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "firstHalf",
+          "sourceClock": {
+            "value": 2153,
+            "displayValue": "36'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014"
+          },
+          "postMatchEvent": false,
+          "playerName": "Dodô",
+          "teamId": "fiorentina",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "gnonto",
+          "player": "Gnonto",
+          "team": "fiorentina",
+          "minute": 51,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "secondHalf",
+          "sourceClock": {
+            "value": 3030,
+            "displayValue": "51'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014"
+          },
+          "postMatchEvent": false,
+          "playerName": "Gnonto",
+          "teamId": "fiorentina",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "tijjani-noslin",
+          "player": "Tijjani Noslin",
+          "team": "lazio",
+          "minute": 56,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "secondHalf",
+          "sourceClock": {
+            "value": 3301,
+            "displayValue": "56'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014"
+          },
+          "postMatchEvent": false,
+          "playerName": "Tijjani Noslin",
+          "teamId": "lazio",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "nuno-tavares",
+          "player": "Nuno Tavares",
+          "team": "lazio",
+          "minute": 56,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "secondHalf",
+          "sourceClock": {
+            "value": 3343,
+            "displayValue": "56'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014"
+          },
+          "postMatchEvent": false,
+          "playerName": "Nuno Tavares",
+          "teamId": "lazio",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "alfonso-pedraza",
+          "player": "Alfonso Pedraza",
+          "team": "lazio",
+          "minute": 71,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "secondHalf",
+          "sourceClock": {
+            "value": 4255,
+            "displayValue": "71'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014"
+          },
+          "postMatchEvent": false,
+          "playerName": "Alfonso Pedraza",
+          "teamId": "lazio",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        }
+      ],
+      "substitutions": [
+        {
+          "team": "fiorentina",
+          "minute": 41,
+          "playerIn": "Cher Ndour",
+          "playerInId": "cher-ndour",
+          "playerOut": "Marco Brescianini",
+          "playerOutId": "marco-brescianini"
+        },
+        {
+          "team": "lazio",
+          "minute": 51,
+          "playerIn": "Andrea Pinamonti",
+          "playerInId": "andrea-pinamonti",
+          "playerOut": "Mattia Zaccagni",
+          "playerOutId": "mattia-zaccagni"
+        },
+        {
+          "team": "lazio",
+          "minute": 55,
+          "playerIn": "Adam Marusic",
+          "playerInId": "adam-marusic",
+          "playerOut": "Oliver Provstgaard",
+          "playerOutId": "oliver-provstgaard"
+        },
+        {
+          "team": "lazio",
+          "minute": 55,
+          "playerIn": "Fisayo Dele-Bashiru",
+          "playerInId": "fisayo-dele-bashiru",
+          "playerOut": "Davide Frattesi",
+          "playerOutId": "davide-frattesi"
+        },
+        {
+          "team": "lazio",
+          "minute": 66,
+          "playerIn": "Matteo Cancellieri",
+          "playerInId": "matteo-cancellieri",
+          "playerOut": "Gustav Isaksen",
+          "playerOutId": "gustav-isaksen"
+        },
+        {
+          "team": "lazio",
+          "minute": 66,
+          "playerIn": "Alfonso Pedraza",
+          "playerInId": "alfonso-pedraza",
+          "playerOut": "Nuno Tavares",
+          "playerOutId": "nuno-tavares"
+        },
+        {
+          "team": "fiorentina",
+          "minute": 70,
+          "playerIn": "Marin Pongracic",
+          "playerInId": "marin-pongracic",
+          "playerOut": "Radu Dragusin",
+          "playerOutId": "radu-dragusin"
+        },
+        {
+          "team": "fiorentina",
+          "minute": 70,
+          "playerIn": "Franco Mastantuono",
+          "playerInId": "franco-mastantuono",
+          "playerOut": "Gnonto",
+          "playerOutId": "gnonto"
+        },
+        {
+          "team": "fiorentina",
+          "minute": 79,
+          "playerIn": "Beto",
+          "playerInId": "beto",
+          "playerOut": "Mateo Pellegrino",
+          "playerOutId": "mateo-pellegrino"
+        },
+        {
+          "team": "fiorentina",
+          "minute": 80,
+          "playerIn": "Goncalves P.",
+          "playerInId": "goncalves-p",
+          "playerOut": "Alieu Njie",
+          "playerOutId": "alieu-njie"
+        }
+      ],
+      "didNotPlay": {
+        "home": [
+          {
+            "playerId": null,
+            "player": "Brando Mazzeo",
+            "team": "fiorentina"
+          },
+          {
+            "playerId": "luca-ranieri",
+            "player": "Luca Ranieri",
+            "team": "fiorentina"
+          },
+          {
+            "playerId": "oliver-christensen",
+            "player": "Oliver Christensen",
+            "team": "fiorentina"
+          },
+          {
+            "playerId": "luca-lezzerini",
+            "player": "Luca Lezzerini",
+            "team": "fiorentina"
+          }
+        ],
+        "away": [
+          {
+            "playerId": "gudmundsson-a",
+            "player": "Gudmundsson A.",
+            "team": "lazio"
+          },
+          {
+            "playerId": "valerio-farcomeni",
+            "player": "Valerio Farcomeni",
+            "team": "lazio"
+          },
+          {
+            "playerId": "adrian-przyborek",
+            "player": "Adrian Przyborek",
+            "team": "lazio"
+          },
+          {
+            "playerId": "manuel-lazzari",
+            "player": "Manuel Lazzari",
+            "team": "lazio"
+          },
+          {
+            "playerId": "danilo-cataldi",
+            "player": "Danilo Cataldi",
+            "team": "lazio"
+          },
+          {
+            "playerId": "edoardo-motta",
+            "player": "Edoardo Motta",
+            "team": "lazio"
+          },
+          {
+            "playerId": "luca-pellegrini",
+            "player": "Luca Pellegrini",
+            "team": "lazio"
+          },
+          {
+            "playerId": "federico-serra",
+            "player": "Federico Serra",
+            "team": "lazio"
+          },
+          {
+            "playerId": "davide-renzetti",
+            "player": "Davide Renzetti",
+            "team": "lazio"
+          },
+          {
+            "playerId": "ricardo-bordon",
+            "player": "Ricardo Bordon",
+            "team": "lazio"
+          }
+        ]
+      },
+      "teamStats": {
+        "home": {
+          "shots": 18,
+          "shotsOnTarget": 8,
+          "fouls": 16,
+          "corners": 11,
+          "possessionPct": 42,
+          "yellowCards": 3,
+          "redCards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "passes": 313,
+          "accuratePasses": 261,
+          "hitWoodwork": 0,
+          "expectedGoals": null,
+          "secondYellowCards": 0,
+          "straightRedCards": 0,
+          "disciplinaryAggregation": {
+            "value": {
+              "yellowCards": 3,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "knownComponents": {
+              "yellowCards": 3,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "coverage": "COMPLETE",
+            "eventCount": 3,
+            "observedEventCount": 3,
+            "sanctionCount": 3,
+            "unknownEvents": 0
+          }
+        },
+        "away": {
+          "shots": 21,
+          "shotsOnTarget": 5,
+          "fouls": 11,
+          "corners": 4,
+          "possessionPct": 58,
+          "yellowCards": 3,
+          "redCards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "passes": 453,
+          "accuratePasses": 387,
+          "hitWoodwork": 1,
+          "expectedGoals": null,
+          "secondYellowCards": 0,
+          "straightRedCards": 0,
+          "disciplinaryAggregation": {
+            "value": {
+              "yellowCards": 3,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "knownComponents": {
+              "yellowCards": 3,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "coverage": "COMPLETE",
+            "eventCount": 3,
+            "observedEventCount": 3,
+            "sanctionCount": 3,
+            "unknownEvents": 0
+          }
+        }
+      },
+      "playerStats": {
+        "home": [
+          {
+            "playerId": "david-de-gea",
+            "player": "David de Gea",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": 3,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "viery",
+            "player": "Viery",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "radu-dragusin",
+            "player": "Radu Dragusin",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 70,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alex-jimenez",
+            "player": "Álex Jiménez",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "dodo",
+            "player": "Dodô",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "nicolo-fagioli",
+            "player": "Nicolò Fagioli",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsWon": 2,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "arthur-atta",
+            "player": "Arthur Atta",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 2,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "marco-brescianini",
+            "player": "Marco Brescianini",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 41,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "mateo-pellegrino",
+            "player": "Mateo Pellegrino",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 79,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 3,
+            "assists": 0,
+            "shots": 5,
+            "shotsOnTarget": 3,
+            "foulsCommitted": 2,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alieu-njie",
+            "player": "Alieu Njie",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 80,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 1,
+            "shots": 3,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 3,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "gnonto",
+            "player": "Gnonto",
+            "team": "fiorentina",
+            "starter": true,
+            "minutes": 70,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 1,
+            "shots": 3,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "franco-mastantuono",
+            "player": "Franco Mastantuono",
+            "team": "fiorentina",
+            "starter": false,
+            "minutes": 20,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 3,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "goncalves-p",
+            "player": "Goncalves P.",
+            "team": "fiorentina",
+            "starter": false,
+            "minutes": 10,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "beto",
+            "player": "Beto",
+            "team": "fiorentina",
+            "starter": false,
+            "minutes": 11,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "marin-pongracic",
+            "player": "Marin Pongracic",
+            "team": "fiorentina",
+            "starter": false,
+            "minutes": 20,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "cher-ndour",
+            "player": "Cher Ndour",
+            "team": "fiorentina",
+            "starter": false,
+            "minutes": 49,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 4,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          }
+        ],
+        "away": [
+          {
+            "playerId": "christos-mandas",
+            "player": "Christos Mandas",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": 3,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "oliver-provstgaard",
+            "player": "Oliver Provstgaard",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 55,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "diogo-leite",
+            "player": "Diogo Leite",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 3,
+            "foulsWon": 3,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "nuno-tavares",
+            "player": "Nuno Tavares",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 66,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 1,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "romano-floriani",
+            "player": "Romano Floriani",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "reda-belahyane",
+            "player": "Reda Belahyane",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "kenneth-taylor",
+            "player": "Kenneth Taylor",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 4,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "davide-frattesi",
+            "player": "Davide Frattesi",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 55,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 3,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "tijjani-noslin",
+            "player": "Tijjani Noslin",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 3,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "mattia-zaccagni",
+            "player": "Mattia Zaccagni",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 51,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsWon": 2,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "gustav-isaksen",
+            "player": "Gustav Isaksen",
+            "team": "lazio",
+            "starter": true,
+            "minutes": 66,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 5,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 4,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 1
+          },
+          {
+            "playerId": "andrea-pinamonti",
+            "player": "Andrea Pinamonti",
+            "team": "lazio",
+            "starter": false,
+            "minutes": 39,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "adam-marusic",
+            "player": "Adam Marusic",
+            "team": "lazio",
+            "starter": false,
+            "minutes": 35,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alfonso-pedraza",
+            "player": "Alfonso Pedraza",
+            "team": "lazio",
+            "starter": false,
+            "minutes": 24,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "matteo-cancellieri",
+            "player": "Matteo Cancellieri",
+            "team": "lazio",
+            "starter": false,
+            "minutes": 24,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "fisayo-dele-bashiru",
+            "player": "Fisayo Dele-Bashiru",
+            "team": "lazio",
+            "starter": false,
+            "minutes": 35,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          }
+        ]
+      },
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875014",
+      "attendance": 0,
+      "mvp": null,
+      "coverage": {
+        "teamStats": "partial",
+        "playerStats": "partial",
+        "participation": "available",
+        "bookings": "complete",
+        "substitutions": "complete",
+        "teamMarketSubjects": "canonical",
+        "note": "Referto finale disponibile, inclusi pali/traverse verificati con cronaca completa e totale dei tiri riconciliato. Minuti stimati sui 90 regolamentari; xG e valutazioni non disponibili. Nessuna liquidazione certificata.",
+        "woodworkVerification": {
+          "status": "verified-attributed",
+          "method": "complete-commentary-all-shots-reconciled",
+          "shotEvents": 39,
+          "teamShots": 39,
+          "periodsComplete": true,
+          "woodworkEvents": 1
+        }
+      },
+      "rawSnapshot": "data/raw/results/serie-a/2027-01-02/fiorentina-lazio-2026-27-md-17.json.gz",
+      "retrievedAt": "2027-01-02T17:24:43.473Z"
+    },
+    {
+      "matchId": "torino-venezia-2026-27-md-17",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "halfTimeScore": {
+        "home": 1,
+        "away": 1
+      },
+      "formations": {
+        "home": "3-5-2",
+        "away": "3-5-2"
+      },
+      "scorers": [
+        {
+          "playerId": "cesare-casadei",
+          "player": "Cesare Casadei",
+          "team": "torino",
+          "minute": 7,
+          "assist": "Gvidas Gineitis",
+          "assistPlayerId": "gvidas-gineitis",
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "enrique-perez",
+          "player": "Enrique Perez",
+          "team": "venezia",
+          "minute": 29,
+          "assist": "John Yeboah",
+          "assistPlayerId": "john-yeboah",
+          "ownGoal": false,
+          "penalty": false
+        },
+        {
+          "playerId": "che-adams",
+          "player": "Ché Adams",
+          "team": "torino",
+          "minute": 86,
+          "assist": "Nicolò Fortini",
+          "assistPlayerId": "nicolo-fortini",
+          "ownGoal": false,
+          "penalty": false
+        }
+      ],
+      "bookings": [
+        {
+          "playerId": "patterson",
+          "player": "Patterson",
+          "team": "torino",
+          "minute": 36,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "firstHalf",
+          "sourceClock": {
+            "value": 2120,
+            "displayValue": "36'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875042"
+          },
+          "postMatchEvent": false,
+          "playerName": "Patterson",
+          "teamId": "torino",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "pietro-pellegri",
+          "player": "Pietro Pellegri",
+          "team": "torino",
+          "minute": 43,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "firstHalf",
+          "sourceClock": {
+            "value": 2525,
+            "displayValue": "43'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875042"
+          },
+          "postMatchEvent": false,
+          "playerName": "Pietro Pellegri",
+          "teamId": "torino",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "redouane-halhal",
+          "player": "Redouane Halhal",
+          "team": "venezia",
+          "minute": 43,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "firstHalf",
+          "sourceClock": {
+            "value": 2526,
+            "displayValue": "43'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875042"
+          },
+          "postMatchEvent": false,
+          "playerName": "Redouane Halhal",
+          "teamId": "venezia",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        },
+        {
+          "playerId": "matteo-dagasso",
+          "player": "Matteo Dagasso",
+          "team": "venezia",
+          "minute": 57,
+          "card": "yellow",
+          "sourceEventType": "yellow-card",
+          "period": "secondHalf",
+          "sourceClock": {
+            "value": 3419,
+            "displayValue": "57'"
+          },
+          "source": {
+            "provider": "ESPN",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875042"
+          },
+          "postMatchEvent": false,
+          "playerName": "Matteo Dagasso",
+          "teamId": "venezia",
+          "addedTime": null,
+          "eventType": "yellow",
+          "eventOrder": null,
+          "participationStatus": "PLAYED",
+          "onPitchAtEvent": true,
+          "benchEvent": false,
+          "classificationConfidence": "SOURCE_EXPLICIT",
+          "contextSource": "verified-lineup-and-substitutions"
+        }
+      ],
+      "substitutions": [
+        {
+          "team": "torino",
+          "minute": 45,
+          "playerIn": "Kian Fitz-Jim",
+          "playerInId": "kian-fitz-jim",
+          "playerOut": "Emirhan Ilkhan",
+          "playerOutId": "emirhan-ilkhan"
+        },
+        {
+          "team": "venezia",
+          "minute": 45,
+          "playerIn": "Joel Schingtienne",
+          "playerInId": "joel-schingtienne",
+          "playerOut": "Redouane Halhal",
+          "playerOutId": "redouane-halhal"
+        },
+        {
+          "team": "torino",
+          "minute": 61,
+          "playerIn": "Giovanni Simeone",
+          "playerInId": "giovanni-simeone",
+          "playerOut": "Pietro Pellegri",
+          "playerOutId": "pietro-pellegri"
+        },
+        {
+          "team": "venezia",
+          "minute": 61,
+          "playerIn": "Gianluca Busio",
+          "playerInId": "gianluca-busio",
+          "playerOut": "Matteo Dagasso",
+          "playerOutId": "matteo-dagasso"
+        },
+        {
+          "team": "venezia",
+          "minute": 61,
+          "playerIn": "Albion Rrahmani",
+          "playerInId": "albion-rrahmani",
+          "playerOut": "John Yeboah",
+          "playerOutId": "john-yeboah"
+        },
+        {
+          "team": "torino",
+          "minute": 68,
+          "playerIn": "Nikola Vlasic",
+          "playerInId": "nikola-vlasic",
+          "playerOut": "Braganca",
+          "playerOutId": "braganca"
+        },
+        {
+          "team": "torino",
+          "minute": 68,
+          "playerIn": "Nicolò Fortini",
+          "playerInId": "nicolo-fortini",
+          "playerOut": "Alessio Cacciamani",
+          "playerOutId": "alessio-cacciamani"
+        },
+        {
+          "team": "torino",
+          "minute": 73,
+          "playerIn": "Gaetano Oristanio",
+          "playerInId": "gaetano-oristanio",
+          "playerOut": "Patterson",
+          "playerOutId": "patterson"
+        },
+        {
+          "team": "venezia",
+          "minute": 82,
+          "playerIn": "Andrea Adorante",
+          "playerInId": "andrea-adorante",
+          "playerOut": "Akor Adams",
+          "playerOutId": "akor-adams"
+        },
+        {
+          "team": "venezia",
+          "minute": 83,
+          "playerIn": "Thorir Johann Helgason",
+          "playerInId": "thorir-johann-helgason",
+          "playerOut": "Enrique Perez",
+          "playerOutId": "enrique-perez"
+        }
+      ],
+      "didNotPlay": {
+        "home": [
+          {
+            "playerId": "zakaria-aboukhlal",
+            "player": "Zakaria Aboukhlal",
+            "team": "torino"
+          },
+          {
+            "playerId": "diego-mascardi",
+            "player": "Diego Mascardi",
+            "team": "torino"
+          },
+          {
+            "playerId": "lapo-siviero",
+            "player": "Lapo Siviero",
+            "team": "torino"
+          },
+          {
+            "playerId": "sandro-kulenovic",
+            "player": "Sandro Kulenović",
+            "team": "torino"
+          },
+          {
+            "playerId": "manuel-carrascosa",
+            "player": "Manuel Carrascosa Moreno",
+            "team": "torino"
+          },
+          {
+            "playerId": "cristiano-biraghi",
+            "player": "Cristiano Biraghi",
+            "team": "torino"
+          }
+        ],
+        "away": [
+          {
+            "playerId": "bartol-franjic",
+            "player": "Bartol Franjic",
+            "team": "venezia"
+          },
+          {
+            "playerId": "thierry-correia",
+            "player": "Thierry Correia",
+            "team": "venezia"
+          },
+          {
+            "playerId": "ale-gomes",
+            "player": "Ale Gomes",
+            "team": "venezia"
+          },
+          {
+            "playerId": "rufai-mohammed",
+            "player": "Rufai Mohammed",
+            "team": "venezia"
+          },
+          {
+            "playerId": null,
+            "player": "Lamine Dabo",
+            "team": "venezia"
+          },
+          {
+            "playerId": "fernandez-t",
+            "player": "Fernandez T.",
+            "team": "venezia"
+          },
+          {
+            "playerId": "ridgeciano-haps",
+            "player": "Ridgeciano Haps",
+            "team": "venezia"
+          },
+          {
+            "playerId": "lion-lauberbach",
+            "player": "Lion Lauberbach",
+            "team": "venezia"
+          },
+          {
+            "playerId": "lorenzo-montipo",
+            "player": "Lorenzo Montipò",
+            "team": "venezia"
+          }
+        ]
+      },
+      "teamStats": {
+        "home": {
+          "shots": 16,
+          "shotsOnTarget": 4,
+          "fouls": 7,
+          "corners": 4,
+          "possessionPct": 60.7,
+          "yellowCards": 2,
+          "redCards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "passes": 539,
+          "accuratePasses": 467,
+          "hitWoodwork": 0,
+          "expectedGoals": null,
+          "secondYellowCards": 0,
+          "straightRedCards": 0,
+          "disciplinaryAggregation": {
+            "value": {
+              "yellowCards": 2,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "knownComponents": {
+              "yellowCards": 2,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "coverage": "COMPLETE",
+            "eventCount": 2,
+            "observedEventCount": 2,
+            "sanctionCount": 2,
+            "unknownEvents": 0
+          }
+        },
+        "away": {
+          "shots": 13,
+          "shotsOnTarget": 7,
+          "fouls": 6,
+          "corners": 3,
+          "possessionPct": 39.3,
+          "yellowCards": 2,
+          "redCards": 0,
+          "offsides": 5,
+          "saves": 2,
+          "passes": 351,
+          "accuratePasses": 269,
+          "hitWoodwork": 0,
+          "expectedGoals": null,
+          "secondYellowCards": 0,
+          "straightRedCards": 0,
+          "disciplinaryAggregation": {
+            "value": {
+              "yellowCards": 2,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "knownComponents": {
+              "yellowCards": 2,
+              "secondYellowCards": 0,
+              "straightRedCards": 0
+            },
+            "coverage": "COMPLETE",
+            "eventCount": 2,
+            "observedEventCount": 2,
+            "sanctionCount": 2,
+            "unknownEvents": 0
+          }
+        }
+      },
+      "playerStats": {
+        "home": [
+          {
+            "playerId": "lucas-perri",
+            "player": "Lucas Perri",
+            "team": "torino",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": 5,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "saul-coco",
+            "player": "Saúl Coco",
+            "team": "torino",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "gvidas-gineitis",
+            "player": "Gvidas Gineitis",
+            "team": "torino",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "pietro-comuzzo",
+            "player": "Pietro Comuzzo",
+            "team": "torino",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "braganca",
+            "player": "Braganca",
+            "team": "torino",
+            "starter": true,
+            "minutes": 68,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "cesare-casadei",
+            "player": "Cesare Casadei",
+            "team": "torino",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "emirhan-ilkhan",
+            "player": "Emirhan Ilkhan",
+            "team": "torino",
+            "starter": true,
+            "minutes": 45,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "alessio-cacciamani",
+            "player": "Alessio Cacciamani",
+            "team": "torino",
+            "starter": true,
+            "minutes": 68,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "patterson",
+            "player": "Patterson",
+            "team": "torino",
+            "starter": true,
+            "minutes": 73,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "pietro-pellegri",
+            "player": "Pietro Pellegri",
+            "team": "torino",
+            "starter": true,
+            "minutes": 61,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 2,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "che-adams",
+            "player": "Ché Adams",
+            "team": "torino",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 6,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 2,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "kian-fitz-jim",
+            "player": "Kian Fitz-Jim",
+            "team": "torino",
+            "starter": false,
+            "minutes": 45,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "nicolo-fortini",
+            "player": "Nicolò Fortini",
+            "team": "torino",
+            "starter": false,
+            "minutes": 22,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 1,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "gaetano-oristanio",
+            "player": "Gaetano Oristanio",
+            "team": "torino",
+            "starter": false,
+            "minutes": 17,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "nikola-vlasic",
+            "player": "Nikola Vlasic",
+            "team": "torino",
+            "starter": false,
+            "minutes": 22,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "giovanni-simeone",
+            "player": "Giovanni Simeone",
+            "team": "torino",
+            "starter": false,
+            "minutes": 29,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          }
+        ],
+        "away": [
+          {
+            "playerId": "filip-stankovic",
+            "player": "Filip Stankovic",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": 2,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "matias-moreno",
+            "player": "Matías Moreno",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 2,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "armel-bella-kotchap",
+            "player": "Armel Bella-Kotchap",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 1,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "redouane-halhal",
+            "player": "Redouane Halhal",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 45,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "toma-basic",
+            "player": "Toma Basic",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 3,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "enrique-perez",
+            "player": "Enrique Perez",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 83,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 1,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "matteo-dagasso",
+            "player": "Matteo Dagasso",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 61,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 1,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "antoine-hainaut",
+            "player": "Antoine Hainaut",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "pasquale-mazzocchi",
+            "player": "Pasquale Mazzocchi",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 90,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "john-yeboah",
+            "player": "John Yeboah",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 61,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 1,
+            "shots": 2,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "akor-adams",
+            "player": "Akor Adams",
+            "team": "venezia",
+            "starter": true,
+            "minutes": 82,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 4,
+            "shotsOnTarget": 2,
+            "foulsCommitted": 2,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "joel-schingtienne",
+            "player": "Joel Schingtienne",
+            "team": "venezia",
+            "starter": false,
+            "minutes": 45,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "gianluca-busio",
+            "player": "Gianluca Busio",
+            "team": "venezia",
+            "starter": false,
+            "minutes": 29,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 2,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "albion-rrahmani",
+            "player": "Albion Rrahmani",
+            "team": "venezia",
+            "starter": false,
+            "minutes": 29,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "andrea-adorante",
+            "player": "Andrea Adorante",
+            "team": "venezia",
+            "starter": false,
+            "minutes": 8,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          },
+          {
+            "playerId": "thorir-johann-helgason",
+            "player": "Thorir Johann Helgason",
+            "team": "venezia",
+            "starter": false,
+            "minutes": 7,
+            "minutesStatus": "estimated-regulation-time",
+            "rating": null,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsWon": 0,
+            "expectedGoals": null,
+            "saves": null,
+            "hitWoodwork": 0
+          }
+        ]
+      },
+      "sourceUrl": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875042",
+      "attendance": 0,
+      "mvp": null,
+      "coverage": {
+        "teamStats": "partial",
+        "playerStats": "partial",
+        "participation": "available",
+        "bookings": "complete",
+        "substitutions": "complete",
+        "teamMarketSubjects": "canonical",
+        "note": "Referto finale disponibile, inclusi pali/traverse verificati con cronaca completa e totale dei tiri riconciliato. Minuti stimati sui 90 regolamentari; xG e valutazioni non disponibili. Nessuna liquidazione certificata.",
+        "woodworkVerification": {
+          "status": "verified-zero",
+          "method": "complete-commentary-all-shots-reconciled",
+          "shotEvents": 29,
+          "teamShots": 29,
+          "periodsComplete": true
+        }
+      },
+      "rawSnapshot": "data/raw/results/serie-a/2027-01-02/torino-venezia-2026-27-md-17.json.gz",
+      "retrievedAt": "2027-01-02T17:24:43.480Z"
     }
   ],
   "disciplinaryInterpretation": {
