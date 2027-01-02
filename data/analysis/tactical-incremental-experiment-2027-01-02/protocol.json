@@ -1,0 +1,60 @@
+{
+  "createdAt": "2027-01-02T10:28:39.969Z",
+  "policyHash": "29927b2e47190a6bd0326a53f03050938e8f86244df167632a091494256ea3ed",
+  "policy": {
+    "version": "tactical-incremental-fixed-v1",
+    "production": false,
+    "promotionAllowed": false,
+    "primaryMetric": "goalLogLoss",
+    "secondaryMetrics": [
+      "goalMAE",
+      "outcomeLogLoss",
+      "outcomeBrier",
+      "over25LogLoss",
+      "bttsLogLoss"
+    ],
+    "variants": [
+      "baseline",
+      "weakness",
+      "matchup"
+    ],
+    "effect": 0.05,
+    "aggregation": "binary per receiving goal mean; no stacking",
+    "mapping": {
+      "compact-block": "OWN_ATTACK_MINUS",
+      "left-box-entry": "OPPONENT_ATTACK_PLUS",
+      "turnover-counter": "OPPONENT_ATTACK_PLUS"
+    },
+    "unknownMechanism": "ABSTAIN",
+    "weakness": "reviewed recurring; >=2 canonical fixtures; same season/competition; <=60 days; same observed coach cycle",
+    "strength": "same reviewed mechanism; UI eligibility including explicitly labelled single-match strength; no inference from generic volumes",
+    "primaryBaseline": "first sealed model-prospective snapshot; current method hashes; prospective capture before kickoff",
+    "secondaryBaseline": "latest valid timestamped current-engine archive; not code-attested or immutable",
+    "evidenceTimes": [
+      "publication-retrospective",
+      "internal-availability"
+    ],
+    "internalAvailability": "max(publication, registry verification, mechanism review); date-only requires next local day",
+    "outcomeSelection": "not based on scores; identical paired fixture sets; unknown outcomes never zero",
+    "fit": "NONE; fixed signed 5% hypothesis; no search or best-variant selection",
+    "minimumBootstrapMatchdays": 6,
+    "bootstrapIterations": 5000,
+    "seed": 20270102,
+    "prospective": "manual research run freezes eligible scheduled next-7-day comparisons once; no background hook",
+    "marketsNotTested": [
+      "individual shots/SOT",
+      "cards",
+      "DUO",
+      "corners",
+      "financial returns"
+    ],
+    "limitations": [
+      "Retrospective publication-date analysis uses classification reviewed after the outcomes.",
+      "No independent preregistration. A fixed effect is a hypothesis, not an estimated or validated coefficient.",
+      "Existing engine already contains matchup information; this tests only the incremental fixed overlay.",
+      "Few repeated teams and articles; fixtures/players are not independent sources of tactical information.",
+      "Archived rounded goal means reconstructed with the same scoreMatrix; rounding can differ from displayed percentages.",
+      "No numerical mapping from these qualitative mechanisms to individual player volumes is assumed."
+    ]
+  }
+}

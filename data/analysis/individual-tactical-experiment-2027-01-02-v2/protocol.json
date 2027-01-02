@@ -1,0 +1,57 @@
+{
+  "createdAt": "2027-01-02T10:43:09.151Z",
+  "policyHash": "9303ef729386756a8e6316b37b2d01bfd4cce887ce5160ef3ce579e59e00dca8",
+  "policy": {
+    "version": "individual-tactical-left-role-proxy-v2",
+    "production": false,
+    "promotionAllowed": false,
+    "primary": "weakness",
+    "variants": [
+      "baseline",
+      "roleControl",
+      "weakness",
+      "matchup"
+    ],
+    "primaryMetric": "fixtureMeanShotsCountLoss",
+    "secondaryMetrics": [
+      "shotsMAE",
+      "over15Brier",
+      "over15LogLoss"
+    ],
+    "baseline": "Serialized current joint starter-substitute means; complete shots budgets; includeShotsOnTarget generation; no legacy fallback",
+    "individualLink": "POSITIONAL_HYPOTHESIS_NOT_VALIDATED_ACTION_PROFILE",
+    "mechanism": "left-box-entry",
+    "eligibleRecipient": "expected starter; explicit sinistr* in detailedRole AND side left; FB/WB/CM/AM/W/LW known role code; CB excluded",
+    "weightBoost": 0.05,
+    "maximumIndividualChange": 0.05,
+    "training": "NONE; fixed positive 5% weight hypothesis, not optimized on outcomes",
+    "allocation": "bounded within existing starter shot budget; bench and expected minutes fixed; SOT fixed; known SOT is lower bound for shots",
+    "control": "same left-role allocation regardless of opponent tactical weakness; no tactical evidence used",
+    "abstainMechanisms": {
+      "turnover-counter": "NO_CANONICAL_PLAYER_TRANSITION_PROFILE",
+      "compact-block": "NO_INDIVIDUAL_BLOCK_RESPONSE_PROFILE_UNIFORM_FACTOR_CANCELS"
+    },
+    "observation": "Canonical playerId+teamId; observed shots including explicit DNP zero; unknown excluded; no missing-to-zero conversion",
+    "uncertainty": {
+      "unit": "MATCHDAY",
+      "minimumClusters": 6,
+      "iterations": 5000,
+      "seed": 20270102
+    },
+    "timeModes": [
+      "publication-retrospective",
+      "internal-availability"
+    ],
+    "prospective": "next seven days only; frozen with real clock before kickoff; first immutable; manual evaluation only",
+    "limitations": [
+      "Left-sided involvement does not establish who shoots: a left-side entry can serve a central finisher.",
+      "The experiment tests a positional proxy triggered by qualitative evidence, not a measured individual causal matchup.",
+      "No player style is inferred from generic CF/W/central fallback roles, shot locations or commentary names.",
+      "Existing individual engine already has matchup modifiers; the role-only control exposes a generic positional effect.",
+      "Publication replay uses mechanisms reviewed after historical outcomes; strict acquisition/review timing is separate.",
+      "Archived joint-model version is verified on payload, but all historical budget-builder/input hashes are not preserved; not an exact replay of today's minute estimator.",
+      "Poisson count loss scores the predicted means. It does not validate starter/substitute mixtures, betting contracts or profitability.",
+      "Single-match opponent strengths retain their scope; matchup means matched mechanism, not demonstrated future advantage."
+    ]
+  }
+}

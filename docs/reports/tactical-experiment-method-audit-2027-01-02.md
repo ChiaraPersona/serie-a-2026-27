@@ -1,0 +1,31 @@
+# Audit del metodo: problemi documentati e matchup tattici
+
+Verifica statica locale del 2 gennaio 2027. Nessun builder, importatore o motore operativo eseguito. Questa nota riguarda la validità del confronto; i risultati numerici sono nel report dell'esperimento.
+
+## Copertura effettiva
+
+La proiezione corrente contiene 128 riscontri qualitativi, dei quali 65 difensivi. Soltanto quattro riscontri difensivi hanno scope `recurring`, almeno due fixture canoniche e un meccanismo verificato: destra difensiva di Lazio e Roma (`left-box-entry`), transizioni subite dalla Roma (`turnover-counter`), difficoltà del Milan contro difese schierate (`compact-block`). Nessuna criticità Champions supera questo criterio. Non promuovere gli episodi singoli raggruppandoli per categoria. Riferimenti: `data/generated/current-tactical-evidence-2026-27.json`; `js/pages/reading-detail/tactical-matchups.mjs`, funzioni `groupsFor`, `currentHypotheses`.
+
+Un'assenza di evidenza resta N/D, non diventa assenza di problemi. La coincidenza di categoria non basta per un matchup: servono lo stesso meccanismo verificato nelle due squadre, stessa stagione e competizione, finestra massima di 60 giorni e compatibilità del ciclo tecnico. Le debolezze sono orientate diversamente: `compact-block` riguarda l'attacco della squadra debole; `left-box-entry` e `turnover-counter` riguardano il potenziale attacco avversario. Un aumento indiscriminato dei gol avversari sarebbe semanticamente errato. Riferimenti: registro `data/sources/tactical-mechanism-review-2026-27.json`; funzioni `currentTacticalRecords`, `groupsFor` e `currentHypotheses` nel renderer.
+
+## Tempo dell'informazione
+
+Nel generatore `scripts/build-current-tactical-evidence.cjs`, `availableFrom` dei riscontri editoriali è il massimo tra giorno di pubblicazione e giorno della gara osservata. Non certifica la data di acquisizione nel progetto. Il registro è verificato al 22 dicembre 2026; il registro dei meccanismi è revisionato il 31 dicembre. Perciò applicare le classificazioni attuali a gare precedenti è un esperimento retrospettivo, anche se l'articolo originale risultava già pubblicato. Separare:
+
+- ricostruzione storica per pubblicazione, con classificazione attuale esplicitamente retrospettiva;
+- disponibilità interna rigorosa, non anteriore a verifica/acquisizione e revisione del meccanismo;
+- eventuale conferma futura con baseline, feature, variante e policy congelate prima del kickoff.
+
+Il cutoff della variante deve precedere la generazione della baseline e il kickoff, non soltanto il giorno della gara. Con date senza ora escludere prudentemente l'intero giorno coincidente. Escludere la fixture target e qualsiasi fixture osservata futura; controllare tutte le fixture citate dal riscontro. Il fallback editoriale per gare senza data non è idoneo a una validazione predittiva. Riferimenti: `tacticalCutoff`, `currentTacticalRecords`; `data/sources/tactical-evidence-serie-a-2026-27.json`, `verifiedAt` e `source.verifiedAt`; `data/sources/tactical-mechanism-review-2026-27.json`, `reviewedAt`.
+
+## Baseline del modello attuale
+
+Il solo `engineVersion: 4.16.0` non identifica tutti i byte del metodo. Esiste però un confronto più forte: `data/predictions/model-prospective-v1/protocol.json` conserva gli hash normalizzati LF di nove file operativi. Al momento dell'audit l'hash del motore corrente coincide con quello del protocollo (`4a7fee7f81dac7c7412cd7f33faf751e1b729ab27eaaf2dddb8fd859c870a291`). Verificare anche gli altri otto file, non soltanto il motore. I 103 JSON della cartella snapshots contengono `originalPrediction`, `protocolHash`, `predictionHash`, `capturedAt`, `generatedAt` e integrità del payload. Per Serie A: 20 prime catture (dieci MD14 e dieci MD15), 29 revisioni; nessuna cattura MD16. Riferimenti: `scripts/model-prospective/core.cjs`, `METHODS`, `methodHashes`, `sealed`, `verify`, `capture`; cartella `data/predictions/model-prospective-v1/snapshots/serie-a/`.
+
+Usare una sola prima cattura per fixture nel confronto primario; revisioni separate come sensibilità, mai osservazioni indipendenti. Verificare integrità di protocollo e snapshot (`canonicalMatchHash`), legame `protocolHash`, `predictionHash == sha256(originalPrediction)`, compatibilità delle identità canoniche e cronologia `generatedAt <= capturedAt < kickoff`. La funzione pura `forecast` verifica coerenza tra probabilità pubblicate e matrice ricostruita; non invocare `initialize`, `capture` o `run` nell'audit. Gli snapshot attestano le previsioni emesse con quel metodo, ma non conservano tutti gli input del motore per un replay integrale. I dati correnti in `predictions.json` possono estendere il confronto solo come analisi secondaria: il timestamp e la versione da soli non ne provano l'immutabilità. Riferimenti: `scripts/model-prospective/core.cjs`, `forecast`, `eligibility`, `observed`; `scripts/predictions/snapshot-core.js`, `canonicalMatchHash`, `sha256`, `toKickoffUtc`.
+
+## Criteri del confronto
+
+Congelare una policy di intervento prima di calcolare gli errori, senza scegliere il coefficiente più favorevole sul test. Confrontare baseline e variante sugli stessi esiti verificati, con una tabella distinta per gare con variazione effettiva. Riportare copertura, esclusioni, gare, squadre, giornate, delta per fixture e metriche proprie delle probabilità (log loss e Brier); accuratezza del favorito come misura secondaria. Per modifiche ai gol attesi usare la stessa matrice del modello su entrambi i lati. Non sommare due volte meccanismi correlati della stessa squadra. Riferimenti riusabili: `scripts/research/spatial-backtest/model.cjs`, `score`; `scripts/research/exact-score/evaluate.js`, `clusterBootstrap`.
+
+Quattro record su tre squadre non sono quattro campioni indipendenti; le numerose proiezioni future non aggiungono esiti. Con poche giornate l'intervallo resta N/D secondo il gate dichiarato, e anche un miglioramento medio non prova utilità generalizzabile. Il confronto sui gol non valida tiri individuali, SOT, cartellini, DUO o rendimento economico. Non inventare distribuzioni di mercati non rappresentati dal correttivo. Nessuna promozione automatica, modifica di soglie, selezioni o pronostici pubblicati.
